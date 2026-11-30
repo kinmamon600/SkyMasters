@@ -3,12 +3,16 @@
 #include <iterator>
 
 #include "InputManager.h"
+#include "../Game/Game.h"
+#include "../Game/ObserverManager/ObserverManager.h"
+#include "../Game/ObserverManager/EventList.h"
 
 #include "ControllerInput.h"
 #include "ControllerDeviceData.h"
 
 // コンストラクタ
-InputManager::InputManager()
+InputManager::InputManager(Game* game)
+	: p_game(game)
 {
 	// コントローラの入力配列の初期化
 	for (unsigned short i = 0; i < PLAYER_NUM_MAX; ++i)
@@ -427,7 +431,8 @@ void InputManager::UpdateModeGame()
 // コントローラ数の増加
 void InputManager::IncrementController(int current_num)
 {
-	// 増加した事を保持
+	// 増加した事を通知・保持
+	p_game->GetObserverManager()->Notify(EventList::IncController);
 	m_wasControllerAdded = true;
 
 	// 増加前のデバイス情報を取得・保持
@@ -550,7 +555,8 @@ void InputManager::IncrementController(int current_num)
 // コントローラ数の減少
 void InputManager::DecreaseController(int current_num)
 {
-	// 増加した事を保持
+	// 増加した事を通知・保持
+	p_game->GetObserverManager()->Notify(EventList::DecController);
 	m_wasControllerRemoved = true;
 }
 

@@ -993,82 +993,14 @@ float SDP::MoveRotate(unsigned int id, const VECTOR& rotate, float time_step)
 // 物理オブジェクトの回転取得
 VECTOR SDP::GetRotate(unsigned int id)
 {
-	//// GamePhysicsSDKのクオータニオンからDxLibのVectorに変換
-	//PfxRigidBodyWorld* rb_world = &physicsGetWorld();
-	//PfxRigidState& state = rb_world->getRigidState(id);
-	//PfxQuat orientation = state.getOrientation();
-	//
-	//float sinr_cosp = 2.0f * (orientation.getW() * orientation.getX() + orientation.getY() * orientation.getZ());
-	//float cosr_cosp = 1.0f - 2.0f * (orientation.getX() * orientation.getX() + orientation.getY() * orientation.getY());
-	//float rx = atan2f(sinr_cosp, cosr_cosp);
-	//
-	//float sinp = 2.0f * (orientation.getW() * orientation.getY() - orientation.getZ() * orientation.getX());
-	//float ry = 0.0f;
-	//
-	//if (fabsf(sinp) >= 1.0f)
-	//{
-	//	ry = copysignf(SCE_PFX_PI * 0.5f, sinp);
-	//}
-	//else
-	//{
-	//	ry = asinf(sinp);
-	//}
-	//
-	//float siny_cosp = 2.0f * (orientation.getW() * orientation.getZ() + orientation.getX() * orientation.getY());
-	//float cosy_cosp = 1.0f - 2.0f * (orientation.getY() * orientation.getY() + orientation.getZ() * orientation.getZ());
-	//float rz = atan2f(siny_cosp, cosy_cosp);
-	//
-	//// ラジアン -> 度
-	//rx *= 180.0f / SCE_PFX_PI;
-	//ry *= 180.0f / SCE_PFX_PI;
-	//rz *= 180.0f / SCE_PFX_PI;
-	//
-	//return VGet(rx, ry, -rz);
+	MATRIX mat = SDP::GetMatrix(id);
 
-	PfxRigidBodyWorld* rb_world = &physicsGetWorld();
-	
-	// オブジェクトが無い、描画しない設定の時は描画しない
-	if (rb_world->isRemovedRigidBody(id)) { return VGet(0.0f, 0.0f, 0.0f); }
+	float rx = 0.0f, ry = 0.0f, rz = 0.0f;
 
-#if _DEBUG
-	if (!g_renderFlags[id]) { return VGet(0.0f, 0.0f, 0.0f); }
-
-	// マテリアルの設定
-	SetMaterialParam(g_physicsObjectMaterial[id]);
-#endif
-	
-	const PfxRigidState& state = rb_world->getRigidState(id);
-	const PfxCollidable& coll = rb_world->getCollidable(id);
-	
-	PfxTransform3 rbT(state.getOrientation(), state.getPosition());
-
-	PfxShapeIterator itrShape(coll);
-	
-	const PfxShape& shape = *itrShape;
-	PfxTransform3 offsetT = shape.getOffsetTransform();
-	PfxTransform3 worldT = rbT * offsetT;
-	
-	// 回転・移動行列の取得
-	MATRIX mat = WorldT2MATRIX(&worldT);
-	
-	float rx, ry, rz;
-	int result = GetMatrixYZXRotation(&mat, &rx, &ry, &rz);
-	
-	if (result == 0)
-	{
-		// 取得成功（rx, ry, rz にラジアンが入る）
-		printfDx("X: %f, Y: %f, Z: %f\n", rx, ry, rz);
-	}
-	else
-	{
-		// ジンバルロック発生時（Y軸回転が±90度付近の場合など）
-		printfDx("ジンバルロックが発生しました\n");
-	}
-	
-	// ラジアン -> 度
-	rx *= 180.0f / DX_PI;
-	ry *= 180.0f / DX_PI;
-	rz *= 180.0f / DX_PI;
+	GetMatrixXYZRotation(&mat, &rx, &ry, &rz);
+	rx = (rx * 180.0f) / DX_PI;
+	ry = (ry * 180.0f) / DX_PI;
+	rz = (rz * 180.0f) / DX_PI;
 	
 	return VGet(rx, ry, rz);
 }

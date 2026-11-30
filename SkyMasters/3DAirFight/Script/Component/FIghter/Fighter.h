@@ -85,6 +85,11 @@ private:
 	// プレイヤー番号
 	unsigned short m_playerNum = 1;
 
+	// 各パーツのパラメータ等情報
+	FighterData m_bodyData = {};
+	FighterData m_wingData = {};
+	FighterData m_diffData = {};
+
 	// 現在のステート
 	PlayerState m_currentState = PlayerState::Manual;
 

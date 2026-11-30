@@ -7,6 +7,8 @@ class GameManager
 public:
 	GameManager(){}
 
+	~GameManager() {}
+
 	void SetFighterPartsID(const FighterPartsID& id);
 
 	FighterPartsID GetFighterPartsID()const;

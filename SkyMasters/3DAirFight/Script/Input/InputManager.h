@@ -9,6 +9,7 @@
 // 前方宣言
 class ControllerInput;
 class ControllerDeviceData;
+class Game;
 
 // 定数
 const unsigned short PLAYER_NUM_MAX = 4;// 最大プレイヤー人数
@@ -21,7 +22,7 @@ class InputManager
 {
 public:
 	// 入力モード
-	enum InputMode
+	enum class InputMode
 	{
 		Menu = 0,	// メニュー画面等用 (1Pのコントローラの入力を取る コントローラの接続・切断に対するリアクション無し)
 		Game = 1,	// ゲーム画面等用　 (設定されたコントローラ数分の入力を取る コントローラの接続・切断に対するリアクション有)
@@ -63,7 +64,7 @@ public:
 	};
 
 	// コンストラクタ
-	InputManager();
+	InputManager(Game* game);
 
 	// デストラクタ
 	~InputManager();
@@ -111,6 +112,9 @@ public:
 	void DispControllerSettingsWindow();
 
 private:
+	// ゲームのポインタ
+	Game* p_game;
+
 	// 現在の入力モード
 	InputMode m_inputMode = InputMode::Game;
 
