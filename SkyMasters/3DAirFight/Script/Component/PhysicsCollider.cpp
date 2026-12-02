@@ -35,21 +35,26 @@ void PhysicsCollider::Update()
 		rotY = (rotY * 180.0f) / DX_PI;
 		rotZ = (rotZ * 180.0f) / DX_PI;
 
-		owner_tr->SetPosition(VGet(mat.m[3][0], mat.m[3][1], mat.m[3][2]));
-		owner_tr->SetRotation(VGet(rotX, rotY, rotZ));
+		VECTOR pos = VAdd(VGet(mat.m[3][0], mat.m[3][1], mat.m[3][2]), VScale(m_colliderOffset, -1.0f));
+		VECTOR rote = VAdd(VGet(rotX, rotY, rotZ), VScale(m_colliderRotate, -1.0f));
+
+		owner_tr->SetPosition(pos);
+		owner_tr->SetRotation(rote);
 	}
 }
 
 // 座標取得
 VECTOR PhysicsCollider::GetPosition()
 {
-	return SDP::GetPosition(m_sdpID);
+	VECTOR pos = VAdd(SDP::GetPosition(m_sdpID), VScale(m_colliderOffset, -1.0f));
+	return pos;
 }
 
 // 回転取得
 VECTOR PhysicsCollider::GetRotate()
 {
-	return SDP::GetRotate(m_sdpID);
+	VECTOR rote = VAdd(SDP::GetRotate(m_sdpID), VScale(m_colliderRotate, -1.0f));
+	return rote;
 }
 
 // 向き取得
@@ -137,6 +142,36 @@ float PhysicsCollider::GetRestitution()
 int PhysicsCollider::GetID() const
 {
 	return m_sdpID;
+}
+
+// 当たり判定のオフセット設定
+void PhysicsCollider::SetColliderOffset(VECTOR offset)
+{
+	m_colliderOffset = offset;
+	VECTOR pos = SDP::GetPosition(m_sdpID);
+	pos = VAdd(pos, m_colliderOffset);
+	SDP::SetPosition(m_sdpID, pos);
+}
+
+// 当たり判定のオフセット取得
+VECTOR PhysicsCollider::GetColliderOffset()
+{
+	return m_colliderOffset;
+}
+
+// 当たり判定の回転設定
+void PhysicsCollider::SetColliderRotate(VECTOR rotate)
+{
+	m_colliderRotate = rotate;
+	VECTOR rote = SDP::GetRotate(m_sdpID);
+	rote = VAdd(rote, m_colliderRotate);
+	SDP::SetRotate(m_sdpID, rote);
+}
+
+// 当たり判定の回転取得
+VECTOR PhysicsCollider::GetColliderRotate()
+{
+	return m_colliderRotate;
 }
 
 // トランスフォームの設定(初期設定用)

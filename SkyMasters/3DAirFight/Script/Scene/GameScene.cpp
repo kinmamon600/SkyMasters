@@ -228,8 +228,11 @@ void GameScene::Initialize()
         switch (m_enemyLoader.m_enemyTransform[i].enemyID)
         {
         case 0:
-            //new PhysicsColliderCylinder(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 300, 100, PhysicsCollider::Fixed, 1);
+        {
+            PhysicsCollider* pc = new PhysicsColliderCylinder(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 300, 25, PhysicsCollider::Fixed, 1);
+            pc->SetColliderRotate(VGet(0.0f, 0.0f, 90.0f));
             deadEnemy++;
+        }
             break;
 
         case 1:

@@ -19,7 +19,7 @@ void Game::Initialize()
 {
 	// 各マネージャクラスの初期化
 	sceneManager = new SceneManager(this);
-	p_inputManager = new InputManager{};
+	p_inputManager = new InputManager(this);
 	p_componentManager = new ComponentManager{};
 	p_soundManager = new SoundManager{};
 	p_gameManager = new GameManager{};

@@ -77,9 +77,27 @@ public:
 	// SDP上のオブジェクトIDの取得
 	int GetID() const;
 
+	// 当たり判定のオフセット設定
+	void SetColliderOffset(VECTOR offset);
+
+	// 当たり判定のオフセット取得
+	VECTOR GetColliderOffset();
+
+	// 当たり判定の回転設定
+	void SetColliderRotate(VECTOR rotate);
+
+	// 当たり判定の回転取得
+	VECTOR GetColliderRotate();
+
 protected:
 	// SDP上のオブジェクトID
 	int m_sdpID = -1;
+
+	// 当たり判定のオフセット
+	VECTOR m_colliderOffset = VGet(0.0f, 0.0f, 0.0f);
+
+	// 当たり判定の回転
+	VECTOR m_colliderRotate = VGet(0.0f, 0.0f, 0.0f);
 
 	// トランスフォームの設定(初期設定用)
 	void SetTransform();
