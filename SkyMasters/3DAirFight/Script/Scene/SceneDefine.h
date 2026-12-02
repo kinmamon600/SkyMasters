@@ -4,6 +4,7 @@
 enum class SceneType
 {
     TitleScene,
+    MenuScene,
     FighterPickScene,
     GameScene,
     Exit,

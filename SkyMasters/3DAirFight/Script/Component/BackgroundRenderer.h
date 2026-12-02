@@ -10,9 +10,7 @@ class BackgroundRenderer : public Component
 public:
     // コンストラクタ
     BackgroundRenderer(Actor* owner)
-        :Component(owner, static_cast<int>(ComponentUpdateOrder::BackgroundRenderer))
-    {
-    }
+        :Component(owner, static_cast<int>(ComponentUpdateOrder::BackgroundRenderer)){}
 
     // デストラクタ
     ~BackgroundRenderer();

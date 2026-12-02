@@ -110,7 +110,7 @@ SceneType TitleScene::Terminate()
 	{
 	case TitleButtonManager::TitleButtonType::Start:
 		//return SceneType::FighterPickScene;
-		return SceneType::GameScene;
+		return SceneType::MenuScene;
 		break;
 	case TitleButtonManager::TitleButtonType::End:
 		return SceneType::Exit;

@@ -11,6 +11,7 @@
 // 各シーンクラスのヘッダ
 #include "GameScene.h"
 #include "TitleScene.h"
+#include "MenuScene.h"
 #include "FighterPickScene.h"
 
 // デストラクタ
@@ -67,6 +68,10 @@ void SceneManager::CreateScene()
 	{
 	case SceneType::TitleScene:
 		p_currentScene = std::make_unique<TitleScene>(this, p_game->p_gameManager);
+		break;
+
+	case SceneType::MenuScene:
+		p_currentScene = std::make_unique<MenuScene>(this, p_game->p_gameManager);
 		break;
 
 	case SceneType::FighterPickScene:
