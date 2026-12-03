@@ -39,8 +39,6 @@ bool FighterPickScene::Load()
 
     short dataNum = m_loader.GetDataNum();
 
-    // 非同期開始
-    SetUseASyncLoadFlag(TRUE);
 
     // 機体のモデルを配列に
     for (int i = 0; i < dataNum; i++)
@@ -66,8 +64,6 @@ bool FighterPickScene::Load()
     pickUI = LoadGraph("../Sprites/FighterPick_UI.png");
     backgroundHandle = LoadGraph("../Sprites/FighterPick_Background.png");
 
-    // 非同期終了
-    SetUseASyncLoadFlag(FALSE);
 
 	return true;
 }

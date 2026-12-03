@@ -1,194 +1,159 @@
 ﻿0:ディスプレイ情報のセットアップ開始
-1:	モニターの数：2  ディスプレイデバイスの数：4
-2:	No.0  モニター名：\\.\DISPLAY1　1920x1080　32bit　60Hz  96x96dpi
-2:	No.1  モニター名：\\.\DISPLAY2　1280x1024　32bit　60Hz  96x96dpi
-21:ディスプレイ情報のセットアップ完了
-22:ChangeWindowMode実行 
-22:ウインドウモードフラグが立てられました
-24:ＤＸライブラリの初期化処理開始
-25:	システムの情報を出力します
-25:		ＤＸライブラリ Ver3.24f
-25:		論理プロセッサの数 : 16
-25:		ＯＳ  Windows11 ( Build 26300  )
-126:		現時点のＣＰＵ動作速度：大体2.48GHz
-126:		ＭＭＸ命令を使用します
-175:		ＳＳＥ命令が使用可能です
-175:		ＳＳＥ２命令が使用可能です
-175:		ＣＰＵベンダ：GenuineIntel
-177:		ＣＰＵ名：13th Gen Intel(R) Core(TM) i5-13400
-177:	ＣＯＭの初期化... 成功
-184:	非同期読み込み処理の初期化...成功
-184:	ファイルアクセス処理の初期化...成功
-185:	メモリ総量:16068.75MB  空きメモリ領域:5584.61MB 
-185:	タイマーの精度を検査します
-185:	精度結果 更新回数 マルチメディアタイマー：0  パフォーマンスカウンター：60
-186:	 パフォーマンスカウンターを使用します タイマー精度 : 10000.000000 KHz 
-186:	 
-186:	ソフトの二重起動検査... 二重起動はされていませんでした
-187:	ウインドウクラスを登録します... 登録に成功しました
-187:	ウインドウモード起動用のウインドウを作成します
-187:	ウインドウ矩形 ( -16, -50 )-( 1920, 1069 )
-191:	ウインドウの作成に成功しました
-192:	ウインドウを表示します
-227:	ＩＭＥを無効にしました
-230:	ウインドウスタイルをウインドウモード用に変更します... 完了
-275:	XInput DLL の読み込み中... 成功
-278:	DirectInput関係初期化処理
-279:		DirectInput8 の取得を試みます...成功
-302:			引き続き初期化処理... 初期化成功
-306:		ジョイパッドの初期化... 
-306:			XInput 対応コントローラーのチェックを開始します
-307:				XInput 対応コントローラー No.0 をチェック
-309:				XInput 対応コントローラー No.0 の接続を確認しました
-310:				XInput 対応コントローラー No.0 を入力ナンバー 0 で登録します
-310:				XInput 対応コントローラー No.1 をチェック
-310:				XInput 対応コントローラー No.1 の接続は確認できませんでした
-311:				XInput 対応コントローラー No.2 をチェック
-311:				XInput 対応コントローラー No.2 の接続は確認できませんでした
-311:				XInput 対応コントローラー No.3 をチェック
-311:				XInput 対応コントローラー No.3 の接続は確認できませんでした
-312:			XInput 対応コントローラーのチェック完了
-312:			DirectInput 対応ジョイパッドの列挙を開始します
-327:				DirectInput 対応入力装置を検出しました
-328:						Device Product GUID  : 09cc054c,0000,0000,00,00,50,49,44,56,49,44
-328:						Device Instance GUID : 312cd0a0,2039,11ef,80,02,44,45,53,54,00,00
-328:					DirectInputDevice8 の作成... 成功
-329:					DirectInputDevice の情報を取得します... 成功
-330:						Device Product Name  : Wireless Controller
-330:						Device Instance Name : Wireless Controller
-330:					検出した DirectInput 対応入力装置が Xbox360コントローラーか確認... 不一致
-330:					検出した DirectInput 対応入力装置が XboxOneコントローラーか確認... 不一致
-331:					検出した DirectInput 対応入力装置が XInput 対応コントローラーか確認... 不一致
-812:					DirectInputDevice のデータ形式に JOYSTICK 形式を設定... 成功
-812:					DirectInputDevice の協調レベルに DISCL_FOREGROUND | DISCL_EXCLUSIVE を設定... 成功
-813:					DirectInputDevice から取得する X軸 の値の範囲を設定... 成功
-813:					DirectInputDevice から取得する Y軸 の値の範囲を設定... 成功
-814:					DirectInputDevice から取得する Z軸 の値の範囲を設定... 成功
-814:					DirectInputDevice から取得する Rx軸 の値の範囲を設定... 成功
-815:					DirectInputDevice から取得する Ry軸 の値の範囲を設定... 成功
-816:					DirectInputDevice から取得する Rz軸 の値の範囲を設定... 成功
-816:					DirectInputDevice のボタンの数を取得... 成功　ボタンの数は 14 個です
-817:					DirectInputDevice の X軸 のデッドゾーンを設定... 成功
-817:					DirectInputDevice の Y軸 のデッドゾーンを設定... 成功
-817:					DirectInputDevice の Z軸 のデッドゾーンを設定... 成功
-817:					DirectInputDevice の Rx軸 のデッドゾーンを設定... 成功
-818:					DirectInputDevice の Ry軸 のデッドゾーンを設定... 成功
-818:					DirectInputDevice の Rz軸 のデッドゾーンを設定... 成功
-819:					DirectInputDevice の DirectInputEffect No.0 を作成... 失敗 Error Code :0x80004001
-819:					DirectInputDevice の DirectInputEffect No.1 を作成... 失敗 Error Code :0x80004001
-821:					DirectInputDevice の通知処理用の Event を作成... 成功
-821:					DirectInputDevice の通知処理用の Event を DirectInputDevice に設定... 成功
-822:					DirectInputDevice のアクセス権を取得... 成功
-824:					検出した DirectInput 対応入力装置を入力ナンバー 1 で登録します
-824:				検出した DirectInput 対応入力装置の初期化は正常に終了しました
-826:				DirectInput 対応入力装置を検出しました
-826:						Device Product GUID  : 028e045e,0000,0000,00,00,50,49,44,56,49,44
-827:						Device Instance GUID : 90409810,a280,11ee,80,01,44,45,53,54,00,00
-827:					DirectInputDevice8 の作成... 成功
-828:					DirectInputDevice の情報を取得します... 成功
-828:						Device Product Name  : Controller (XBOX 360 For Windows)
-828:						Device Instance Name : Controller (XBOX 360 For Windows)
-828:					検出した DirectInput 対応入力装置が Xbox360コントローラーか確認... 一致
-829:				検出した DirectInput 対応入力装置の初期化を中断します
-866:			DirectInput 対応ジョイパッドの列挙終了
-866:		ジョイパッドの初期化は正常に終了しました
-866:		マウスデバイスの初期化... 初期化成功
-867:		キーボードデバイスの初期化... 初期化成功
-867:	DirectInput 関連の初期化は正常に終了しました
-870:	WASAPI の初期化を行います
-874:		デバイス名 : ヘッドホン (WH-CH510)
-878:		デフォルト遅延時間 : 10.000 ms
-878:		最小遅延時間       : 3.000 ms
-878:		遅延時間           : 10.000 ms
-878:		チャンネル数  　   : 2 ch
-879:		量子化ビット深度   : 32 bit
-879:		有効ビット深度　   : 32 bit
-879:		サンプリングレート : 48000 Hz
-879:		データ形式         : 浮動小数点型
-890:		動作モード         : 共有モード
-890:	WASAPI の初期化は正常に終了しました
-894:	d3d11.dll の読み込み.... 成功
-896:	dxgi.dll の読み込み.... 成功
-896:	API CreateDXGIFactory2 のアドレスを取得します.... 成功
-897:	IDXGIFactory2 を作成します.... 成功
-927:	API CreateDXGIFactory6 のアドレスを取得します.... 成功
-927:	IDXGIAdapter を列挙
-928:		Adapter No.0 Desc:Radeon RX550/550 Series  VRAM:4075MB
-928:			Output Device No.0 Name:\\.\DISPLAY1 ( 0, 0 )-( 1920, 1080 )
-928:			Output Device No.1 Name:\\.\DISPLAY2 ( 1920, 53 )-( 3200, 1077 )
-928:		Adapter No.1 Desc:Microsoft Basic Render Driver  VRAM:0MB
-928:	API D3D11CreateDevice のアドレスを取得します.... 成功
-929:	IDXGIAdapter を取得します.... 成功
-929:	IDXGIAdapter1 を取得します.... 成功
-931:	IDXGIAdapter2 を取得します.... 成功
-931:	IDXGIAdapter3 を取得します.... 成功
-932:	IDXGIAdapter4 を取得します.... 成功
-933:	Direct3D 11 FeatureLevel 11_0 以上を対象とします
-933:	ID3D11Device オブジェクトを取得します.... 成功
-966:	IDXGIDevice1 を取得します.... 成功
-966:	IDXGIDevice1->SetMaximunFrameLatency( 1 ); を実行しました
-966:	[ウインドウモード 1920x1080 ( 0, 0 )-( 1920, 1080 )]
-967:	IDXGISwapChain2 を作成します.... 成功
-967:	IDXGIFactory2->CreateSwapChainForHwnd の戻り値：0x00000000
-967:	IDXGIOutput を取得します.... 成功
-969:	Graphics Device:Radeon RX550/550 Series
-969:	画面のフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-969:	16bit Zバッファフォーマットは DXGI_FORMAT_D16_UNORM です
-969:	24bit Zバッファフォーマットは DXGI_FORMAT_D24_UNORM_S8_UINT です
-969:	32bit Zバッファフォーマットは DXGI_FORMAT_D32_FLOAT です
-969:	16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
-969:	32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
-970:	アルファ付き 16bit カラーフォーマットは DXGI_FORMAT_B4G4R4A4_UNORM です
-970:	アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-970:	アルファテスト用 16bit カラーフォーマットは DXGI_FORMAT_B5G5R5A1_UNORM です
-970:	アルファテスト用 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-970:	ＤＸＴ１テクスチャフォーマットは DXGI_FORMAT_BC1_UNORM です
-971:	ＤＸＴ２テクスチャフォーマットは使えません
-971:	ＤＸＴ３テクスチャフォーマットは DXGI_FORMAT_BC2_UNORM です
-971:	ＤＸＴ４テクスチャフォーマットは使えません
-971:	ＤＸＴ５テクスチャフォーマットは DXGI_FORMAT_BC3_UNORM です
-971:	BC7_UNORM テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM です
-972:	BC7_UNORM_SRGB テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM_SRGB です
-972:	ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
-972:	ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
-972:	ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
-972:	１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
-973:	１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
-973:	１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
-973:	１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
-973:	２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
-973:	２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
-974:	２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
-974:	２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
-974:	描画用 16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
-975:	描画用 32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
-975:	描画用アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-975:	描画用 ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
-975:	描画用 ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
-975:	描画用 ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
-976:	描画用１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
-976:	描画用１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
-976:	描画用１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
-976:	描画用１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
-977:	描画用２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
-977:	描画用２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
-977:	描画用２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
-977:	描画用２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
-977:	使用する機能レベル:D3D_FEATURE_LEVEL_11_1
-977:	同時にレンダリングできるバッファの数:8
-977:	最大テクスチャサイズ　幅:16384 高さ:16384
-979:	標準描画用の頂点バッファの作成.... 成功
-979:	シェーダーコード関係の初期化.... 成功
-997:	各種シェーダー用定数バッファの作成.... 成功
-1000:	各種 ID3D11InputLayout の作成.... 成功
-1012:	画像の単純転送処理の初期化... 成功
-1013:	深度バッファを作成します.... 成功
-1014:	フォントの初期化を行います
-1016:	フォントの初期化は正常に終了しました
-1116:	文字コードバッファの初期化を行います... 完了しました
-1134:ＤＸライブラリの初期化処理終了
-3786:画像ファイル E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\Texture\Enemy\Enemy_0\Enemy_0_Emissive.png がありません
-3787:画像ファイル E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\Texture\Enemy\Enemy_1\Enemy_1_Emissive.png がありません
-19398:ウインドウを閉じようとしています
-19400:ウインドウが破棄されようとしています
-19400:ソフトを終了する準備が整いました
+1:	モニターの数：1  ディスプレイデバイスの数：4
+1:	No.0  モニター名：\\.\DISPLAY1　1920x1080　32bit　60Hz  96x96dpi
+42:ディスプレイ情報のセットアップ完了
+42:ChangeWindowMode実行 
+42:ウインドウモードフラグが立てられました
+48:ＤＸライブラリの初期化処理開始
+48:	システムの情報を出力します
+48:		ＤＸライブラリ Ver3.24f
+48:		論理プロセッサの数 : 16
+48:		ＯＳ  Windows11 ( Build 26200  )
+151:		現時点のＣＰＵ動作速度：大体3.82GHz
+151:		ＭＭＸ命令を使用します
+151:		ＳＳＥ命令が使用可能です
+151:		ＳＳＥ２命令が使用可能です
+152:		ＣＰＵベンダ：GenuineIntel
+153:		ＣＰＵ名：Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz
+153:	ＣＯＭの初期化... 成功
+157:	非同期読み込み処理の初期化...成功
+158:	ファイルアクセス処理の初期化...成功
+159:	メモリ総量:32632.28MB  空きメモリ領域:17909.61MB 
+159:	タイマーの精度を検査します
+160:	精度結果 更新回数 マルチメディアタイマー：1  パフォーマンスカウンター：60
+160:	 パフォーマンスカウンターを使用します タイマー精度 : 10000.000000 KHz 
+160:	 
+160:	ソフトの二重起動検査... 二重起動はされていませんでした
+161:	ウインドウクラスを登録します... 登録に成功しました
+161:	ウインドウモード起動用のウインドウを作成します
+161:	ウインドウ矩形 ( -16, -50 )-( 1920, 1069 )
+165:	ウインドウの作成に成功しました
+165:	ウインドウを表示します
+186:	ＩＭＥを無効にしました
+188:	ウインドウスタイルをウインドウモード用に変更します... 完了
+217:	XInput DLL の読み込み中... 成功
+220:	DirectInput関係初期化処理
+221:		DirectInput8 の取得を試みます...成功
+299:			引き続き初期化処理... 初期化成功
+319:		ジョイパッドの初期化... 
+320:			XInput 対応コントローラーのチェックを開始します
+320:				XInput 対応コントローラー No.0 をチェック
+323:				XInput 対応コントローラー No.0 の接続を確認しました
+323:				XInput 対応コントローラー No.0 を入力ナンバー 0 で登録します
+323:				XInput 対応コントローラー No.1 をチェック
+323:				XInput 対応コントローラー No.1 の接続は確認できませんでした
+324:				XInput 対応コントローラー No.2 をチェック
+324:				XInput 対応コントローラー No.2 の接続は確認できませんでした
+324:				XInput 対応コントローラー No.3 をチェック
+325:				XInput 対応コントローラー No.3 の接続は確認できませんでした
+325:			XInput 対応コントローラーのチェック完了
+325:			DirectInput 対応ジョイパッドの列挙を開始します
+343:				DirectInput 対応入力装置を検出しました
+343:						Device Product GUID  : 2012056e,0000,0000,00,00,50,49,44,56,49,44
+343:						Device Instance GUID : a93a72f0,df4a,11f1,80,01,44,45,53,54,00,00
+343:					DirectInputDevice8 の作成... 成功
+344:					DirectInputDevice の情報を取得します... 成功
+345:						Device Product Name  : Controller (JC-U4013S XInput Mode)
+345:						Device Instance Name : Controller (JC-U4013S XInput Mode)
+345:					検出した DirectInput 対応入力装置が Xbox360コントローラーか確認... 不一致
+345:					検出した DirectInput 対応入力装置が XboxOneコントローラーか確認... 不一致
+346:					検出した DirectInput 対応入力装置が XInput 対応コントローラーか確認... 一致
+802:				検出した DirectInput 対応入力装置の初期化を中断します
+822:			DirectInput 対応ジョイパッドの列挙終了
+823:		ジョイパッドの初期化は正常に終了しました
+823:		マウスデバイスの初期化... 初期化成功
+823:		キーボードデバイスの初期化... 初期化成功
+827:	DirectInput 関連の初期化は正常に終了しました
+830:	WASAPI の初期化を行います
+834:		デバイス名 : OMEN 25i (NVIDIA High Definition Audio)
+844:		デフォルト遅延時間 : 10.000 ms
+844:		最小遅延時間       : 3.000 ms
+844:		遅延時間           : 10.000 ms
+844:		チャンネル数  　   : 2 ch
+845:		量子化ビット深度   : 32 bit
+845:		有効ビット深度　   : 32 bit
+845:		サンプリングレート : 48000 Hz
+845:		データ形式         : 浮動小数点型
+863:		動作モード         : 共有モード
+863:	WASAPI の初期化は正常に終了しました
+867:	d3d11.dll の読み込み.... 成功
+870:	dxgi.dll の読み込み.... 成功
+870:	API CreateDXGIFactory2 のアドレスを取得します.... 成功
+870:	IDXGIFactory2 を作成します.... 成功
+880:	API CreateDXGIFactory6 のアドレスを取得します.... 成功
+880:	IDXGIAdapter を列挙
+880:		Adapter No.0 Desc:NVIDIA GeForce RTX 3080  VRAM:10051MB
+881:			Output Device No.0 Name:\\.\DISPLAY1 ( 0, 0 )-( 1920, 1080 )
+881:		Adapter No.1 Desc:Microsoft Basic Render Driver  VRAM:0MB
+881:	API D3D11CreateDevice のアドレスを取得します.... 成功
+882:	IDXGIAdapter を取得します.... 成功
+882:	IDXGIAdapter1 を取得します.... 成功
+883:	IDXGIAdapter2 を取得します.... 成功
+883:	IDXGIAdapter3 を取得します.... 成功
+883:	IDXGIAdapter4 を取得します.... 成功
+884:	Direct3D 11 FeatureLevel 11_0 以上を対象とします
+884:	ID3D11Device オブジェクトを取得します.... 成功
+1062:	IDXGIDevice1 を取得します.... 成功
+1063:	IDXGIDevice1->SetMaximunFrameLatency( 1 ); を実行しました
+1063:	[ウインドウモード 1920x1080 ( 0, 0 )-( 1920, 1080 )]
+1063:	IDXGISwapChain2 を作成します.... 成功
+1065:	IDXGIFactory2->CreateSwapChainForHwnd の戻り値：0x00000000
+1065:	IDXGIOutput を取得します.... 成功
+1066:	Graphics Device:NVIDIA GeForce RTX 3080
+1066:	画面のフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+1066:	16bit Zバッファフォーマットは DXGI_FORMAT_D16_UNORM です
+1067:	24bit Zバッファフォーマットは DXGI_FORMAT_D24_UNORM_S8_UINT です
+1067:	32bit Zバッファフォーマットは DXGI_FORMAT_D32_FLOAT です
+1067:	16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
+1067:	32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
+1068:	アルファ付き 16bit カラーフォーマットは DXGI_FORMAT_B4G4R4A4_UNORM です
+1068:	アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+1068:	アルファテスト用 16bit カラーフォーマットは DXGI_FORMAT_B5G5R5A1_UNORM です
+1069:	アルファテスト用 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+1069:	ＤＸＴ１テクスチャフォーマットは DXGI_FORMAT_BC1_UNORM です
+1069:	ＤＸＴ２テクスチャフォーマットは使えません
+1069:	ＤＸＴ３テクスチャフォーマットは DXGI_FORMAT_BC2_UNORM です
+1069:	ＤＸＴ４テクスチャフォーマットは使えません
+1071:	ＤＸＴ５テクスチャフォーマットは DXGI_FORMAT_BC3_UNORM です
+1071:	BC7_UNORM テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM です
+1071:	BC7_UNORM_SRGB テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM_SRGB です
+1071:	ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
+1072:	ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
+1072:	ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
+1072:	１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
+1072:	１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
+1072:	１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
+1072:	１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
+1073:	２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
+1073:	２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
+1073:	２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
+1074:	２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
+1074:	描画用 16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
+1074:	描画用 32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
+1074:	描画用アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+1075:	描画用 ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
+1075:	描画用 ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
+1075:	描画用 ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
+1075:	描画用１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
+1075:	描画用１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
+1076:	描画用１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
+1076:	描画用１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
+1076:	描画用２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
+1076:	描画用２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
+1077:	描画用２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
+1077:	描画用２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
+1077:	使用する機能レベル:D3D_FEATURE_LEVEL_11_1
+1077:	同時にレンダリングできるバッファの数:8
+1078:	最大テクスチャサイズ　幅:16384 高さ:16384
+1078:	標準描画用の頂点バッファの作成.... 成功
+1079:	シェーダーコード関係の初期化.... 成功
+1090:	各種シェーダー用定数バッファの作成.... 成功
+1092:	各種 ID3D11InputLayout の作成.... 成功
+1109:	画像の単純転送処理の初期化... 成功
+1110:	深度バッファを作成します.... 成功
+1112:	フォントの初期化を行います
+1114:	フォントの初期化は正常に終了しました
+1199:	文字コードバッファの初期化を行います... 完了しました
+1217:ＤＸライブラリの初期化処理終了
+22260:画像ファイル C:\Users\G008\Desktop\SkyMasters\SkyMasters\Texture\Enemy\Enemy_1\Enemy_1_Emissive.png がありません
+22260:画像ファイル C:\Users\G008\Desktop\SkyMasters\SkyMasters\Texture\Enemy\Enemy_0\Enemy_0_Emissive.png がありません

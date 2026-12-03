@@ -51,6 +51,12 @@ private:
 	// シーンの生成
 	void CreateScene();
 
+	// シーンの作成
+	void Create();
+
+	// 現在シーンの読み込み
+	void Load();
+
 	// 現在シーンの初期化
 	void Initialize();
 
@@ -60,15 +66,14 @@ private:
 	// 現在シーンの終了
 	void Terminate();
 
-	// 現在シーンの読み込み
-	void Load();
-
 	// 非同期処理の管理
 	//std::future<bool>loadTask;		// 非同期処理完了を確認
 	//bool isLoadStarted = false;		// 非同期処理を開始したか記録
 
 	// ロードアニメーションの管理
 	int loadingAngle = 0;
+
+	bool loadCheck = true;
 };
 
 #endif

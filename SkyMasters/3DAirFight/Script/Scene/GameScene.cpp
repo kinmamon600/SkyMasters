@@ -55,6 +55,11 @@ bool GameScene::Load()
     // ”ñ“¯ŠúŠJŽn
     SetUseASyncLoadFlag(TRUE);
 
+    for (int i = 0; i < 1000; i++)
+    {
+        LoadGraph("../Sprites/Bom.png");
+    }
+
     m_reticleImgHandle = LoadGraph("../Sprites/Reticle.png");
 
     std::string bodyModel = "../3DModel/BodyParts" + std::to_string(m_fpID.bodyID) + ".mv1";
@@ -118,9 +123,6 @@ bool GameScene::Load()
             0.0f };
     }
 
-    // ”ñ“¯ŠúI—¹
-    SetUseASyncLoadFlag(FALSE);
-
     m_fpID = p_gameManager->GetFighterPartsID();
     m_fighterLoader.LoadBody();
     m_fighterLoader.LoadWing();
@@ -136,6 +138,8 @@ bool GameScene::Load()
 
         m_enemyModel[i] = MV1LoadModel(enemyModelHandle.c_str());
     }
+
+    SetUseASyncLoadFlag(FALSE);
 
     return true;
 }

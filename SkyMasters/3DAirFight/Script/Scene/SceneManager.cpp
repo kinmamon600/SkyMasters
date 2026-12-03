@@ -46,6 +46,11 @@ void SceneManager::Update()
 	case SceneStep::Load:
 		Load();
 		break;
+	case SceneStep::Create:
+		Create();
+		break;
+	default:
+		break;
 	}
 }
 
@@ -90,12 +95,26 @@ void SceneManager::CreateScene()
 	}
 }
 
+void SceneManager::Create()
+{
+	if (p_currentScene == nullptr)
+	{
+		CreateScene();
+
+		// シーン生成に失敗したとき用
+		if (p_currentScene == nullptr)
+		{
+			return;
+		}
+	}
+	m_loadCheck = true;
+}
+
 // 現在シーンの初期化
 void SceneManager::Initialize()
 {
 	p_currentScene->Initialize();
 	currentStep = SceneStep::Execute;
-
 }
 
 // 現在シーンの更新
@@ -133,19 +152,19 @@ void SceneManager::Terminate()
 // 現在シーンの読み込み
 void SceneManager::Load()
 {
-	if (p_currentScene == nullptr) 
+	if (m_loadCheck)
 	{
-		CreateScene();
+		SetUseASyncLoadFlag(TRUE);
 
-		// シーン生成に失敗したとき用
-		if (p_currentScene == nullptr)
-		{
-			return;
-		}
+		p_currentScene->Load();
+
+		SetUseASyncLoadFlag(FALSE);
+
+		m_loadCheck = false;
 	}
 
 	// シーンの読み込み状況を確認
-	if (p_currentScene->Load())
+	if (GetASyncLoadNum() == 0)
 	{
 		currentStep = SceneStep::Initialize;
 	}

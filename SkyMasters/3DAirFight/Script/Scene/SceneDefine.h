@@ -12,10 +12,11 @@ enum class SceneType
 
 enum class SceneStep
 {
+    Create,
+    Load,
     Initialize,
     Execute,
     Terminate,
-    Load,
 };
 
 #endif
