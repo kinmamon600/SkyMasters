@@ -17,7 +17,7 @@ public:
 	PhysicsCollider(Actor* owner);
 
 	// デストラクタ
-	~PhysicsCollider();
+	virtual ~PhysicsCollider();
 
 	// 動作タイプ
 	enum MotionType
@@ -30,7 +30,7 @@ public:
 	};
 
 	// 更新処理
-	void Update()override;
+	void Update() override;
 
 	// 座標取得
 	VECTOR GetPosition();
@@ -78,13 +78,13 @@ public:
 	int GetID() const;
 
 	// 当たり判定のオフセット設定
-	void SetColliderOffset(VECTOR offset);
+	void SetColliderOffset(const VECTOR& offest);
 
 	// 当たり判定のオフセット取得
 	VECTOR GetColliderOffset();
 
 	// 当たり判定の回転設定
-	void SetColliderRotate(VECTOR rotate);
+	void SetColliderRotate(const VECTOR& rotate);
 
 	// 当たり判定の回転取得
 	VECTOR GetColliderRotate();

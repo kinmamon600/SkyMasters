@@ -145,7 +145,7 @@ int PhysicsCollider::GetID() const
 }
 
 // 当たり判定のオフセット設定
-void PhysicsCollider::SetColliderOffset(VECTOR offset)
+void PhysicsCollider::SetColliderOffset(const VECTOR& offset)
 {
 	m_colliderOffset = offset;
 	VECTOR pos = SDP::GetPosition(m_sdpID);
@@ -160,7 +160,7 @@ VECTOR PhysicsCollider::GetColliderOffset()
 }
 
 // 当たり判定の回転設定
-void PhysicsCollider::SetColliderRotate(VECTOR rotate)
+void PhysicsCollider::SetColliderRotate(const VECTOR& rotate)
 {
 	m_colliderRotate = rotate;
 	VECTOR rote = SDP::GetRotate(m_sdpID);

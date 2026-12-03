@@ -14,7 +14,7 @@ class Actor;
 
 /// <summary>
 /// ビヘイビア
-/// UnityのScriptに該当するクラスの基底クラス
+/// UnityのMonoBehaviorScriptに該当するクラスの基底クラス
 /// </summary>
 class Behavior : public Component
 {
@@ -26,7 +26,7 @@ public:
 	virtual ~Behavior();
 
 	// コライダーがアタッチされている時、接触を判定する
-	void CheckContact(std::vector<Component*> p_physicsColliders);
+	void CheckContact(std::vector<Component*>& p_physicsColliders);
 
 	// 通知を受け取る
 	virtual void OnNotify(EventList event) {};

@@ -19,7 +19,7 @@ Behavior::~Behavior()
 }
 
 // コライダーがアタッチされている時、接触を判定する
-void Behavior::CheckContact(std::vector<Component*> p_physicsColliders)
+void Behavior::CheckContact(std::vector<Component*>& p_physicsColliders)
 {
 	// コライダーがアタッチされているか確認
 	PhysicsCollider* pc = m_owner->GetComponent<PhysicsCollider>();
