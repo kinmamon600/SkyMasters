@@ -43,7 +43,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	SetCameraNearFar(10.0f, 110000.0f);
 
 	// メインループ
-	while (ProcessMessage() != -1/* && CheckHitKey(KEY_INPUT_ESCAPE) != 1*/)
+	while (ProcessMessage() != -1 && CheckHitKey(KEY_INPUT_ESCAPE) != 1)
 	{
 		// 画面クリア
 		DxLib::ClearDrawScreen();

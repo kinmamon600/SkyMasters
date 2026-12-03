@@ -14,10 +14,10 @@ enum class ComponentUpdateOrder
 
 	// 描画処理
 	Camera,
+	BackgroundRenderer,
 
 	StartRenderComponent,	// ここからレンダリング系コンポーネント (この値はオーダーに設定しない)
 	SkyboxRenderer,
-	BackgroundRenderer,
 	ModelRenderer,
 	EndRenderComponent,		// ここまでレンダリング系コンポーネント (この値はオーダーに設定しない)
 

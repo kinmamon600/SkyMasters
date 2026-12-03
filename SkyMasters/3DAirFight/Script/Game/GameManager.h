@@ -13,9 +13,17 @@ public:
 
 	FighterPartsID GetFighterPartsID()const;
 
+	// プレイヤーの人数を渡す
+	void SetPlayerNum(short num);
+
+	// プレイヤーの人数をもらう
+	int GetPlayerNum();
+
 private:
 	FighterPartsID m_fighterPartsID;
 	FighterData m_bodyData;
 	FighterData m_wingData;
 	FighterData m_diffData;
+
+	short m_playerNum = -1;
 };
