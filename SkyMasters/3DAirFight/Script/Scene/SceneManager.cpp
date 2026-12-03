@@ -108,6 +108,8 @@ void SceneManager::Create()
 		}
 	}
 	m_loadCheck = true;
+
+	currentStep = SceneStep::Load;
 }
 
 // 現在シーンの初期化
@@ -146,7 +148,7 @@ void SceneManager::Terminate()
 
 	// 次のシーンを設定
 	currentSceneType = nextSceneType;
-	currentStep = SceneStep::Load;
+	currentStep = SceneStep::Create;
 }
 
 // 現在シーンの読み込み

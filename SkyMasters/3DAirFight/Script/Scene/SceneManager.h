@@ -19,7 +19,7 @@ class SceneManager {
 public:
 	// コンストラクタ
 	SceneManager(Game* game) 
-		: p_game(game), p_currentScene(nullptr), currentSceneType(SceneType::TitleScene), currentStep(SceneStep::Load) {}
+		: p_game(game), p_currentScene(nullptr), currentSceneType(SceneType::TitleScene), currentStep(SceneStep::Create) {}
 
 	// デストラクタ
 	~SceneManager();
@@ -73,7 +73,7 @@ private:
 	// ロードアニメーションの管理
 	int loadingAngle = 0;
 
-	bool loadCheck = true;
+	bool m_loadCheck = true;
 };
 
 #endif
