@@ -6,7 +6,7 @@
 
 // コンストラクタ
 Detector::Detector(Actor* owner, const VECTOR pos, float radius, ActorLayer target, std::function<void(Actor*)> func, Component* parent)
-	: Behavior(owner)
+	: MonoBehavior(owner)
 {
 	// トランスフォームのアタッチ
 	Transform* tr = new Transform(owner);

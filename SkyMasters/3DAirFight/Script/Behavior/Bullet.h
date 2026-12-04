@@ -2,8 +2,7 @@
 #define _BULLET_H
 
 // ライブラリ・ヘッダ
-#include "../Component/Component.h"
-#include "../Component/Behavior.h"
+#include "MonoBehavior.h"
 
 // 前方宣言
 class Actor;
@@ -12,7 +11,7 @@ class Actor;
 /// 弾の共通ビヘイビア
 /// そのままでも継承しても
 /// </summary>
-class Bullet : public Behavior
+class Bullet : public MonoBehavior
 {
 public:
 	// コンストラクタ

@@ -12,7 +12,7 @@
 
 // コンストラクタ
 Bullet::Bullet(Actor* owner, VECTOR velocity, float acceleration)
-	:Behavior(owner)
+	:MonoBehavior(owner)
 {
 	// 弾速設定
 	//m_speed = speed / Screen::FPS;

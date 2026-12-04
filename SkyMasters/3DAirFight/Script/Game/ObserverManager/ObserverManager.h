@@ -5,7 +5,7 @@
 #include <vector>
 
 // 前方宣言
-class Behavior;
+class MonoBehavior;
 enum class EventList;
 
 /// <summary>
@@ -21,17 +21,17 @@ public:
 	~ObserverManager(){}
 
 	// ビヘイビアの追加
-	void AddBehavior(Behavior* behavior);
+	void AddMonoBehavior(MonoBehavior* behavior);
 
 	// ビヘイビアの削除
-	void RemoveBehavior(Behavior* behavior);
+	void RemoveMonoBehavior(MonoBehavior* behavior);
 
 	// ビヘイビアに通知する
 	void Notify(EventList event);
 
 private:
 	// ビヘイビアの配列
-	std::vector<Behavior*> p_behaviors = {};
+	std::vector<MonoBehavior*> p_monoBehaviors = {};
 };
 
 #endif

@@ -1,9 +1,9 @@
 #pragma once
 
 #include"../../Actor/Actor.h"
-#include"../Component.h"
-#include"../ComponentUpdateOrder.h"
-#include"../Input.h"
+#include"../../Component/Component.h"
+#include"../../Component/ComponentUpdateOrder.h"
+#include"../../Component/Input.h"
 #include"../../Scene/SceneBase.h"
 
 class MenuButtonManager : public Component

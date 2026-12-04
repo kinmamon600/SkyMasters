@@ -1,10 +1,10 @@
 #pragma once
 #include "../Component.h"
-#include "../Behavior.h"
+#include "../../Behavior/MonoBehavior.h"
 #include "../../Loader/FighterData.h"
 #include"../../Loader/FighterDataLoader.h"
 
-class Fighter : public Behavior
+class Fighter : public MonoBehavior
 {
 public:
 	// コンストラクタ

@@ -5,7 +5,7 @@
 #include "Component.h"
 #include "ComponentUpdateOrder.h"
 #include "Actor/Actor.h"
-#include "Behavior.h"
+#include "../Behavior/MonoBehavior.h"
 #include "Screen/Screen.h"
 
 // コンポーネントの追加
@@ -123,11 +123,11 @@ void ComponentManager::Update()
 		// もしコンポーネントがビヘイビアなら、当たり判定の確認
 		if (comp->GetUpdateOrder() == static_cast<int>(ComponentUpdateOrder::Behaviour))
 		{
-			Behavior* behavior = comp->GetOwner()->GetComponent<Behavior>();
+			MonoBehavior* monoBehavior = comp->GetOwner()->GetComponent<MonoBehavior>();
 
-			if (behavior != nullptr)
+			if (monoBehavior != nullptr)
 			{
-				behavior->CheckContact(p_physicsColliderComponents);
+				monoBehavior->CheckContact(p_physicsColliderComponents);
 			}
 		}
 

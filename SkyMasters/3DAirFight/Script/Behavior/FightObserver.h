@@ -2,7 +2,7 @@
 #define _FIGHTOBSERVER_H
 
 // ライブラリ・ヘッダ
-#include "../Component/Behavior.h"
+#include "MonoBehavior.h"
 
 // 前方宣言
 class Actor;
@@ -11,12 +11,12 @@ class SceneBase;
 /// <summary>
 /// 戦闘を監視するクラス
 /// </summary>
-class FightObserver : public Behavior
+class FightObserver : public MonoBehavior
 {
 public:
 	// コンストラクタ
 	FightObserver(Actor* owner, unsigned short players_num, unsigned short defeat_enemies, SceneBase* scene)
-		: Behavior(owner), m_playersNum(players_num), m_alivePlayersNum(players_num), m_defeatEnemiesNum(defeat_enemies), p_scene(scene) {};
+		: MonoBehavior(owner), m_playersNum(players_num), m_alivePlayersNum(players_num), m_defeatEnemiesNum(defeat_enemies), p_scene(scene) {};
 
 	// デストラクタ
 	~FightObserver() {};

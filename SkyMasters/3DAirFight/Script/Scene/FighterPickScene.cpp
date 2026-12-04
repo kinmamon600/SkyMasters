@@ -9,7 +9,7 @@
 #include"../Component/UIRenderer.h"
 #include"../Component/BackgroundRenderer.h"
 #include"../Component/Transform.h"
-#include"../Component/ButtonManager/FighterPickButtonManager.h"
+#include"../Behavior/ButtonManager/FighterPickButtonManager.h"
 #include"../Component/Sound.h"
 
 #include"../Loader/FighterDataLoader.h"
