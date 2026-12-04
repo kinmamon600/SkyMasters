@@ -2,11 +2,11 @@
 
 #include "SceneBase.h"
 #include "../Actor/Actor.h"
-#include "../Loader/FighterDataLoader.h"
-#include"../Loader/FighterPartsID.h"
-#include"../Loader/EnemyLoader.h"
 #include "../Component/ModelRenderer.h"
 #include "../Game/GameManager.h"
+#include "../Loader/EnemyLoader.h"
+#include "../Loader/FighterDataLoader.h"
+#include "../Loader/FighterPartsID.h"
 
 #include<vector>
 #include <memory>
@@ -17,6 +17,7 @@
 class GameScene : public SceneBase
 {
 public:
+    // コンストラクタ
     GameScene(SceneManager* sceneManager, GameManager* gameManager) : SceneBase(sceneManager, gameManager) {};
 
     // ロードの準備
@@ -35,21 +36,14 @@ public:
     SceneType Terminate() override;
 
 private:
-    //std::unique_ptr<Actor> playerObject;
-    std::unique_ptr<Actor> skyBoxObject;
-    //std::unique_ptr<Actor> cameraObject;
-    std::unique_ptr<Actor> terrainObject;
-    std::unique_ptr<Actor> bgmObject;
-    //std::unique_ptr<Actor> bodyObject;
-    //std::unique_ptr<Actor> wingObject;
-    //std::unique_ptr<Actor> diffuserObject;
-    //std::vector<std::unique_ptr<Actor>> enemyObject;
-
-
+    // 機体のLoader
     FighterDataLoader m_fighterLoader;
-    EnemyLoader m_enemyLoader;
 
+    // 選択した機体のID
     FighterPartsID m_fpID;
+
+    // 敵のLoader
+    EnemyLoader m_enemyLoader;
 
     // 画像ハンドル
     int m_reticleImgHandle = -1;    // レティクルの画像ハンドル

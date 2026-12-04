@@ -30,6 +30,7 @@
 
 #include "../Behavior/Enemy/Cannon.h"
 
+// ロードの準備
 bool GameScene::PrepareLoadData()
 {
     // CSV読み込み
@@ -50,16 +51,10 @@ bool GameScene::PrepareLoadData()
 // 読み込み
 bool GameScene::Load()
 {
+    // ロードの準備呼ぶ
     if (!PrepareLoadData()) { return false; }
 
-    // 非同期開始
-    SetUseASyncLoadFlag(TRUE);
-
-    for (int i = 0; i < 1000; i++)
-    {
-        LoadGraph("../Sprites/Bom.png");
-    }
-
+    // 各画像の読み込み
     m_reticleImgHandle = LoadGraph("../Sprites/Reticle.png");
 
     std::string bodyModel = "../3DModel/BodyParts" + std::to_string(m_fpID.bodyID) + ".mv1";
@@ -69,7 +64,6 @@ bool GameScene::Load()
     std::string diffuserModel = "../3DModel/DiffuserParts" + std::to_string(m_fpID.diffuserID) + ".mv1";
     m_diffuserModel = MV1LoadModel(diffuserModel.c_str());
 
-    //playerModel = MV1LoadModel("../3DModel/testFighter.mv1");
     planeModel = MV1LoadModel("../3DModel/Plane.mv1");
     m_beamModelHandle = MV1LoadModel("../3DModel/Fighter_Bullet.mv1");
 
@@ -102,7 +96,6 @@ bool GameScene::Load()
         0.0f };
 
     int enemyTypeCount = m_enemyLoader.GetTypeCount();
-    //m_enemyModel.resize(enemyTypeCount);
     for (short i = 0; i < enemyTypeCount; i++)
     {
         std::string difEnemy = "../Texture/Enemy/Enemy_" + std::to_string(i) + "/Enemy_" + std::to_string(i) + "_Diffuse.png";
@@ -123,15 +116,14 @@ bool GameScene::Load()
             0.0f };
     }
 
+    // 機体の読み込み
     m_fpID = p_gameManager->GetFighterPartsID();
     m_fighterLoader.LoadBody();
     m_fighterLoader.LoadWing();
     m_fighterLoader.LoadDiffuser();
     m_fighterLoader.LoadSpecialWeapon();
 
-
-    //m_enemyLoader.StatusLoad();
-    //m_enemyLoader.TransformLoad();
+    // 敵の読み込み
     for (short i = 0; i < enemyTypeCount; i++)
     {
         std::string enemyModelHandle = "../3DModel/Enemy/Enemy_" + std::to_string(i) + "/Enemy_" + std::to_string(i) + ".mv1";
@@ -139,19 +131,14 @@ bool GameScene::Load()
         m_enemyModel[i] = MV1LoadModel(enemyModelHandle.c_str());
     }
 
-    SetUseASyncLoadFlag(FALSE);
-
     return true;
 }
 
 // 初期化
 void GameScene::Initialize()
 {
-    // 芥一の生成
-    
     // プレイヤーの生成
     Actor* p_players[4] = {};
-    
     for (unsigned short i = 0; i < 4; ++i)
     {
         p_players[i] = new Actor(p_sceneManager->GetGame());
@@ -168,20 +155,17 @@ void GameScene::Initialize()
     }
 
     // スカイドームの生成
-    skyBoxObject = std::make_unique<Actor>(p_sceneManager->GetGame());
-    SkyboxRenderer* skyComp = new SkyboxRenderer(skyBoxObject.get());
+    Actor* skybox = new Actor(p_sceneManager->GetGame());
+    SkyboxRenderer* skyComp = new SkyboxRenderer(skybox);
     skyComp->SetHandles(skyHandel, skyTx);
 
     // 地形の生成
-    terrainObject = std::make_unique<Actor>(p_sceneManager->GetGame());
-    terrainObject->SetLayer(ActorLayer::Terrain);
-
-    Transform* terrainTrComp = new Transform(terrainObject.get());
+    Actor* terrain = new Actor(p_sceneManager->GetGame());
+    terrain->SetLayer(ActorLayer::Terrain);
+    Transform* terrainTrComp = new Transform(terrain);
     terrainTrComp->SetPosition(VGet(0.0f, WorldSettings::FloorHeight, 0.0f));
-
-    new PhysicsColliderBox(terrainObject.get(), VGet(0.0f, 0.0f, 0.0f), VGet(WorldSettings::WorldRadius, 1.0f, WorldSettings::WorldRadius), PhysicsCollider::Fixed, 0);
-
-    ModelRenderer* terrainModelComp = new ModelRenderer(terrainObject.get());
+    new PhysicsColliderBox(terrain, VGet(0.0f, 0.0f, 0.0f), VGet(WorldSettings::WorldRadius, 1.0f, WorldSettings::WorldRadius), PhysicsCollider::Fixed, 0);
+    ModelRenderer* terrainModelComp = new ModelRenderer(terrain);
     terrainModelComp->SetModelHandle(planeModel);
     
     // 見せかけの地形(背景)の生成
@@ -205,30 +189,33 @@ void GameScene::Initialize()
     }
 
     // 音源の生成
-    bgmObject = std::make_unique<Actor>(p_sceneManager->GetGame());
-    Sound* bgm = new Sound(bgmObject.get());
-    bgm->PlayBGM(BGM::Tutorial_Battle);
+    Actor* bgm = new Actor(p_sceneManager->GetGame());
+    Sound* bgmComp = new Sound(bgm);
+    bgmComp->PlayBGM(BGM::Tutorial_Battle);
 
     // 敵の生成
     int enemyInstanceCount = m_enemyLoader.GetInstanceCount();
     int deadEnemy = 0;
     for (short i = 0; i < enemyInstanceCount; i++)
     {
+        // アクターの生成
         Actor* enemy_obj = new Actor(p_sceneManager->GetGame());
         enemy_obj->SetLayer(ActorLayer::Enemy);
 
+        // Trasformの設定
         Transform* enemyTr = new Transform(enemy_obj);
         VECTOR pos = m_enemyLoader.m_enemyTransform[i].position;
         pos.y += WorldSettings::FloorHeight;
         enemyTr->SetPosition(pos);
         enemyTr->SetRotation(m_enemyLoader.m_enemyTransform[i].rotation);
-        //enemyTr->SetScale(m_enemyLoader.m_enemyTransform[i].scale);
 
+        // モデルの設定
         ModelRenderer* enemyModel = new ModelRenderer(enemy_obj);
         enemyModel->SetModelHandle(m_enemyModel[m_enemyLoader.m_enemyTransform[i].enemyID]);
         enemyModel->AddTextureMask(m_enemyTexMaskBody[m_enemyLoader.m_enemyTransform[i].enemyID]);
         enemyModel->AddTextureMask(m_enemyTexMaskEmi[m_enemyLoader.m_enemyTransform[i].enemyID]);
 
+        // 敵の種類ごとに処理を分ける
         switch (m_enemyLoader.m_enemyTransform[i].enemyID)
         {
         case 0:
@@ -259,10 +246,7 @@ void GameScene::Initialize()
 // 更新
 void GameScene::Execute()
 {
-    //PhysicsColliderSphere* pcbComp = playerObject->GetComponent<PhysicsColliderSphere>();
-    //pcbComp->GetDirection(VGet(0, 0, -1));
-    //VECTOR vec = SDP::GetDirection(0, VGet(0, 0, -1));
-    //printfDx("%f, %f, %f\n", vec.x, vec.y, vec.z);
+
 }
 
 // 終了
