@@ -22,11 +22,7 @@ public:
 
 	// 仮想デストラクタ
 	//virtual ~SceneBase() = default;
-<<<<<<< HEAD
 	~SceneBase() {};
-=======
-	~SceneBase(){}
->>>>>>> keigon/Debug
 
 	// シーンの初期化
 	virtual void Initialize() = 0;

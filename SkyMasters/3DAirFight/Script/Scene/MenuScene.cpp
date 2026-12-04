@@ -9,11 +9,7 @@
 #include"../Component/BackgroundRenderer.h"
 #include"../Component/Input.h"
 #include"../Component/Camera.h"
-<<<<<<< HEAD
 #include"../Behavior/ButtonManager/MenuButtonManager.h"
-=======
-#include"../Component/ButtonManager/MenuButtonManager.h"
->>>>>>> keigon/Debug
 
 bool MenuScene::Load()
 {

@@ -3,11 +3,7 @@
 #include"../Screen/Screen.h"
 #include"../Game/Game.h"
 #include"../Game/SoundManager/SoundLilst.h"
-<<<<<<< HEAD
 #include"../Behavior/ButtonManager/TitleButtonManager.h"
-=======
-#include"../Component/ButtonManager/TitleButtonManager.h"
->>>>>>> keigon/Debug
 #include"../Component/Input.h"
 #include"../Component/Camera.h"
 #include"../Component/UIRenderer.h"
