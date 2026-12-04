@@ -6,8 +6,6 @@
     <ClCompile Include="..\SuperDxPhysics\AddFiles\SuperDxPhysics.cpp" />
     <ClCompile Include="Script\Actor\Actor.cpp" />
     <ClCompile Include="Script\Component\BackgroundRenderer.cpp" />
-    <ClCompile Include="Script\Component\ButtonManager\FighterPickButtonManager.cpp" />
-    <ClCompile Include="Script\Component\ButtonManager\TitleButtonManager.cpp" />
     <ClCompile Include="Script\Component\Camera.cpp" />
     <ClCompile Include="Script\Component\Component.cpp" />
     <ClCompile Include="Script\Component\ComponentManager.cpp" />
@@ -42,7 +40,6 @@
     <ClCompile Include="Script\Scene\SceneBase.cpp" />
     <ClCompile Include="Script\Scene\GameScene.cpp" />
     <ClCompile Include="Script\Scene\TitleScene.cpp" />
-    <ClCompile Include="Script\Component\Behavior.cpp" />
     <ClCompile Include="Script\Component\BackgroundRenderer.cpp" />
     <ClCompile Include="Script\Game\GameManager.cpp" />
     <ClCompile Include="Script\Behavior\Bullet.cpp" />
@@ -55,8 +52,11 @@
     <ClCompile Include="Script\Behavior\Enemy\EnemyBase.cpp" />
     <ClCompile Include="Script\Behavior\Detector.cpp" />
     <ClCompile Include="Script\Scene\MenuScene.cpp" />
-    <ClCompile Include="Script\Component\ButtonManager\MenuButtonManager.cpp" />
     <ClCompile Include="Script\Component\PhysicsColliderCapsule.cpp" />
+    <ClCompile Include="Script\Behavior\MonoBehavior.cpp" />
+    <ClCompile Include="Script\Behavior\ButtonManager\FighterPickButtonManager.cpp" />
+    <ClCompile Include="Script\Behavior\ButtonManager\MenuButtonManager.cpp" />
+    <ClCompile Include="Script\Behavior\ButtonManager\TitleButtonManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -65,8 +65,6 @@
     <ClInclude Include="..\SuperDxPhysics\AddFiles\physics_func.h" />
     <ClInclude Include="..\SuperDxPhysics\AddFiles\SuperDxPhysics.h" />
     <ClInclude Include="Script\Component\BackgroundRenderer.h" />
-    <ClInclude Include="Script\Component\ButtonManager\FighterPickButtonManager.h" />
-    <ClInclude Include="Script\Component\ButtonManager\TitleButtonManager.h" />
     <ClInclude Include="Script\Component\Camera.h" />
     <ClInclude Include="Script\Component\ComponentManager.h" />
     <ClInclude Include="Script\Component\ComponentUpdateOrder.h" />
@@ -110,7 +108,6 @@
     <ClInclude Include="Script\Component\Transform.h" />
     <ClInclude Include="Script\Scene\TitleScene.h" />
     <ClInclude Include="Script\Screen\Screen.h" />
-    <ClInclude Include="Script\Component\Behavior.h" />
     <ClInclude Include="Script\Component\BackgroundRenderer.h" />
     <ClInclude Include="Script\Loader\FighterPartsID.h" />
     <ClInclude Include="Script\Game\GameManager.h" />
@@ -126,7 +123,10 @@
     <ClInclude Include="Script\Behavior\Enemy\EnemyBase.h" />
     <ClInclude Include="Script\Behavior\Detector.h" />
     <ClInclude Include="Script\Scene\MenuScene.h" />
-    <ClInclude Include="Script\Component\ButtonManager\MenuButtonManager.h" />
     <ClInclude Include="Script\Component\PhysicsColliderCapsule.h" />
+    <ClInclude Include="Script\Behavior\MonoBehavior.h" />
+    <ClInclude Include="Script\Behavior\ButtonManager\FighterPickButtonManager.h" />
+    <ClInclude Include="Script\Behavior\ButtonManager\MenuButtonManager.h" />
+    <ClInclude Include="Script\Behavior\ButtonManager\TitleButtonManager.h" />
   </ItemGroup>
 </Project>
