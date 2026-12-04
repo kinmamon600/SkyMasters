@@ -29,7 +29,7 @@ void MenuScene::Initialize()
 	//Camera* cameraComp = new Camera(camera);
 
 	// 背景
-	Actor* back = new Actor(p_sceneManager->p_game);
+	Actor* back = new Actor(p_sceneManager->GetGame());
 	BackgroundRenderer* backComp = new BackgroundRenderer(back);
 	backComp->SetGrphHandle(backgroundHandle);
 
@@ -37,7 +37,7 @@ void MenuScene::Initialize()
 	m_button = std::make_unique<std::array<Actor*, 4>>();
 	for (short i = 0;i < 4;i++)
 	{
-		(*m_button)[i] = new Actor(p_sceneManager->p_game);
+		(*m_button)[i] = new Actor(p_sceneManager->GetGame());
 		Transform* tr = new Transform((*m_button)[i]);
 		tr->SetPosition(VGet((Screen::Width / 5) * (i + 1), (Screen::Height / 3) * 2, 0.0f));
 		UIRenderer* ui = new UIRenderer((*m_button)[i]);
@@ -45,7 +45,7 @@ void MenuScene::Initialize()
 	}
 
 	// タイトルロゴ
-	Actor* title = new Actor(p_sceneManager->p_game);
+	Actor* title = new Actor(p_sceneManager->GetGame());
 	Transform* titleTr = new Transform(title);
 	titleTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 3, 0.0f));
 	titleTr->SetScale(VGet(1.5f, 1.5f, 0.0f));
@@ -53,7 +53,7 @@ void MenuScene::Initialize()
 	titleUI->SetGrphHandle(titleHandle);
 
 	// ボタンマネージャー
-	m_buttonManager = std::make_unique<Actor>(p_sceneManager->p_game);
+	m_buttonManager = std::make_unique<Actor>(p_sceneManager->GetGame());
 	new MenuButtonManager(m_buttonManager.get(), this);
 	new Input(m_buttonManager.get());
 	new Sound(m_buttonManager.get());

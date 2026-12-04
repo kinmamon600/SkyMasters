@@ -154,7 +154,7 @@ void GameScene::Initialize()
     
     for (unsigned short i = 0; i < 4; ++i)
     {
-        p_players[i] = new Actor(p_sceneManager->p_game);
+        p_players[i] = new Actor(p_sceneManager->GetGame());
         MATRIX mat = MGetIdent();
         mat.m[3][0] = (float)(20 * i);
         mat.m[3][1] = WorldSettings::FloorHeight + 150.0f;
@@ -168,12 +168,12 @@ void GameScene::Initialize()
     }
 
     // スカイドームの生成
-    skyBoxObject = std::make_unique<Actor>(p_sceneManager->p_game);
+    skyBoxObject = std::make_unique<Actor>(p_sceneManager->GetGame());
     SkyboxRenderer* skyComp = new SkyboxRenderer(skyBoxObject.get());
     skyComp->SetHandles(skyHandel, skyTx);
 
     // 地形の生成
-    terrainObject = std::make_unique<Actor>(p_sceneManager->p_game);
+    terrainObject = std::make_unique<Actor>(p_sceneManager->GetGame());
     terrainObject->SetLayer(ActorLayer::Terrain);
 
     Transform* terrainTrComp = new Transform(terrainObject.get());
@@ -194,7 +194,7 @@ void GameScene::Initialize()
                 continue;
             }
 
-            Actor* act = new Actor(p_sceneManager->p_game);
+            Actor* act = new Actor(p_sceneManager->GetGame());
             Transform* tr = new Transform(act);
 
             tr->SetPosition(VGet((float)((i - 2) * 8000), WorldSettings::FloorHeight, (float)((j - 2) * 8000)));
@@ -205,7 +205,7 @@ void GameScene::Initialize()
     }
 
     // 音源の生成
-    bgmObject = std::make_unique<Actor>(p_sceneManager->p_game);
+    bgmObject = std::make_unique<Actor>(p_sceneManager->GetGame());
     Sound* bgm = new Sound(bgmObject.get());
     bgm->PlayBGM(BGM::Tutorial_Battle);
 
@@ -214,7 +214,7 @@ void GameScene::Initialize()
     int deadEnemy = 0;
     for (short i = 0; i < enemyInstanceCount; i++)
     {
-        Actor* enemy_obj = new Actor(p_sceneManager->p_game);
+        Actor* enemy_obj = new Actor(p_sceneManager->GetGame());
         enemy_obj->SetLayer(ActorLayer::Enemy);
 
         Transform* enemyTr = new Transform(enemy_obj);
@@ -252,7 +252,7 @@ void GameScene::Initialize()
     }
 
     // オブザーバの生成
-    Actor* observer = new Actor(p_sceneManager->p_game);
+    Actor* observer = new Actor(p_sceneManager->GetGame());
     new FightObserver(observer, 4, enemyInstanceCount - deadEnemy, this);
 }
 

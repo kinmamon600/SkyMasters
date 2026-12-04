@@ -29,7 +29,7 @@ SceneManager::~SceneManager()
 // シーンの更新
 void SceneManager::Update()
 {
-	switch (currentStep)
+	switch (m_currentStep)
 	{
 	case SceneStep::Initialize:
 		Initialize();
@@ -57,34 +57,34 @@ void SceneManager::Update()
 // 現在のシーンタイプの取得
 SceneStep SceneManager::GetSceneStep() const
 {
-	return currentStep;
+	return m_currentStep;
 }
 
 // 現在のシーンタイプの取得
 SceneType SceneManager::GetSceneType() const
 {
-	return currentSceneType;
+	return m_currentSceneType;
 }
 
 // シーンの生成
 void SceneManager::CreateScene()
 {
-	switch (currentSceneType)
+	switch (m_currentSceneType)
 	{
 	case SceneType::TitleScene:
-		p_currentScene = std::make_unique<TitleScene>(this, p_game->p_gameManager);
+		p_currentScene = std::make_unique<TitleScene>(this, p_game->GetGameManager());
 		break;
 
 	case SceneType::MenuScene:
-		p_currentScene = std::make_unique<MenuScene>(this, p_game->p_gameManager);
+		p_currentScene = std::make_unique<MenuScene>(this, p_game->GetGameManager());
 		break;
 
 	case SceneType::FighterPickScene:
-		p_currentScene = std::make_unique<FighterPickScene>(this, p_game->p_gameManager);
+		p_currentScene = std::make_unique<FighterPickScene>(this, p_game->GetGameManager());
 		break;
 
 	case SceneType::GameScene:
-		p_currentScene = std::make_unique<GameScene>(this, p_game->p_gameManager);
+		p_currentScene = std::make_unique<GameScene>(this, p_game->GetGameManager());
 		break;
 
 	case SceneType::Exit:
@@ -109,14 +109,14 @@ void SceneManager::Create()
 	}
 	m_loadCheck = true;
 
-	currentStep = SceneStep::Load;
+	m_currentStep = SceneStep::Load;
 }
 
 // 現在シーンの初期化
 void SceneManager::Initialize()
 {
 	p_currentScene->Initialize();
-	currentStep = SceneStep::Execute;
+	m_currentStep = SceneStep::Execute;
 }
 
 // 現在シーンの更新
@@ -128,7 +128,7 @@ void SceneManager::Execute()
 	// シーン遷移のリクエストがあればシーン終了
 	if (p_currentScene->IsSceneChangeRequested())
 	{
-		currentStep = SceneStep::Terminate;
+		m_currentStep = SceneStep::Terminate;
 	}
 }
 
@@ -147,8 +147,8 @@ void SceneManager::Terminate()
 	SDP::ResetPhysicsWorld();
 
 	// 次のシーンを設定
-	currentSceneType = nextSceneType;
-	currentStep = SceneStep::Create;
+	m_currentSceneType = nextSceneType;
+	m_currentStep = SceneStep::Create;
 }
 
 // 現在シーンの読み込み
@@ -168,7 +168,7 @@ void SceneManager::Load()
 	// シーンの読み込み状況を確認
 	if (GetASyncLoadNum() == 0)
 	{
-		currentStep = SceneStep::Initialize;
+		m_currentStep = SceneStep::Initialize;
 	}
 	else
 	{
@@ -212,6 +212,12 @@ void SceneManager::Load()
 	//}
 }
 
+// ゲームの取得
+Game* SceneManager::GetGame() const
+{
+	return p_game;
+}
+
 // Loadingクルクルの表示
 void SceneManager::DrawLoading()
 {
@@ -223,7 +229,7 @@ void SceneManager::DrawLoading()
 	for (int i = 0; i < dotCount; i++)
 	{
 		// １個ずつ円周上の配置
-		double angle = (loadingAngle + i * 360 / dotCount) * DX_PI / 180.0;
+		double angle = (m_loadingAngle + i * 360 / dotCount) * DX_PI / 180.0;
 
 		int x = centerX + static_cast<int>(std::cos(angle) * radius);
 		int y = centerY + static_cast<int>(std::sin(angle) * radius);
@@ -239,5 +245,5 @@ void SceneManager::DrawLoading()
 		DrawCircle(x, y, 5, GetColor(brightness, brightness, brightness), TRUE);
 	}
 
-	loadingAngle = (loadingAngle + 6) % 360;
+	m_loadingAngle = (m_loadingAngle + 6) % 360;
 }

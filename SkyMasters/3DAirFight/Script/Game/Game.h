@@ -37,16 +37,16 @@ public:
     void Terminate();
 
     // 新規アクターの追加
-    void AddActor(Actor* actor);
+    void AddActor(Actor* p_actor);
 
     // アクターの削除
-    void RemoveActor(Actor* actor);
+    void RemoveActor(Actor* p_actor);
 
     // コンポーネントの追加
-    void AddComponent(Component* component);
+    void AddComponent(Component* p_component);
 
     // コンポーネントの削除
-    void RemoveComponent(Component* component);
+    void RemoveComponent(Component* p_component);
 
     // 全アクターの削除
     void RemoveActorAll();
@@ -63,17 +63,12 @@ public:
     // 通知管理クラスの取得
     ObserverManager* GetObserverManager() const;
 
-    // 存在するActorの動的配列
-    std::vector<Actor*> mActors;
-
-    // 保留中のActorの動的配列
-    std::vector<Actor*> mPendingActors;
-
-    GameManager* p_gameManager = nullptr;
+    // ゲーム管理クラスの取得
+    GameManager* GetGameManager() const;
 
 private:
     // シーン管理クラス
-    SceneManager* sceneManager = nullptr;
+    SceneManager* p_sceneManager = nullptr;
 
     // 入力管理クラス
     InputManager* p_inputManager = nullptr;
@@ -87,11 +82,21 @@ private:
     // 通知管理クラス
     ObserverManager* p_observerManager = nullptr;
 
+    // ゲーム管理クラス
+    GameManager* p_gameManager = nullptr;
+
+    // 存在するActorの動的配列
+    std::vector<Actor*> p_actors;
+
+    // 保留中のActorの動的配列
+    std::vector<Actor*> p_pendingActors;
+
     // Actorを追加しようとしているか
-    bool mUpdatingActors;
+    bool m_updatingActors = true;
 
     // 入力の更新
     // 以降の処理の実行可否を返す
     bool UpdateInput();
 };
+
 #endif

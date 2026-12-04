@@ -18,18 +18,18 @@ Game::~Game()
 void Game::Initialize() 
 {
 	// 各マネージャクラスの初期化
-	sceneManager = new SceneManager(this);
-	p_inputManager = new InputManager(this);
-	p_componentManager = new ComponentManager{};
-	p_soundManager = new SoundManager{};
-	p_gameManager = new GameManager{};
-	p_observerManager = new ObserverManager{};
+	p_sceneManager		= new SceneManager		{ this };
+	p_inputManager		= new InputManager		{ this };
+	p_componentManager	= new ComponentManager	{};
+	p_soundManager		= new SoundManager		{};
+	p_observerManager	= new ObserverManager	{};
+	p_gameManager		= new GameManager		{};
 }
 
 // ゲームの更新
 bool Game::Update()
 {
-	if (sceneManager->GetSceneType() == SceneType::Exit)
+	if (p_sceneManager->GetSceneType() == SceneType::Exit)
 	{
 		return false;
 	}
@@ -39,7 +39,7 @@ bool Game::Update()
 	//if (!UpdateInput()) { return; }
 	UpdateInput();
 
-	for (auto actor : mActors)
+	for (auto actor : p_actors)
 	{
 		if (actor->GetState() == Actor::EDead)
 		{
@@ -48,15 +48,15 @@ bool Game::Update()
 	}
 
 	// 保留状態のアクターを新規登録
-	for (auto pending : mPendingActors)
+	for (auto pending : p_pendingActors)
 	{
-		mActors.emplace_back(pending);
+		p_actors.emplace_back(pending);
 	}
-	mPendingActors.clear();
+	p_pendingActors.clear();
 
     // シーンの更新
-	SceneStep current_step = sceneManager->GetSceneStep();
-    sceneManager->Update();
+	SceneStep current_step = p_sceneManager->GetSceneStep();
+    p_sceneManager->Update();
 
 	if (current_step == SceneStep::Terminate)
 	{
@@ -70,7 +70,7 @@ bool Game::Update()
 		p_componentManager->Update();
 
 		// アクターの更新
-		for (Actor* act : mActors)
+		for (Actor* act : p_actors)
 		{
 			act->Update();
 		}
@@ -85,54 +85,57 @@ void Game::Terminate()
 {
 	// 全アクターの解放
 	// アクターの解放時に連鎖的にコンポーネントも解放される
-	for (Actor* act : mActors)
+	for (Actor* act : p_actors)
 	{
-		auto iter = std::find(mActors.begin(), mActors.end(), act);
-		if (iter != mActors.end())
+		auto iter = std::find(p_actors.begin(), p_actors.end(), act);
+		if (iter != p_actors.end())
 		{
-			mActors.erase(iter);
+			p_actors.erase(iter);
 			delete act;
 		}
 	}
 
-	for (Actor* act : mPendingActors)
+	for (Actor* act : p_pendingActors)
 	{
-		auto iter = std::find(mPendingActors.begin(), mPendingActors.end(), act);
-		if (iter != mPendingActors.end())
+		auto iter = std::find(p_pendingActors.begin(), p_pendingActors.end(), act);
+		if (iter != p_pendingActors.end())
 		{
-			mPendingActors.erase(iter);
+			p_pendingActors.erase(iter);
 			delete act;
 		}
 	}
 
 	// 各マネージャの解放
-	delete p_componentManager;
-	p_componentManager = nullptr;
+	delete p_sceneManager;
+	p_sceneManager = nullptr;
 
 	delete p_inputManager;
 	p_inputManager = nullptr;
 
+	delete p_componentManager;
+	p_componentManager = nullptr;
+
 	delete p_soundManager;
 	p_soundManager = nullptr;
 
-	delete sceneManager;
-	sceneManager = nullptr;
-
 	delete p_observerManager;
 	p_observerManager = nullptr;
+
+	delete p_gameManager;
+	p_gameManager = nullptr;
 }
 
 // 新規アクターの追加
 void Game::AddActor(Actor* actor)
 {
 	// 保留に追加
-	if (mUpdatingActors)
+	if (m_updatingActors)
 	{
-		mPendingActors.emplace_back(actor);
+		p_pendingActors.emplace_back(actor);
 	}
 	else
 	{
-		mActors.emplace_back(actor);
+		p_actors.emplace_back(actor);
 	}
 }
 
@@ -140,21 +143,21 @@ void Game::AddActor(Actor* actor)
 void Game::RemoveActor(Actor* actor)
 {
 	// 保留中のActorに入っているか
-	auto iter = std::find(mPendingActors.begin(), mPendingActors.end(), actor);
-	if (iter != mPendingActors.end())
+	auto iter = std::find(p_pendingActors.begin(), p_pendingActors.end(), actor);
+	if (iter != p_pendingActors.end())
 	{
 		// 配列の最後と入れ替えてからポップする
-		std::iter_swap(iter, mPendingActors.end() - 1);
-		mPendingActors.pop_back();
+		std::iter_swap(iter, p_pendingActors.end() - 1);
+		p_pendingActors.pop_back();
 	}
 
 	// Actorに入っているか
-	iter = std::find(mActors.begin(), mActors.end(), actor);
-	if (iter != mActors.end())
+	iter = std::find(p_actors.begin(), p_actors.end(), actor);
+	if (iter != p_actors.end())
 	{
 		// 配列の最後と入れ替えてからポップする
-		std::iter_swap(iter, mActors.end() - 1);
-		mActors.pop_back();
+		std::iter_swap(iter, p_actors.end() - 1);
+		p_actors.pop_back();
 	}
 }
 
@@ -175,15 +178,15 @@ void Game::RemoveActorAll()
 {
 	// 全アクターの解放
 	// アクターの解放時に連鎖的にコンポーネントも解放される
-	while (!mActors.empty())
+	while (!p_actors.empty())
 	{
-		Actor* act = mActors.back();
+		Actor* act = p_actors.back();
 		delete act;
 	}
 
-	while (!mPendingActors.empty())
+	while (!p_pendingActors.empty())
 	{
-		Actor* act = mPendingActors.back();
+		Actor* act = p_pendingActors.back();
 		delete act;
 	}
 }
@@ -200,6 +203,7 @@ ComponentManager* Game::GetComponentManager() const
 	return p_componentManager;
 }
 
+// サウンド管理クラスの取得
 SoundManager* Game::GetSoundManager() const
 {
 	return p_soundManager;
@@ -211,12 +215,18 @@ ObserverManager* Game::GetObserverManager() const
 	return p_observerManager;
 }
 
+// ゲーム管理クラスの取得
+GameManager* Game::GetGameManager() const
+{
+	return p_gameManager;
+}
+
 // 入力の更新
 // 以降の処理の実行可否を返す
 bool Game::UpdateInput()
 {
 	// ロード中の時は問答無用でtrue
-	if (sceneManager->GetSceneStep() == SceneStep::Load)
+	if (p_sceneManager->GetSceneStep() == SceneStep::Load)
 	{
 		return true;
 	}

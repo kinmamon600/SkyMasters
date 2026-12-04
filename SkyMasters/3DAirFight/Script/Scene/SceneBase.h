@@ -21,8 +21,7 @@ public:
 		: p_sceneManager(sceneManager),p_gameManager(gameManager) {};
 
 	// 仮想デストラクタ
-	//virtual ~SceneBase() = default;
-	~SceneBase() {};
+	virtual ~SceneBase() = default;
 
 	// シーンの初期化
 	virtual void Initialize() = 0;
@@ -52,7 +51,7 @@ protected:
 
 private:
 	// シーン遷移するか
-	bool sceneChangeRequested = false;
+	bool m_sceneChangeRequested = false;
 
 };
 

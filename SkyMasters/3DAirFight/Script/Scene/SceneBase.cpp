@@ -4,11 +4,11 @@
 // シーン遷移するかの取得
 bool SceneBase::IsSceneChangeRequested() const
 {
-	return sceneChangeRequested;
+	return m_sceneChangeRequested;
 }
 
 // シーンの切り替えリクエスト
 void SceneBase::RequestSceneChange()
 {
-	sceneChangeRequested = true;
+	m_sceneChangeRequested = true;
 }

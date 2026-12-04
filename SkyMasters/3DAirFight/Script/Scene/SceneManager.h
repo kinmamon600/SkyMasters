@@ -5,12 +5,10 @@
 #include "SuperDxPhysics.h"
 #include "SceneDefine.h"
 #include "SceneBase.h"
+#include "Game/Game.h"
 
 #include <memory>
 #include <future>
-
-// 前方宣言
-class Game;
 
 /// <summary>
 /// シーンを管理する
@@ -18,8 +16,7 @@ class Game;
 class SceneManager {
 public:
 	// コンストラクタ
-	SceneManager(Game* game) 
-		: p_game(game), p_currentScene(nullptr), currentSceneType(SceneType::TitleScene), currentStep(SceneStep::Create) {}
+	SceneManager(Game* game) : p_game(game){}
 
 	// デストラクタ
 	~SceneManager();
@@ -33,20 +30,24 @@ public:
 	// 現在のシーンタイプの取得
 	SceneType GetSceneType() const;
 
+	// ゲームの取得
+	Game* GetGame() const;
+
 	// Lodingクルクルの描画
 	void DrawLoading();
 
+private:
 	// ゲーム
 	Game* p_game;
-private:
+
 	// 現在のシーン
-	std::unique_ptr<SceneBase> p_currentScene;
+	std::unique_ptr<SceneBase> p_currentScene = nullptr;
 
 	// 現在のシーンタイプ
-	SceneType currentSceneType;
+	SceneType m_currentSceneType = SceneType::TitleScene;
 
 	// 現在の処理段階
-	SceneStep currentStep;
+	SceneStep m_currentStep = SceneStep::Create;
 
 	// シーンの生成
 	void CreateScene();
@@ -71,7 +72,7 @@ private:
 	//bool isLoadStarted = false;		// 非同期処理を開始したか記録
 
 	// ロードアニメーションの管理
-	int loadingAngle = 0;
+	int m_loadingAngle = 0;
 
 	bool m_loadCheck = true;
 };

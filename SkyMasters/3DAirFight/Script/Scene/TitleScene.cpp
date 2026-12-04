@@ -27,13 +27,13 @@ bool TitleScene::Load()
 void TitleScene::Initialize()
 {
 	// 芥一の生成
-	startButtonObject = std::make_unique<Actor>(p_sceneManager->p_game);		// スタートボタン
-	endButtonObject = std::make_unique<Actor>(p_sceneManager->p_game);			// エンドボタン
-	buttonManagerObject = std::make_unique<Actor>(p_sceneManager->p_game);		// ボタンマネージャー
-	cameraObject = std::make_unique<Actor>(p_sceneManager->p_game);				// カメラ
-	backgroundObject = std::make_unique<Actor>(p_sceneManager->p_game);			// 背景
-	titleLogoObject = std::make_unique<Actor>(p_sceneManager->p_game);			// タイトルロゴ
-	bgmObject = std::make_unique<Actor>(p_sceneManager->p_game);				// BGM
+	startButtonObject = std::make_unique<Actor>(p_sceneManager->GetGame());		// スタートボタン
+	endButtonObject = std::make_unique<Actor>(p_sceneManager->GetGame());			// エンドボタン
+	buttonManagerObject = std::make_unique<Actor>(p_sceneManager->GetGame());		// ボタンマネージャー
+	cameraObject = std::make_unique<Actor>(p_sceneManager->GetGame());				// カメラ
+	backgroundObject = std::make_unique<Actor>(p_sceneManager->GetGame());			// 背景
+	titleLogoObject = std::make_unique<Actor>(p_sceneManager->GetGame());			// タイトルロゴ
+	bgmObject = std::make_unique<Actor>(p_sceneManager->GetGame());				// BGM
 
 	// ボタンマネージャー
 	new TitleButtonManager(buttonManagerObject.get(),this);

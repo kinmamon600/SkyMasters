@@ -28,8 +28,8 @@ public:
 	//void UpdateComponents();
 	virtual void UpdateActor();
 
-	State GetState() const { return mState; }
-	void SetState(State state) { mState = state; }
+	State GetState() const { return m_state; }
+	void SetState(State state) { m_state = state; }
 
 	// レイヤーの取得
 	ActorLayer GetLayer() const;
@@ -37,7 +37,7 @@ public:
 	// アクターの設定
 	void SetLayer(ActorLayer layer);
 
-	Game* GetGame() { return mGame; }
+	Game* GetGame() { return p_game; }
 
 	// コンポーネント管理クラスの取得
 	ComponentManager* GetComponentManager() const;
@@ -49,7 +49,7 @@ public:
 	template <typename T>
 	T* GetComponent()
 	{
-		for (Component* component : mComponents)
+		for (Component* component : p_components)
 		{
 			T* result = dynamic_cast<T*>(component);
 
@@ -62,10 +62,10 @@ public:
 	}
 
 private:
-	State mState;
+	State m_state;
 
-	std::vector<Component*> mComponents;
-	Game* mGame;
+	std::vector<Component*> p_components;
+	Game* p_game;
 
 	// 自身のレイヤー
 	ActorLayer m_layer = ActorLayer::Default;

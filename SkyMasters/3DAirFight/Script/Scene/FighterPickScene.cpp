@@ -79,7 +79,7 @@ void FighterPickScene::Initialize()
     // 機体のActorとCompの生成・ハンドルの設定
     for (short i = 0; i < dataNum; i++)
     {
-        bodyObject[i] = std::make_unique<Actor>(p_sceneManager->p_game);
+        bodyObject[i] = std::make_unique<Actor>(p_sceneManager->GetGame());
         
         UIRenderer* bodyUI = new UIRenderer(bodyObject[i].get());
         bodyUI->SetGrphHandle(bodyHandles[i]);
@@ -90,7 +90,7 @@ void FighterPickScene::Initialize()
     // 翼のActorとCompの生成・ハンドルの設定
     for (short i = 0; i < dataNum; i++)
     {
-        wingObject[i] = std::make_unique<Actor>(p_sceneManager->p_game);
+        wingObject[i] = std::make_unique<Actor>(p_sceneManager->GetGame());
         
         UIRenderer* wingUI = new UIRenderer(wingObject[i].get());
         wingUI->SetGrphHandle(wingHandles[i]);
@@ -101,7 +101,7 @@ void FighterPickScene::Initialize()
     // ディフューザーのActorとCompの生成・ハンドルの設定
     for (short i = 0; i < dataNum; i++)
     {
-        diffuserObject[i] = std::make_unique<Actor>(p_sceneManager->p_game);
+        diffuserObject[i] = std::make_unique<Actor>(p_sceneManager->GetGame());
         
         UIRenderer* diffUI = new UIRenderer(diffuserObject[i].get());
         diffUI->SetGrphHandle(diffuserHandles[i]);
@@ -110,10 +110,10 @@ void FighterPickScene::Initialize()
     }
 
     // 芥一の生成
-    cameraObject = std::make_unique<Actor>(p_sceneManager->p_game);
-    buttonManagerObject = std::make_unique<Actor>(p_sceneManager->p_game);
-    backgroundObject = std::make_unique<Actor>(p_sceneManager->p_game);
-    bgmObject = std::make_unique<Actor>(p_sceneManager->p_game);
+    cameraObject = std::make_unique<Actor>(p_sceneManager->GetGame());
+    buttonManagerObject = std::make_unique<Actor>(p_sceneManager->GetGame());
+    backgroundObject = std::make_unique<Actor>(p_sceneManager->GetGame());
+    bgmObject = std::make_unique<Actor>(p_sceneManager->GetGame());
 
     // カメラ 
     new Camera(cameraObject.get());
