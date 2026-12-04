@@ -26,7 +26,7 @@
 
 // コンストラクタ
 Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int beam, int reticle)
-	: Behavior(owner), m_playerNum(pl_num), m_beamModelHandle(beam)
+	: MonoBehavior(owner), m_playerNum(pl_num), m_beamModelHandle(beam)
 {
 	// レイヤー設定
 	owner->SetLayer(ActorLayer::Player);

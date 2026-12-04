@@ -1,13 +1,13 @@
 #pragma once
 
 // ライブラリ・ヘッダ
-#include "../../Component/Behavior.h"
+#include "../MonoBehavior.h"
 #include "../../Actor/Actor.h"
 
 /// <summary>
 /// 敵の基底クラス
 /// </summary>
-class EnemyBase : public Behavior
+class EnemyBase : public MonoBehavior
 {
 public:
 	// コンストラクタ

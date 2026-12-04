@@ -1,25 +1,25 @@
 // ライブラリ・ヘッダ
-#include "Behavior.h"
+#include "MonoBehavior.h"
 #include "SuperDxPhysics.h"
-#include "PhysicsCollider.h"
+#include "../Component/PhysicsCollider.h"
 #include "../Game/Game.h"
 #include "Actor/Actor.h"
 #include "../Game/ObserverManager/ObserverManager.h"
 
 // コンストラクタ
-Behavior::Behavior(Actor* owner) : Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour))
+MonoBehavior::MonoBehavior(Actor* owner) : Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour))
 {
-	m_owner->GetGame()->GetObserverManager()->AddBehavior(this);
+	m_owner->GetGame()->GetObserverManager()->AddMonoBehavior(this);
 }
 
 // デストラクタ
-Behavior::~Behavior()
+MonoBehavior::~MonoBehavior()
 {
-	m_owner->GetGame()->GetObserverManager()->RemoveBehavior(this);
+	m_owner->GetGame()->GetObserverManager()->RemoveMonoBehavior(this);
 }
 
 // コライダーがアタッチされている時、接触を判定する
-void Behavior::CheckContact(std::vector<Component*>& p_physicsColliders)
+void MonoBehavior::CheckContact(std::vector<Component*>& p_physicsColliders)
 {
 	// コライダーがアタッチされているか確認
 	PhysicsCollider* pc = m_owner->GetComponent<PhysicsCollider>();
@@ -77,7 +77,7 @@ void Behavior::CheckContact(std::vector<Component*>& p_physicsColliders)
 }
 
 // 通知を送信する
-void Behavior::Notify(EventList event)
+void MonoBehavior::Notify(EventList event)
 {
 	m_owner->GetGame()->GetObserverManager()->Notify(event);
 }

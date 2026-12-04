@@ -1,9 +1,9 @@
 #include"FighterPickButtonManager.h"
 #include"../../Screen/Screen.h"
-#include"../Input.h"
-#include"../UIRenderer.h"
-#include"../Transform.h"
-#include"../Sound.h"
+#include"../../Component/Input.h"
+#include"../../Component/UIRenderer.h"
+#include"../../Component/Transform.h"
+#include"../../Component/Sound.h"
 #include"../../Game/SoundManager/SoundLilst.h"
 
 // コンストラクタ

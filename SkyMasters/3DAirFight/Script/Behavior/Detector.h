@@ -3,13 +3,13 @@
 
 // ライブラリ・ヘッダ
 #include <functional>
-#include "../Component/Behavior.h"
+#include "MonoBehavior.h"
 #include "../Actor/Actor.h"
 
 /// <summary>
 /// 検知者
 /// </summary>
-class Detector : public Behavior
+class Detector : public MonoBehavior
 {
 public:
 	// コンストラクタ

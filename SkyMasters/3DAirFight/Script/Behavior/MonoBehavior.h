@@ -1,13 +1,13 @@
-#ifndef _BEHAVIOR_H
-#define _BEHAVIOR_H
+#ifndef _MONOBEHAVIOR_H
+#define _MONOBEHAVIOR_H
 
 // ライブラリ・ヘッダ
-#include <vector>
+#include<vector>
 
-#include <DxLib.h>
-#include "Component.h"
-#include "ComponentUpdateOrder.h"
-#include "../Game/ObserverManager/EventList.h"
+#include<DxLib.h>
+#include"../Component/Component.h"
+#include"../Component/ComponentUpdateOrder.h"
+#include"../Game/ObserverManager/EventList.h"
 
 // 前方宣言
 class Actor;
@@ -16,14 +16,14 @@ class Actor;
 /// ビヘイビア
 /// UnityのMonoBehaviorScriptに該当するクラスの基底クラス
 /// </summary>
-class Behavior : public Component
+class MonoBehavior : public Component
 {
 public:
 	// コンストラクタ
-	Behavior(Actor* owner);
+	MonoBehavior(Actor* owner);
 
 	// デストラクタ
-	virtual ~Behavior();
+	virtual ~MonoBehavior();
 
 	// コライダーがアタッチされている時、接触を判定する
 	void CheckContact(std::vector<Component*>& p_physicsColliders);
@@ -37,8 +37,6 @@ protected:
 
 	// 通知を送信する
 	void Notify(EventList event);
-
-private:
 
 };
 

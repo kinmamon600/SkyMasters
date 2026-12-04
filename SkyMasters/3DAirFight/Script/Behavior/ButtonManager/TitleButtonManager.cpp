@@ -1,6 +1,6 @@
 #include"TitleButtonManager.h"
-#include"../Input.h"
-#include "../Sound.h"
+#include"../../Component/Input.h"
+#include"../../Component/Sound.h"
 #include"../../Scene/SceneBase.h"
 
 void TitleButtonManager::Update()

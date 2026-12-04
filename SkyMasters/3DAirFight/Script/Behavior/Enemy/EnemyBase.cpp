@@ -4,7 +4,7 @@
 
 // コンストラクタ
 EnemyBase::EnemyBase(Actor* owner,int hp,int atk)
-	:Behavior(owner)
+	:MonoBehavior(owner)
 {
 	m_hp = hp;
 	m_attack = atk;
