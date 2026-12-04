@@ -15,16 +15,10 @@
 // “Ç‚İ‚İ
 bool TitleScene::Load()
 {
-	// ”ñ“¯ŠúŠJn
-	SetUseASyncLoadFlag(TRUE);
-
 	startHandle = LoadGraph("../Sprites/Button_START.png");
 	endHandle = LoadGraph("../Sprites/Button_END.png");
 	backgroundHandle = LoadGraph("../Sprites/Title_Background.png");
 	titleHandle = LoadGraph("../Sprites/Title.png");
-
-	// ”ñ“¯ŠúI—¹
-	SetUseASyncLoadFlag(FALSE);
 
 	return true;
 }

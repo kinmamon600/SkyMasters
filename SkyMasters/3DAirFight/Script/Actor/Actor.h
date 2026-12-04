@@ -42,7 +42,7 @@ public:
 	// コンポーネント管理クラスの取得
 	ComponentManager* GetComponentManager() const;
 
-	// Add/remove components
+	// コンポーネントの追加と削除
 	void AddComponent(Component* component);
 	void RemoveComponent(Component* component);
 
