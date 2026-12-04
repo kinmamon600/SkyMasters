@@ -16,7 +16,7 @@ class ControllerUI
 {
 public:
 	// コンストラクタ
-	ControllerUI(unsigned int x, unsigned int y, ControllerInput* input) : m_ox(x), m_oy(y), m_controllerInput(input) {};
+	ControllerUI(unsigned int x, unsigned int y, ControllerInput* input) : m_ox(x), m_oy(y), p_controllerInput(input) {};
 
 	// デストラクタ
 	~ControllerUI();
@@ -30,7 +30,7 @@ private:
 	unsigned int m_oy;
 
 	// コントローラの入力
-	ControllerInput* m_controllerInput;
+	ControllerInput* p_controllerInput;
 
 	// 入力時表示色
 	unsigned int m_colorOn = GetColor(255, 255, 255);

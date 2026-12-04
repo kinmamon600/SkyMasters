@@ -5,11 +5,11 @@
 #include "DxLib.h"  // https://dxlib.xsrv.jp/dxfunc.html
 
 // Direct系コントローラのボタンインデックス
-const int DIRECTINPUT_BUTTON_L = 4;
-const int DIRECTINPUT_BUTTON_R = 5;
-const int DIRECTINPUT_BUTTON_ZL = 6;
-const int DIRECTINPUT_BUTTON_ZR = 7;
-const int DIRECTINPUT_BUTTON_START = 9;
+const int DIRECTINPUT_BUTTON_L		= 4;
+const int DIRECTINPUT_BUTTON_R		= 5;
+const int DIRECTINPUT_BUTTON_ZL		= 6;
+const int DIRECTINPUT_BUTTON_ZR		= 7;
+const int DIRECTINPUT_BUTTON_START	= 9;
 const int DIRECTINPUT_BUTTON_SELECT = 8;
 
 /// <summary>
@@ -18,20 +18,20 @@ const int DIRECTINPUT_BUTTON_SELECT = 8;
 /// </summary>
 struct ControllerTypeKeyConfiguration
 {
-	int DINPUT_JOYSTATE::* leftXAxis = &DINPUT_JOYSTATE::X;		// 右スティックXのメンバ変数へのポインタ
-	int DINPUT_JOYSTATE::* leftYAxis = &DINPUT_JOYSTATE::Y;		// 右スティックYのメンバ変数へのポインタ
-	int DINPUT_JOYSTATE::* rightXAxis = &DINPUT_JOYSTATE::Z;	// 右スティックXのメンバ変数へのポインタ
-	int DINPUT_JOYSTATE::* rightYAxis = &DINPUT_JOYSTATE::Z;	// 右スティックYのメンバ変数へのポインタ
+	int DINPUT_JOYSTATE::* leftXAxis	= &DINPUT_JOYSTATE::X;	// 右スティックXのメンバ変数へのポインタ
+	int DINPUT_JOYSTATE::* leftYAxis	= &DINPUT_JOYSTATE::Y;	// 右スティックYのメンバ変数へのポインタ
+	int DINPUT_JOYSTATE::* rightXAxis	= &DINPUT_JOYSTATE::Z;	// 右スティックXのメンバ変数へのポインタ
+	int DINPUT_JOYSTATE::* rightYAxis	= &DINPUT_JOYSTATE::Z;	// 右スティックYのメンバ変数へのポインタ
 
-	unsigned int northIdx = 0;									// 北側ボタンの添え字
-	unsigned int eastIdx = 0;									// 東側ボタンの添え字
-	unsigned int southIdx = 0;									// 南側ボタンの添え字
-	unsigned int westIdx = 0;									// 西側ボタンの添え字
+	unsigned int northIdx	= 0;								// 北側ボタンの添え字
+	unsigned int eastIdx	= 0;								// 東側ボタンの添え字
+	unsigned int southIdx	= 0;								// 南側ボタンの添え字
+	unsigned int westIdx	= 0;								// 西側ボタンの添え字
 
-	unsigned int lIdx = DIRECTINPUT_BUTTON_L;					// Lボタンの添え字
-	unsigned int rIdx = DIRECTINPUT_BUTTON_R;					// Rボタンの添え字
-	unsigned int zlIdx = DIRECTINPUT_BUTTON_ZL;					// ZLボタンの添え字
-	unsigned int zrIdx = DIRECTINPUT_BUTTON_ZR;					// ZRボタンの添え字
+	unsigned int lIdx	= DIRECTINPUT_BUTTON_L;					// Lボタンの添え字
+	unsigned int rIdx	= DIRECTINPUT_BUTTON_R;					// Rボタンの添え字
+	unsigned int zlIdx	= DIRECTINPUT_BUTTON_ZL;				// ZLボタンの添え字
+	unsigned int zrIdx	= DIRECTINPUT_BUTTON_ZR;				// ZRボタンの添え字
 };
 
 // コントローラ種類別のキーコンフィグ設定

@@ -90,6 +90,9 @@ public:
 	VECTOR GetColliderRotate();
 
 protected:
+	// 当たり判定の表示色
+	const COLOR_U8 m_colliderColor = GetColorU8(255, 255, 255, 0);
+
 	// SDP上のオブジェクトID
 	int m_sdpID = -1;
 
