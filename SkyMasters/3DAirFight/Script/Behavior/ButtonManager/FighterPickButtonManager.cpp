@@ -8,9 +8,9 @@
 
 // コンストラクタ
 FighterPickButtonManager::FighterPickButtonManager(Actor* owner,
-	const std::vector<std::unique_ptr<Actor>>& body,
-	const std::vector<std::unique_ptr<Actor>>& wing,
-	const std::vector<std::unique_ptr<Actor>>& diffuser,
+	const std::vector<Actor*>& body,
+	const std::vector<Actor*>& wing,
+	const std::vector<Actor*>& diffuser,
 	FighterDataLoader& loader,
 	SceneBase* base)
 	:Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour)),
