@@ -62,20 +62,24 @@ public:
 	VECTOR m_dispCenter = VGet(0.0f, 0.0f, 0.0f);		// 画面中心
 
 	const float m_cameraFixationOffset = 80.0f;			// 注視点のオフセット
-	const float m_cameraDefaultPitchAngle = 4.0f;		// ニュートラル時のカメラ傾き
+	const float m_cameraDefaultPitchAngle = 3.0f;		// ニュートラル時のカメラ傾き
 	const float m_cameraDistance = 140.0f;				// 注視点とカメラの間隔
 
 	const float m_cameraCenterAreaX = 40.0f;			// 画面上のカメラ移動範囲X
 	const float m_cameraCenterAreaY = 30.0f;			// 画面上のカメラ移動範囲Y
 
 	const float m_cameraYawAngle = 8.75f;				// カメラのヨー方向最大角度
-	const float m_cameraPitchAngle = 5.5f;				// カメラのピッチ方向最大角度
+	const float m_cameraPitchAngle = 4.5f;				// カメラのピッチ方向最大角度
 
 	const float m_cameraTurnDistanceX = 9.4f;			// X方向の間隔補正値
-	const float m_cameraTurnDistanceY = 8.5f;			// Y方向の間隔補正値
+	const float m_cameraTurnDistanceY = 7.5f;			// Y方向の間隔補正値
 
 	const float m_cameraAutomaticSpeed = 300.0f;		// オートマチック制御時のカメラ移動速度
 	const float m_cameraFixationSpeed = 1.0f;			// オートマチック制御時の注視点移動速度
+
+	const float m_maxFov = 75.0f;						// 最大視野角
+	const float m_defaultFov = 60.0f;					// 通常視野角
+	const float m_minFov = 50.0f;						// 最小視野角
 
 	// 処理用の変数群
 	float m_currentSpeed = m_defaultSpeed;				// 前に進む速度 ブーストとかエアブレーキのときはコレを変更
