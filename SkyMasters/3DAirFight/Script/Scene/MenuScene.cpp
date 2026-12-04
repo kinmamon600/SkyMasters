@@ -1,18 +1,19 @@
 #include"DxLib.h"
-#include "MenuScene.h"
-#include "SceneManager.h"
+#include"MenuScene.h"
+#include"SceneManager.h"
 #include"../Game/GameManager.h"
-#include "../Screen/Screen.h"
-#include "../Component/UIRenderer.h"
-#include "../Component/Transform.h"
-#include "../Component/Sound.h"
-#include "../Component/BackgroundRenderer.h"
-#include "../Component/Input.h"
-#include "../Component/Camera.h"
-#include "../Component/ButtonManager/MenuButtonManager.h"
+#include"../Screen/Screen.h"
+#include"../Component/UIRenderer.h"
+#include"../Component/Transform.h"
+#include"../Component/Sound.h"
+#include"../Component/BackgroundRenderer.h"
+#include"../Component/Input.h"
+#include"../Component/Camera.h"
+#include"../Component/ButtonManager/MenuButtonManager.h"
 
 bool MenuScene::Load()
 {
+	// 画像の読み込み
 	for (short i = 0;i < 4;i++)
 	{
 		m_buttonHandle[i] = LoadGraph("../Sprites/Bom.png");
@@ -61,6 +62,7 @@ void MenuScene::Initialize()
 
 void MenuScene::Execute()
 {
+	// 選択中のボタンのサイズ変更
 	MenuButtonManager* bmComp = m_buttonManager->GetComponent<MenuButtonManager>();
 	for (short i = 0;i < 4;i++)
 	{

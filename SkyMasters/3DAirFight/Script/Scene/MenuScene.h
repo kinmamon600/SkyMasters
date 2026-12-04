@@ -28,7 +28,7 @@ private:
     std::unique_ptr<std::array<Actor*,4>> m_button;
     std::unique_ptr<Actor> m_buttonManager;
 
-    std::array<int, 4> m_buttonHandle;  // ボタンのハンドル
+    std::array<int, 4> m_buttonHandle{};  // ボタンのハンドル
     int backgroundHandle = -1;
     int titleHandle = -1;
 };

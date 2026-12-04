@@ -21,7 +21,8 @@ public:
 		: p_sceneManager(sceneManager),p_gameManager(gameManager) {};
 
 	// 仮想デストラクタ
-	virtual ~SceneBase() = default;
+	//virtual ~SceneBase() = default;
+	~SceneBase(){}
 
 	// シーンの初期化
 	virtual void Initialize() = 0;

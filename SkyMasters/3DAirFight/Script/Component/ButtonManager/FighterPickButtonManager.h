@@ -10,9 +10,9 @@ class FighterPickButtonManager : public Component
 {
 public:
 	FighterPickButtonManager(Actor* owner,
-		const std::vector<std::unique_ptr<Actor>>& body,
-		const std::vector<std::unique_ptr<Actor>>& wing,
-		const std::vector<std::unique_ptr<Actor>>& diffuser,
+		const std::vector<Actor*>& body,
+		const std::vector<Actor*>& wing,
+		const std::vector<Actor*>& diffuser,
 		FighterDataLoader& loader,
 		SceneBase* base);
 
@@ -40,9 +40,9 @@ private:
 
 	const short partsNum = 3;
 
-	const std::vector<std::unique_ptr<Actor>>& m_bodyObject;
-	const std::vector<std::unique_ptr<Actor>>& m_wingObject;
-	const std::vector<std::unique_ptr<Actor>>& m_diffObject;
+	const std::vector<Actor* >& m_bodyObject;
+	const std::vector<Actor*>& m_wingObject;
+	const std::vector<Actor*>& m_diffObject;
 
 	int bodyID = 0;
 	int wingID = 0;

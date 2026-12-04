@@ -2,7 +2,7 @@
 #include"SceneManager.h"
 #include"../Screen/Screen.h"
 #include"../Game/Game.h"
-#include "../Game/SoundManager/SoundLilst.h"
+#include"../Game/SoundManager/SoundLilst.h"
 #include"../Component/ButtonManager/TitleButtonManager.h"
 #include"../Component/Input.h"
 #include"../Component/Camera.h"
@@ -38,7 +38,7 @@ void TitleScene::Initialize()
 
 	// カメラ
 	Actor* camera = new Actor(p_sceneManager->GetGame());
-	Camera* CameraComp = new Camera(camera);
+	new Camera(camera);
 	
 	// スタートボタン
 	UIRenderer* startSprite = new UIRenderer(m_startObject.get());
