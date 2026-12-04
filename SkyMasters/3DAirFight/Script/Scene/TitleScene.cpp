@@ -27,59 +27,58 @@ bool TitleScene::Load()
 void TitleScene::Initialize()
 {
 	// 芥一の生成
-	startButtonObject = std::make_unique<Actor>(p_sceneManager->GetGame());		// スタートボタン
-	endButtonObject = std::make_unique<Actor>(p_sceneManager->GetGame());			// エンドボタン
-	buttonManagerObject = std::make_unique<Actor>(p_sceneManager->GetGame());		// ボタンマネージャー
-	cameraObject = std::make_unique<Actor>(p_sceneManager->GetGame());				// カメラ
-	backgroundObject = std::make_unique<Actor>(p_sceneManager->GetGame());			// 背景
-	titleLogoObject = std::make_unique<Actor>(p_sceneManager->GetGame());			// タイトルロゴ
-	bgmObject = std::make_unique<Actor>(p_sceneManager->GetGame());				// BGM
+	m_startObject = std::make_unique<Actor>(p_sceneManager->GetGame());
+	m_endObject = std::make_unique<Actor>(p_sceneManager->GetGame());
+	m_buttonManagerObject = std::make_unique<Actor>(p_sceneManager->GetGame());	// ボタンマネージャー
 
 	// ボタンマネージャー
-	new TitleButtonManager(buttonManagerObject.get(),this);
-	new Input(buttonManagerObject.get());
-	new Sound(buttonManagerObject.get());
+	new TitleButtonManager(m_buttonManagerObject.get(),this);
+	new Input(m_buttonManagerObject.get());
+	new Sound(m_buttonManagerObject.get());
 
 	// カメラ
-	new Camera(cameraObject.get());
+	Actor* camera = new Actor(p_sceneManager->GetGame());
+	new Camera(camera);
 	
 	// スタートボタン
-	UIRenderer* startSprite = new UIRenderer(startButtonObject.get());
+	UIRenderer* startSprite = new UIRenderer(m_startObject.get());
 	startSprite->SetGrphHandle(startHandle);
-	Transform* startTr = new Transform(startButtonObject.get());
+	Transform* startTr = new Transform(m_startObject.get());
 	startTr->SetPosition(VGet(Screen::Width / 3, Screen::Height / 3 * 2, 0.0f));
 
 	// エンドボタン
-	UIRenderer* endSprite = new UIRenderer(endButtonObject.get());
+	UIRenderer* endSprite = new UIRenderer(m_endObject.get());
 	endSprite->SetGrphHandle(endHandle);
-	Transform* endTr = new Transform(endButtonObject.get());
+	Transform* endTr = new Transform(m_endObject.get());
 	endTr->SetPosition(VGet(Screen::Width / 3 * 2, Screen::Height / 3 * 2, 0.0f));
 
 	// 背景
-	BackgroundRenderer* backComp = new BackgroundRenderer(backgroundObject.get());
+	Actor* back = new Actor(p_sceneManager->GetGame());
+	BackgroundRenderer* backComp = new BackgroundRenderer(back);
 	backComp->SetGrphHandle(backgroundHandle);
 
 	// タイトルロゴ
-	UIRenderer* titleUI = new UIRenderer(titleLogoObject.get());
+	Actor* title = new Actor(p_sceneManager->GetGame());
+	UIRenderer* titleUI = new UIRenderer(title);
 	titleUI->SetGrphHandle(titleHandle);
-	Transform* titleTr = new Transform(titleLogoObject.get());
+	Transform* titleTr = new Transform(title);
 	titleTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 3 * 1, 0.0f));
 	titleTr->SetScale(VGet(1.5f, 1.5f, 0.0f));
 
 	// BGM
-	Sound* bgm = new Sound(bgmObject.get());
-	bgm->PlayBGM(BGM::Title);
+	Actor* bgm = new Actor(p_sceneManager->GetGame());
+	Sound* bgmComp = new Sound(bgm);
+	bgmComp->PlayBGM(BGM::Title);
 }
 
 // 更新
 void TitleScene::Execute()
 {
-	Transform* startTr = startButtonObject->GetComponent<Transform>();
+	Transform* startTr = m_startObject->GetComponent<Transform>();
+	Transform* endTr = m_endObject->GetComponent<Transform>();
+	TitleButtonManager* buttonComp = m_buttonManagerObject->GetComponent<TitleButtonManager>();
 
-	Transform* endTr = endButtonObject->GetComponent<Transform>();
-
-	TitleButtonManager* buttonComp = buttonManagerObject->GetComponent<TitleButtonManager>();
-
+	// 選択されているボタンのサイズを大きくする
 	switch (buttonComp->m_currentButton)
 	{
 	case TitleButtonManager::TitleButtonType::Start:
@@ -98,12 +97,11 @@ void TitleScene::Execute()
 // 終了
 SceneType TitleScene::Terminate()
 {
-	TitleButtonManager* buttonComp = buttonManagerObject->GetComponent<TitleButtonManager>();
+	TitleButtonManager* buttonComp = m_buttonManagerObject->GetComponent<TitleButtonManager>();
 
 	switch (buttonComp->m_currentButton)
 	{
 	case TitleButtonManager::TitleButtonType::Start:
-		//return SceneType::FighterPickScene;
 		return SceneType::MenuScene;
 		break;
 	case TitleButtonManager::TitleButtonType::End:

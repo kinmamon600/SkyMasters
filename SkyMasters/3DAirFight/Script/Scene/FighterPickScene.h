@@ -27,17 +27,11 @@ public:
     SceneType Terminate() override;
 
 private:
-    std::unique_ptr<Actor> cameraObject;
-    std::unique_ptr<Actor> buttonManagerObject;
-    std::unique_ptr<Actor> backgroundObject;
-    std::vector<std::unique_ptr<Actor>>  bodyObject;
-    std::vector<std::unique_ptr<Actor>>  wingObject;
-    std::vector<std::unique_ptr<Actor>>  diffuserObject;
-    std::unique_ptr<Actor> bgmObject;
+    std::unique_ptr<Actor> m_buttonManagerObject;
 
-    std::vector<int> bodyHandles;
-    std::vector<int> wingHandles;
-    std::vector<int> diffuserHandles;
+    std::vector<int> m_bodyHandles;
+    std::vector<int> m_wingHandles;
+    std::vector<int> m_diffuserHandles;
 
     FighterDataLoader m_loader;
 

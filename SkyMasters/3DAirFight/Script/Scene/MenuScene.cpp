@@ -13,6 +13,7 @@
 
 bool MenuScene::Load()
 {
+	// 画像の読み込み
 	for (short i = 0;i < 4;i++)
 	{
 		m_buttonHandle[i] = LoadGraph("../Sprites/Bom.png");
@@ -61,6 +62,7 @@ void MenuScene::Initialize()
 
 void MenuScene::Execute()
 {
+	// 選択中のボタンのサイズ変更
 	MenuButtonManager* bmComp = m_buttonManager->GetComponent<MenuButtonManager>();
 	for (short i = 0;i < 4;i++)
 	{

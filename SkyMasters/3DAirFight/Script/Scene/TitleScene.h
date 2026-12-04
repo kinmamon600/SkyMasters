@@ -21,13 +21,9 @@ public:
     SceneType Terminate() override;
 
 private:
-    std::unique_ptr<Actor> startButtonObject;      // スタートボタン
-    std::unique_ptr<Actor> endButtonObject;        // エンドボタン
-    std::unique_ptr<Actor> buttonManagerObject;    // ボタンマネージャー
-    std::unique_ptr<Actor> cameraObject;           // カメラ
-    std::unique_ptr<Actor> backgroundObject;       // 背景
-    std::unique_ptr<Actor> titleLogoObject;        // タイトルロゴ
-    std::unique_ptr<Actor> bgmObject;              // BGM
+    std::unique_ptr<Actor> m_startObject;
+    std::unique_ptr<Actor> m_endObject;
+    std::unique_ptr<Actor> m_buttonManagerObject;    // ボタンマネージャー
 
     // 画像ハンドル
     int startHandle = -1;        // スタートボタン
