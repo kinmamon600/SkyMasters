@@ -192,28 +192,28 @@ ControllerDeviceData ControllerInput::GetDeviceData()			const { return m_deviceD
 // 入力のクリア
 void ControllerInput::ClearInput()
 {
-	m_leftX = 0;
-	m_leftY = 0;
-	m_rightX = 0;
-	m_rightY = 0;
+	m_leftX		= 0;
+	m_leftY		= 0;
+	m_rightX	= 0;
+	m_rightY	= 0;
 
-	m_currentArrowUp = false;
+	m_currentArrowUp	= false;
 	m_currentArrowRight = false;
-	m_currentArrowDown = false;
-	m_currentArrowLeft = false;
+	m_currentArrowDown	= false;
+	m_currentArrowLeft	= false;
 
-	m_currentNorth = false;
-	m_currentEast = false;
-	m_currentSouth = false;
-	m_currentWest = false;
+	m_currentNorth		= false;
+	m_currentEast		= false;
+	m_currentSouth		= false;
+	m_currentWest		= false;
 
-	m_currentL = false;
-	m_currentR = false;
-	m_currentZL = false;
-	m_currentZR = false;
+	m_currentL			= false;
+	m_currentR			= false;
+	m_currentZL			= false;
+	m_currentZR			= false;
 
-	m_currentStart = false;
-	m_currentSelect = false;
+	m_currentStart		= false;
+	m_currentSelect		= false;
 
 	SetPreviousInput();
 }
@@ -227,23 +227,23 @@ void ControllerInput::UpdateControllerNumber(int new_num)
 // 1つ前の入力の設定
 void ControllerInput::SetPreviousInput()
 {
-	m_previousArrowUp = m_currentArrowUp;
-	m_previousArrowRight = m_currentArrowRight;
-	m_previousArrowDown = m_currentArrowDown;
-	m_previousArrowLeft = m_currentArrowLeft;
+	m_previousArrowUp		= m_currentArrowUp;
+	m_previousArrowRight	= m_currentArrowRight;
+	m_previousArrowDown		= m_currentArrowDown;
+	m_previousArrowLeft		= m_currentArrowLeft;
 
-	m_previousNorth = m_currentNorth;
-	m_previousEast = m_currentEast;
-	m_previousSouth = m_currentSouth;
-	m_previousWest = m_currentWest;
+	m_previousNorth			= m_currentNorth;
+	m_previousEast			= m_currentEast;
+	m_previousSouth			= m_currentSouth;
+	m_previousWest			= m_currentWest;
 
-	m_previousL = m_currentL;
-	m_previousR = m_currentR;
-	m_previousZL = m_currentZL;
-	m_previousZR = m_currentZR;
+	m_previousL				= m_currentL;
+	m_previousR				= m_currentR;
+	m_previousZL			= m_currentZL;
+	m_previousZR			= m_currentZR;
 
-	m_previousStart = m_currentStart;
-	m_previousSelect = m_currentSelect;
+	m_previousStart			= m_currentStart;
+	m_previousSelect		= m_currentSelect;
 }
 
 // XBOXコントローラとしての入力更新
@@ -267,23 +267,23 @@ void ControllerInput::UpdateXboxInput()
 	JoyStickNormalization(&m_leftX, &m_leftY);
 	JoyStickNormalization(&m_rightX, &m_rightY);
 
-	m_currentArrowUp = input_state.Buttons[XINPUT_BUTTON_DPAD_UP];
+	m_currentArrowUp	= input_state.Buttons[XINPUT_BUTTON_DPAD_UP];
 	m_currentArrowRight = input_state.Buttons[XINPUT_BUTTON_DPAD_RIGHT];
-	m_currentArrowDown = input_state.Buttons[XINPUT_BUTTON_DPAD_DOWN];
-	m_currentArrowLeft = input_state.Buttons[XINPUT_BUTTON_DPAD_LEFT];
+	m_currentArrowDown	= input_state.Buttons[XINPUT_BUTTON_DPAD_DOWN];
+	m_currentArrowLeft	= input_state.Buttons[XINPUT_BUTTON_DPAD_LEFT];
 
-	m_currentNorth = input_state.Buttons[XINPUT_BUTTON_Y];
-	m_currentEast = input_state.Buttons[XINPUT_BUTTON_B];
-	m_currentSouth = input_state.Buttons[XINPUT_BUTTON_A];
-	m_currentWest = input_state.Buttons[XINPUT_BUTTON_X];
+	m_currentNorth		= input_state.Buttons[XINPUT_BUTTON_Y];
+	m_currentEast		= input_state.Buttons[XINPUT_BUTTON_B];
+	m_currentSouth		= input_state.Buttons[XINPUT_BUTTON_A];
+	m_currentWest		= input_state.Buttons[XINPUT_BUTTON_X];
 
-	m_currentL = input_state.Buttons[XINPUT_BUTTON_LEFT_SHOULDER];
-	m_currentR = input_state.Buttons[XINPUT_BUTTON_RIGHT_SHOULDER];
-	m_currentZL = (input_state.LeftTrigger > XBOX_TRIGGER_THRESHOLD) ? true : false;
-	m_currentZR = (input_state.RightTrigger > XBOX_TRIGGER_THRESHOLD) ? true : false;
+	m_currentL			= input_state.Buttons[XINPUT_BUTTON_LEFT_SHOULDER];
+	m_currentR			= input_state.Buttons[XINPUT_BUTTON_RIGHT_SHOULDER];
+	m_currentZL			= (input_state.LeftTrigger > XBOX_TRIGGER_THRESHOLD) ? true : false;
+	m_currentZR			= (input_state.RightTrigger > XBOX_TRIGGER_THRESHOLD) ? true : false;
 
-	m_currentStart = input_state.Buttons[XINPUT_BUTTON_START];
-	m_currentSelect = input_state.Buttons[XINPUT_BUTTON_BACK];
+	m_currentStart		= input_state.Buttons[XINPUT_BUTTON_START];
+	m_currentSelect		= input_state.Buttons[XINPUT_BUTTON_BACK];
 }
 
 // Directコントローラとしての入力更新
@@ -347,17 +347,17 @@ void ControllerInput::UpdateDirectInput()
 		break;
 	}
 
-	m_currentNorth = input_state.Buttons[m_keyConfiguration.northIdx];
-	m_currentEast = input_state.Buttons[m_keyConfiguration.eastIdx];
-	m_currentSouth = input_state.Buttons[m_keyConfiguration.southIdx];
-	m_currentWest = input_state.Buttons[m_keyConfiguration.westIdx];
+	m_currentNorth	= input_state.Buttons[m_keyConfiguration.northIdx];
+	m_currentEast	= input_state.Buttons[m_keyConfiguration.eastIdx];
+	m_currentSouth	= input_state.Buttons[m_keyConfiguration.southIdx];
+	m_currentWest	= input_state.Buttons[m_keyConfiguration.westIdx];
 
-	m_currentL = input_state.Buttons[m_keyConfiguration.lIdx];
-	m_currentR = input_state.Buttons[m_keyConfiguration.rIdx];
-	m_currentZL = input_state.Buttons[m_keyConfiguration.zlIdx];
-	m_currentZR = input_state.Buttons[m_keyConfiguration.zrIdx];
+	m_currentL		= input_state.Buttons[m_keyConfiguration.lIdx];
+	m_currentR		= input_state.Buttons[m_keyConfiguration.rIdx];
+	m_currentZL		= input_state.Buttons[m_keyConfiguration.zlIdx];
+	m_currentZR		= input_state.Buttons[m_keyConfiguration.zrIdx];
 	
-	m_currentStart = input_state.Buttons[DIRECTINPUT_BUTTON_START];
+	m_currentStart	= input_state.Buttons[DIRECTINPUT_BUTTON_START];
 	m_currentSelect = input_state.Buttons[DIRECTINPUT_BUTTON_SELECT];
 }
 

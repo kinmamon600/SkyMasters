@@ -7,7 +7,7 @@
 // デストラクタ
 ControllerUI::~ControllerUI()
 {
-	m_controllerInput = nullptr;
+	p_controllerInput = nullptr;
 }
 
 // 入力状態の描画
@@ -20,7 +20,7 @@ void ControllerUI::Disp()
 	unsigned int center_y = m_ox + Screen::Height / 4;
 
 	// コントローラ種類に合わせて描画変更
-	switch (m_controllerInput->GetControllerType())
+	switch (p_controllerInput->GetControllerType())
 	{
 	case DX_PADTYPE_XBOX_360:
 	case DX_PADTYPE_XBOX_ONE:
@@ -62,8 +62,8 @@ unsigned int ControllerUI::ButtonColor(bool button)
 // Lスティックの描画
 void ControllerUI::DispStickL(unsigned int x, unsigned int y)
 {
-	int jx = m_controllerInput->GetLeftX();
-	int jy = m_controllerInput->GetLeftY();
+	int jx = p_controllerInput->GetLeftX();
+	int jy = p_controllerInput->GetLeftY();
 	float j_mag = (float)m_areaRadius / (float)ANALOG_INPUT_MAX;
 	DrawCircle(x, y, m_areaRadius, m_colorOff, FALSE);
 	DrawCircle(x + jx * j_mag, y - jy * j_mag, m_buttonRadius, m_colorOn, TRUE);
@@ -72,8 +72,8 @@ void ControllerUI::DispStickL(unsigned int x, unsigned int y)
 // Rスティックの描画
 void ControllerUI::DispStickR(unsigned int x, unsigned int y)
 {
-	int jx = m_controllerInput->GetRightX();
-	int jy = m_controllerInput->GetRightY();
+	int jx = p_controllerInput->GetRightX();
+	int jy = p_controllerInput->GetRightY();
 	float j_mag = (float)m_areaRadius / (float)ANALOG_INPUT_MAX;
 	DrawCircle(x, y, m_areaRadius, m_colorOff, FALSE);
 	DrawCircle(x + jx * j_mag, y - jy * j_mag, m_buttonRadius, m_colorOn, TRUE);
@@ -83,20 +83,20 @@ void ControllerUI::DispStickR(unsigned int x, unsigned int y)
 void ControllerUI::Disp4Button(unsigned int x, unsigned int y)
 {
 	int offset = m_areaRadius - m_buttonRadius;
-	DrawCircle(x, y - offset, m_buttonRadius, ButtonColor(m_controllerInput->GetNorth()), TRUE);
-	DrawCircle(x, y + offset, m_buttonRadius, ButtonColor(m_controllerInput->GetSouth()), TRUE);
-	DrawCircle(x - offset, y, m_buttonRadius, ButtonColor(m_controllerInput->GetWest()), TRUE);
-	DrawCircle(x + offset, y, m_buttonRadius, ButtonColor(m_controllerInput->GetEast()), TRUE);
+	DrawCircle(x, y - offset, m_buttonRadius, ButtonColor(p_controllerInput->GetNorth()), TRUE);
+	DrawCircle(x, y + offset, m_buttonRadius, ButtonColor(p_controllerInput->GetSouth()), TRUE);
+	DrawCircle(x - offset, y, m_buttonRadius, ButtonColor(p_controllerInput->GetWest()), TRUE);
+	DrawCircle(x + offset, y, m_buttonRadius, ButtonColor(p_controllerInput->GetEast()), TRUE);
 }
 
 // 十字キーの描画
 void ControllerUI::DispArrow(unsigned int x, unsigned int y)
 {
 	int offset = m_areaRadius - m_buttonRadius;
-	DrawBox(x - m_buttonRadius, y - offset - m_buttonRadius, x + m_buttonRadius, y - offset + m_buttonRadius, ButtonColor(m_controllerInput->GetArrowUp()), TRUE);
-	DrawBox(x - m_buttonRadius, y + offset - m_buttonRadius, x + m_buttonRadius, y + offset + m_buttonRadius, ButtonColor(m_controllerInput->GetArrowDown()), TRUE);
-	DrawBox(x - offset - m_buttonRadius, y - m_buttonRadius, x - offset + m_buttonRadius, y + m_buttonRadius, ButtonColor(m_controllerInput->GetArrowLeft()), TRUE);
-	DrawBox(x + offset - m_buttonRadius, y - m_buttonRadius, x + offset + m_buttonRadius, y + m_buttonRadius, ButtonColor(m_controllerInput->GetArrowRight()), TRUE);
+	DrawBox(x - m_buttonRadius, y - offset - m_buttonRadius, x + m_buttonRadius, y - offset + m_buttonRadius, ButtonColor(p_controllerInput->GetArrowUp()), TRUE);
+	DrawBox(x - m_buttonRadius, y + offset - m_buttonRadius, x + m_buttonRadius, y + offset + m_buttonRadius, ButtonColor(p_controllerInput->GetArrowDown()), TRUE);
+	DrawBox(x - offset - m_buttonRadius, y - m_buttonRadius, x - offset + m_buttonRadius, y + m_buttonRadius, ButtonColor(p_controllerInput->GetArrowLeft()), TRUE);
+	DrawBox(x + offset - m_buttonRadius, y - m_buttonRadius, x + offset + m_buttonRadius, y + m_buttonRadius, ButtonColor(p_controllerInput->GetArrowRight()), TRUE);
 }
 
 // 個別の円形ボタンを描画
