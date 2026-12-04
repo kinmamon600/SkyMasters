@@ -56,6 +56,7 @@
     <ClCompile Include="Script\Behavior\Detector.cpp" />
     <ClCompile Include="Script\Scene\MenuScene.cpp" />
     <ClCompile Include="Script\Component\ButtonManager\MenuButtonManager.cpp" />
+    <ClCompile Include="Script\Component\PhysicsColliderCapsule.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -126,5 +127,6 @@
     <ClInclude Include="Script\Behavior\Detector.h" />
     <ClInclude Include="Script\Scene\MenuScene.h" />
     <ClInclude Include="Script\Component\ButtonManager\MenuButtonManager.h" />
+    <ClInclude Include="Script\Component\PhysicsColliderCapsule.h" />
   </ItemGroup>
 </Project>

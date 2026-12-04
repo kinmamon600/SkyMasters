@@ -183,6 +183,7 @@
     <ClCompile Include="Script\Loader\FighterDataLoader.cpp" />
     <ClCompile Include="Script\Loader\LoaderBase.cpp" />
     <ClCompile Include="Script\Game\ObserverManager\ObserverManager.cpp" />
+    <ClCompile Include="Script\Component\PhysicsColliderCapsule.cpp" />
     <ClCompile Include="Script\Scene\FighterPickScene.cpp" />
     <ClCompile Include="Script\Scene\MenuScene.cpp" />
     <ClCompile Include="Script\Scene\SceneManager.cpp" />
@@ -224,6 +225,7 @@
     <ClInclude Include="Script\Actor\Actor.h" />
     <ClInclude Include="Script\Component\PhysicsCollider.h" />
     <ClInclude Include="Script\Component\PhysicsColliderBox.h" />
+    <ClInclude Include="Script\Component\PhysicsColliderCapsule.h" />
     <ClInclude Include="Script\Component\PhysicsColliderCylinder.h" />
     <ClInclude Include="Script\Component\PhysicsColliderSphere.h" />
     <ClInclude Include="Script\Component\Sound.h" />
