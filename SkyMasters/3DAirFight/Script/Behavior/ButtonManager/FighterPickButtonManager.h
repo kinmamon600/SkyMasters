@@ -13,6 +13,9 @@ public:
 		const std::vector<Actor*>& body,
 		const std::vector<Actor*>& wing,
 		const std::vector<Actor*>& diffuser,
+		const std::vector<int> bodyHandles,
+		const std::vector<int> wingHandles,
+		const std::vector<int> diffuserHandles,
 		FighterDataLoader& loader,
 		SceneBase* base);
 
@@ -37,12 +40,18 @@ public:
 	short GetDiffuserID();
 
 private:
-
+	// body.wing.diffの３つ
 	const short partsNum = 3;
 
+	//　各パーツのオブジェクト
 	const std::vector<Actor* >& m_bodyObject;
 	const std::vector<Actor*>& m_wingObject;
 	const std::vector<Actor*>& m_diffObject;
+
+	// 各パーツの画像ハンドル
+	const std::vector<int> m_bodyHandles;
+	const std::vector<int> m_wingHandles;
+	const std::vector<int> m_diffuserHandles;
 
 	int bodyID = 0;
 	int wingID = 0;

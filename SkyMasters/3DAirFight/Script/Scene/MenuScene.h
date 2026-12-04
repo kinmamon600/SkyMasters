@@ -3,7 +3,6 @@
 #include "SceneBase.h"
 #include "../Actor/Actor.h"
 
-#include <vector>
 #include <array>
 #include <memory>
 
@@ -25,7 +24,6 @@ public:
     SceneType Terminate() override;
 
 private:
-    std::unique_ptr<std::array<Actor*,4>> m_button;
     std::unique_ptr<Actor> m_buttonManager;
 
     std::array<int, 4> m_buttonHandle{};  // ボタンのハンドル
