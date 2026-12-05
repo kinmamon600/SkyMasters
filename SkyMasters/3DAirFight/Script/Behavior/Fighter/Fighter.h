@@ -43,7 +43,7 @@ private:
 	unsigned short m_playerNum = 1;
 
 	// 自機の移動パラメータ群
-	FighterMoveParameters m_moveParams = {};
+	//FighterMoveParameters m_moveParams = {};
 
 	// 自機のカメラパラメータ群
 	FighterCameraParameters m_cameraParams = {};
