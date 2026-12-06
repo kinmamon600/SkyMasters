@@ -8,12 +8,18 @@
 
 // コンストラクタ
 FighterPickButtonManager::FighterPickButtonManager(Actor* owner,
+<<<<<<< HEAD
 	const std::vector<Actor*>& body,
 	const std::vector<Actor*>& wing,
 	const std::vector<Actor*>& diffuser,
 	const std::vector<int> bodyHandles,
 	const std::vector<int> wingHandles,
 	const std::vector<int> diffuserHandles,
+=======
+	const std::vector<Actor*> body,
+	const std::vector<Actor*> wing,
+	const std::vector<Actor*> diffuser,
+>>>>>>> main
 	FighterDataLoader& loader,
 	SceneBase* base)
 	:Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour)),
