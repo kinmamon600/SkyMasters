@@ -18,8 +18,8 @@
 #include "Component/UIRenderer.h"
 
 // コンストラクタ
-Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, FighterData* body_data, FighterData* wing_data, FighterData* diffuser_data)
-	: MonoBehavior(owner)
+Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat)
+	: MonoBehavior(owner), m_playerNum(pl_num)
 {
 	// レイヤー設定
 	owner->SetLayer(ActorLayer::Player);
@@ -108,18 +108,15 @@ void Fighter::OnNotify(EventList event)
 // ステートの設定
 void Fighter::SetState(std::unique_ptr<FighterController> state)
 {
-	FighterMotor* motor = m_owner->GetComponent<FighterMotor>();
-	FighterCamera* fighter_cam = p_myCamera->GetComponent<FighterCamera>();
-
 	// 既存の状態があれば終了処理を呼ぶ
 	if (p_myState)
 	{
-		p_myState->Exit(motor, fighter_cam);
+		p_myState->Exit(m_owner, p_myCamera);
 	}
 
 	// 新しい状態をmoveで受け取る
 	p_myState = std::move(state);
 
 	// 新しい状態の開始処理を呼ぶ
-	p_myState->Enter(motor, fighter_cam);
+	p_myState->Enter(m_owner, p_myCamera);
 }

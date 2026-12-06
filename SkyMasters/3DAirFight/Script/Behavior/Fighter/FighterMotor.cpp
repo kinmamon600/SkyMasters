@@ -411,6 +411,12 @@ float FighterMotor::GetSpeed() const
 	return m_speed;
 }
 
+// オートマチック動作の向き設定
+void FighterMotor::SetAutomaticDirection(short direction)
+{
+	m_automaticDirection = direction;
+}
+
 // 姿勢判定用の内積値を設定
 // 初期設定用
 void FighterMotor::SetPastTurnDot(float value)

@@ -11,7 +11,7 @@ class Manual : public FighterController
 {
 public:
 	// コンストラクタ
-	Manual(FighterMotor* motor, FighterCamera* camera) : FighterController(motor, camera) {}
+	Manual(){}
 
 	// デストラクタ
 	~Manual(){}
@@ -26,7 +26,8 @@ public:
 	void Exit(Actor* p_fighter, Actor* p_camera) override;
 
 private:
-
+	// ターンの向きを取得
+	short GetTurnDirection(float y);
 };
 
 #endif

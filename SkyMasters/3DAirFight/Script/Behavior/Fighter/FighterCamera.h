@@ -27,6 +27,15 @@ public:
 	// マニュアル操作時のカメラ
 	void Manual(float x_value, float y_value);
 
+	// ターン(セットアップ時)のカメラ
+	void TurnSetUp();
+
+	// ターン(ピッチ方向ターン時)のカメラ
+	void TurnPitch();
+
+	// ターン(ロール方向ターン時)のカメラ
+	void TurnRoll();
+
 	// カメラを揺らす
 	void ToShake(short power = 60, short step = 2);
 
@@ -51,7 +60,7 @@ private:
 	void UpdateShaking();
 
 	// 画面中心の設定
-	void SetMyDispCenter(unsigned int x, unsigned int y);
+	void SetMyDispCenter(int x, int y);
 };
 
 #endif

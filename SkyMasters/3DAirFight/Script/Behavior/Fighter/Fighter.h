@@ -4,7 +4,8 @@
 // ライブラリ・ヘッダ
 #include <memory>
 
-#include "../MonoBehavior.h"
+#include "Behavior/MonoBehavior.h"
+#include "Behavior/Fighter/FighterController.h"
 
 // 前方宣言
 class FighterData;
@@ -16,7 +17,7 @@ class Fighter : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, FighterData* body_data, FighterData* wing_data, FighterData* diffuser_data);
+	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat);
 
 	// デストラクタ
 	~Fighter() {}
@@ -47,7 +48,7 @@ private:
 	bool m_dead = false;
 
 	// 現在のステート
-	std::unique_ptr<FighterController> p_myState = {};
+	std::unique_ptr<FighterController> p_myState = nullptr;
 
 	// 通常攻撃弾のモデルハンドル
 	int m_beamModelHandle = -1;

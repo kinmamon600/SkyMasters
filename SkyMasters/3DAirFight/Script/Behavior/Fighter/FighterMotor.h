@@ -47,6 +47,9 @@ public:
 	// 速度の取得
 	float GetSpeed() const;
 
+	// オートマチック動作の向き設定
+	void SetAutomaticDirection(short direction);
+
 	// 姿勢判定用の内積値を設定
 	// 初期設定用
 	void SetPastTurnDot(float value);
