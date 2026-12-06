@@ -7,6 +7,7 @@
 #include "SoundManager/SoundManager.h"
 #include "../Component/ComponentManager.h"
 #include "ObserverManager/ObserverManager.h"
+#include "ResourceManager/ResourceManager.h"
 
 // デストラクタ
 Game::~Game()
@@ -24,6 +25,7 @@ void Game::Initialize()
 	p_soundManager		= new SoundManager		{};
 	p_observerManager	= new ObserverManager	{};
 	p_gameManager		= new GameManager		{};
+	p_resourceManager   = new ResourceManager   { this };
 }
 
 // ゲームの更新
@@ -219,6 +221,12 @@ ObserverManager* Game::GetObserverManager() const
 GameManager* Game::GetGameManager() const
 {
 	return p_gameManager;
+}
+
+// リソース管理クラスの取得
+ResourceManager* Game::GetResourceManager() const
+{
+	return p_resourceManager;
 }
 
 // 入力の更新

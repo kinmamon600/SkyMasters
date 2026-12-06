@@ -9,7 +9,8 @@
 class MenuScene : public SceneBase
 {
 public:
-	MenuScene(SceneManager* sceneManager, GameManager* gameManager) : SceneBase(sceneManager, gameManager){}
+	MenuScene(SceneManager* sceneManager, GameManager* gameManager, ResourceManager* resourceManager)
+        : SceneBase(sceneManager, gameManager, resourceManager) {}
 
     // 読み込み
     bool Load() override;

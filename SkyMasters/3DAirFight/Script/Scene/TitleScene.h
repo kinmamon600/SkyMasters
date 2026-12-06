@@ -6,7 +6,8 @@
 class TitleScene :public SceneBase
 {
 public:
-    TitleScene(SceneManager* sceneManager, GameManager* gameManager) : SceneBase(sceneManager, gameManager) {};
+    TitleScene(SceneManager* sceneManager, GameManager* gameManager, ResourceManager* resourceManager)
+        : SceneBase(sceneManager, gameManager, resourceManager) {}
 
     // “Ç‚İ‚İ
     bool Load() override;

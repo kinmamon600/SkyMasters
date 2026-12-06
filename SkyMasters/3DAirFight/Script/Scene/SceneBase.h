@@ -9,6 +9,7 @@
 // 前方宣言
 class SceneManager;
 class GameManager;
+class ResourceManager;
 
 /// <summary>
 /// 全シーン共通の基底クラス
@@ -17,8 +18,8 @@ class SceneBase
 {
 public:
 	// コンストラクタ
-	SceneBase(SceneManager* sceneManager,GameManager* gameManager) 
-		: p_sceneManager(sceneManager),p_gameManager(gameManager) {};
+	SceneBase(SceneManager* sceneManager,GameManager* gameManager, ResourceManager* resourceManager)
+		: p_sceneManager(sceneManager),p_gameManager(gameManager),p_resourceManager(resourceManager){};
 
 	// 仮想デストラクタ
 	//virtual ~SceneBase() = default;
@@ -50,6 +51,8 @@ protected:
 
 	GameManager* p_gameManager;
 
+	// リソース管理クラス
+	ResourceManager* p_resourceManager;
 private:
 	// シーン遷移するか
 	bool m_sceneChangeRequested = false;

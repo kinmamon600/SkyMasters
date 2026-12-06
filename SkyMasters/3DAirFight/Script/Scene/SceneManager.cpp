@@ -72,19 +72,19 @@ void SceneManager::CreateScene()
 	switch (m_currentSceneType)
 	{
 	case SceneType::TitleScene:
-		p_currentScene = std::make_unique<TitleScene>(this, p_game->GetGameManager());
+		p_currentScene = std::make_unique<TitleScene>(this, p_game->GetGameManager(), p_game->GetResourceManager());
 		break;
 
 	case SceneType::MenuScene:
-		p_currentScene = std::make_unique<MenuScene>(this, p_game->GetGameManager());
+		p_currentScene = std::make_unique<MenuScene>(this, p_game->GetGameManager(), p_game->GetResourceManager());
 		break;
 
 	case SceneType::FighterPickScene:
-		p_currentScene = std::make_unique<FighterPickScene>(this, p_game->GetGameManager());
+		p_currentScene = std::make_unique<FighterPickScene>(this, p_game->GetGameManager(), p_game->GetResourceManager());
 		break;
 
 	case SceneType::GameScene:
-		p_currentScene = std::make_unique<GameScene>(this, p_game->GetGameManager());
+		p_currentScene = std::make_unique<GameScene>(this, p_game->GetGameManager(),p_game->GetResourceManager());
 		break;
 
 	case SceneType::Exit:

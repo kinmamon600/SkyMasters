@@ -16,6 +16,7 @@ class ComponentManager;
 class GameManager;
 class SoundManager;
 class ObserverManager;
+class ResourceManager;
 
 /// <summary>
 /// ゲームそのもの
@@ -66,6 +67,9 @@ public:
     // ゲーム管理クラスの取得
     GameManager* GetGameManager() const;
 
+    // リソース管理クラスの取得
+    ResourceManager* GetResourceManager() const;
+
 private:
     // シーン管理クラス
     SceneManager* p_sceneManager = nullptr;
@@ -84,6 +88,9 @@ private:
 
     // ゲーム管理クラス
     GameManager* p_gameManager = nullptr;
+
+    // リソース管理クラス
+    ResourceManager* p_resourceManager = nullptr;
 
     // 存在するActorの動的配列
     std::vector<Actor*> p_actors;

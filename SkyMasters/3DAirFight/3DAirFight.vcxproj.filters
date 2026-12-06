@@ -57,6 +57,9 @@
     <ClCompile Include="Script\Behavior\ButtonManager\FighterPickButtonManager.cpp" />
     <ClCompile Include="Script\Behavior\ButtonManager\MenuButtonManager.cpp" />
     <ClCompile Include="Script\Behavior\ButtonManager\TitleButtonManager.cpp" />
+    <ClCompile Include="Script\Game\ResourceManager\ResourceManager.cpp" />
+    <ClCompile Include="Script\Game\ResourceManager\ModelManager.cpp" />
+    <ClCompile Include="Script\Game\ResourceManager\TextureManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -128,5 +131,8 @@
     <ClInclude Include="Script\Behavior\ButtonManager\FighterPickButtonManager.h" />
     <ClInclude Include="Script\Behavior\ButtonManager\MenuButtonManager.h" />
     <ClInclude Include="Script\Behavior\ButtonManager\TitleButtonManager.h" />
+    <ClInclude Include="Script\Game\ResourceManager\ResourceManager.h" />
+    <ClInclude Include="Script\Game\ResourceManager\ModelManager.h" />
+    <ClInclude Include="Script\Game\ResourceManager\TextureManager.h" />
   </ItemGroup>
 </Project>

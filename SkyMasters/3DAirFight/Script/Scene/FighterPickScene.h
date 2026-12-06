@@ -9,7 +9,8 @@
 class FighterPickScene : public SceneBase
 {
 public:
-	FighterPickScene(SceneManager* sceneManager, GameManager* gameManager) : SceneBase(sceneManager,gameManager){};
+	FighterPickScene(SceneManager* sceneManager, GameManager* gameManager, ResourceManager* resourceManager)
+        : SceneBase(sceneManager, gameManager, resourceManager) {};
 
     // ƒ[ƒh‚Ì€”õ
     bool PrepareLoadData();

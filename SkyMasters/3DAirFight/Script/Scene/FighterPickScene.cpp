@@ -40,21 +40,21 @@ bool FighterPickScene::Load()
 
     short dataNum = m_loader.GetDataNum();
 
-    // 機体のモデルを配列に
+    // 機体のモデルの画像を配列に
     for (int i = 0; i < dataNum; i++)
     {
         std::string bodyHandle = "../Sprites/Body/BodyParts" + std::to_string(i) + ".png";
         m_bodyHandles[i] = LoadGraph(bodyHandle.c_str());
     }
 
-    // 翼のモデルを配列に
+    // 翼のモデルの画像を配列に
     for (int i = 0; i < dataNum; i++)
     {
         std::string wingHandle = "../Sprites/Wing/WingParts" + std::to_string(i) + ".png";
         m_wingHandles[i] = LoadGraph(wingHandle.c_str());
     }
 
-    // ディフューザーのモデルを配列に
+    // ディフューザーのの画像モデルを配列に
     for (int i = 0; i < dataNum; i++)
     {
         std::string diffHandle = "../Sprites/Diffuser/DiffuserParts" + std::to_string(i) + ".png";

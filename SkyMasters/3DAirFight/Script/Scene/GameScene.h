@@ -4,6 +4,7 @@
 #include "../Actor/Actor.h"
 #include "../Component/ModelRenderer.h"
 #include "../Game/GameManager.h"
+#include "../Game/ResourceManager/ResourceManager.h"
 #include "../Loader/EnemyLoader.h"
 #include "../Loader/FighterDataLoader.h"
 #include "../Loader/FighterPartsID.h"
@@ -18,10 +19,11 @@ class GameScene : public SceneBase
 {
 public:
     // コンストラクタ
-    GameScene(SceneManager* sceneManager, GameManager* gameManager) : SceneBase(sceneManager, gameManager) {};
+    GameScene(SceneManager* sceneManager, GameManager* gameManager,ResourceManager* resourceManager)
+        : SceneBase(sceneManager, gameManager, resourceManager) {};
 
     // ロードの準備
-    bool PrepareLoadData();
+    //bool PrepareLoadData();
 
     // 読み込み
     bool Load() override;
@@ -45,11 +47,13 @@ private:
     // 敵のLoader
     EnemyLoader m_enemyLoader;
 
+    GameSceneResource m_resource;
+
     // 画像ハンドル
     int m_reticleImgHandle = -1;    // レティクルの画像ハンドル
 
     // ３Dモデルハンドル
-    int m_bodyModel = -1;
+/*    int m_bodyModel = -1;
     int m_wingModel = -1;
     int m_diffuserModel = -1;
     int playerModel = -1;
@@ -68,5 +72,5 @@ private:
     ModelRenderer::TextureMask m_fighterTexMaskEmi = {};    // 発光部分
 
     std::vector<ModelRenderer::TextureMask> m_enemyTexMaskBody;   // 
-    std::vector<ModelRenderer::TextureMask> m_enemyTexMaskEmi;    // 発光部分
+    std::vector<ModelRenderer::TextureMask> m_enemyTexMaskEmi;    // 発光部分*/
 };
