@@ -11,10 +11,19 @@ class SpinningDive : public FighterController
 {
 public:
 	// コンストラクタ
-	SpinningDive(FighterMotor* motor) : FighterController(motor) {}
+	SpinningDive(){}
 
 	// デストラクタ
-	~SpinningDive() {}
+	~SpinningDive(){}
+
+	// 処理の開始
+	void Enter(Actor* p_fighter, Actor* p_camera) override;
+
+	// 更新
+	void Update(Actor* p_fighter, Actor* p_camera) override;
+
+	// 処理の終了
+	void Exit(Actor* p_fighter, Actor* p_camera) override;
 
 private:
 

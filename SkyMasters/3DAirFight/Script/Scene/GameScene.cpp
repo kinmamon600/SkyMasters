@@ -1,17 +1,18 @@
 // ライブラリ・ヘッダ
 #include "GameScene.h"
 #include "SceneManager.h"
-#include "../Game/Game.h"
-#include "../Game/SoundManager/SoundLilst.h"
-#include "../World/WorldSettings.h"
-#include "../Actor/ActorLayer.h"
-#include "../Behavior/FightObserver.h"
-#include "../Behavior/Enemy/Cannon.h"
-#include "../Loader/FighterDataLoader.h"
+#include "Game/Game.h"
+#include "Game/SoundManager/SoundLilst.h"
+#include "World/WorldSettings.h"
+#include "Actor/ActorLayer.h"
+#include "Behavior/FightObserver.h"
+#include "Behavior/Enemy/Cannon.h"
+#include "Loader/FighterDataLoader.h"
 
 #include<string>
 
 // コンポーネントたち
+<<<<<<< HEAD
 #include "../Component/SkyboxRenderer.h"
 #include "../Component/UIRenderer.h"
 #include "../Component/ModelRenderer.h"
@@ -28,11 +29,27 @@
 #include "../Component/FIghter/AutomaticCamera.h"
 #include "../Component/Sound.h"
 
+=======
+#include "Component/SkyboxRenderer.h"
+#include "Component/UIRenderer.h"
+#include "Component/ModelRenderer.h"
+#include "Component/Transform.h"
+#include "Component/Camera.h"
+#include "Component/Input.h"
+#include "Component/PhysicsColliderSphere.h"
+#include "Component/PhysicsColliderBox.h"
+#include "Component/PhysicsColliderCylinder.h"
+#include "Behavior/Fighter/Fighter.h"
+#include "Component/Sound.h"
+>>>>>>> Nakada/Home_Fighter
 
 // 読み込み
 bool GameScene::Load()
 {
+<<<<<<< HEAD
     
+=======
+>>>>>>> Nakada/Home_Fighter
     // CSV読み込み
     if (!m_enemyLoader.TransformLoad()) return false;
 
@@ -58,7 +75,7 @@ void GameScene::Initialize()
         mat.m[3][0] = (float)(20 * i);
         mat.m[3][1] = WorldSettings::FloorHeight + 150.0f;
         mat.m[3][2] = 0;
-        new Fighter(p_players[i], i + 1, mat, m_resource.model.beam, m_reticleImgHandle);
+        new Fighter(p_players[i], i + 1, mat);
 
         ModelRenderer* mr = p_players[i]->GetComponent<ModelRenderer>();
         mr->AddTextureMask(m_resource.tex.dif);

@@ -2,8 +2,10 @@
 #define _FIGHTER_H
 
 // ライブラリ・ヘッダ
-#include "../MonoBehavior.h"
-#include "FighterParameters.h"
+#include <memory>
+
+#include "Behavior/MonoBehavior.h"
+#include "Behavior/Fighter/FighterController.h"
 
 // 前方宣言
 class FighterData;
@@ -15,7 +17,7 @@ class Fighter : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, FighterData* body_data, FighterData* wing_data, FighterData* diffuser_data);
+	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat);
 
 	// デストラクタ
 	~Fighter() {}
@@ -32,27 +34,21 @@ public:
 	// 通知を受け取る
 	void OnNotify(EventList event) override;
 
-	// 移動パラメータの取得
-	FighterMoveParameters* GetMoveParams();
-
-	// カメラパラメータの取得
-	FighterCameraParameters* GetCameraParams();
+	// ステートの設定
+	void SetState(std::unique_ptr<FighterController> state);
 
 private:
 	// プレイヤー番号
 	unsigned short m_playerNum = 1;
-
-	// 自機の移動パラメータ群
-	FighterMoveParameters m_moveParams = {};
-
-	// 自機のカメラパラメータ群
-	FighterCameraParameters m_cameraParams = {};
 
 	// ヒットポイント
 	int m_hp = 1000;
 
 	// 死んでいるか
 	bool m_dead = false;
+
+	// 現在のステート
+	std::unique_ptr<FighterController> p_myState = nullptr;
 
 	// 通常攻撃弾のモデルハンドル
 	int m_beamModelHandle = -1;
