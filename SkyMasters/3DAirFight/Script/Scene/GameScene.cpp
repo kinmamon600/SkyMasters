@@ -2,7 +2,12 @@
 #include "GameScene.h"
 #include "SceneManager.h"
 #include "../Game/Game.h"
+#include "../Game/SoundManager/SoundLilst.h"
 #include "../World/WorldSettings.h"
+#include "../Actor/ActorLayer.h"
+#include "../Behavior/FightObserver.h"
+#include "../Behavior/Enemy/Cannon.h"
+#include "../Loader/FighterDataLoader.h"
 
 #include<string>
 
@@ -22,16 +27,10 @@
 #include "../Component/FIghter/Automatic.h"
 #include "../Component/FIghter/AutomaticCamera.h"
 #include "../Component/Sound.h"
-#include "../Game/SoundManager/SoundLilst.h"
-#include "../Actor/ActorLayer.h"
-#include "../Behavior/FightObserver.h"
 
-#include "../Loader/FighterDataLoader.h"
-
-#include "../Behavior/Enemy/Cannon.h"
 
 // ロードの準備
-bool GameScene::PrepareLoadData()
+/*bool GameScene::PrepareLoadData()
 {
     // CSV読み込み
     if (!m_enemyLoader.StatusLoad()) return false;
@@ -46,18 +45,23 @@ bool GameScene::PrepareLoadData()
     m_enemyTexMaskEmi.resize(enemyTypeCount);
 
     return true;
-}
+}*/
 
 // 読み込み
 bool GameScene::Load()
 {
     // ロードの準備呼ぶ
-    if (!PrepareLoadData()) { return false; }
+    //if (!PrepareLoadData()) { return false; }
+    
+    // CSV読み込み
+    if (!m_enemyLoader.TransformLoad()) return false;
 
     // 各画像の読み込み
     m_reticleImgHandle = LoadGraph("../Sprites/Reticle.png");
 
-    std::string bodyModel = "../3DModel/BodyParts" + std::to_string(m_fpID.bodyID) + ".mv1";
+    m_resource = p_resourceManager->GetGameSceneResource();
+
+    /*std::string bodyModel = "../3DModel/BodyParts" + std::to_string(m_fpID.bodyID) + ".mv1";
     m_bodyModel = MV1LoadModel(bodyModel.c_str()); 
     std::string wingModel = "../3DModel/WingParts" + std::to_string(m_fpID.wingID) + ".mv1";
     m_wingModel = MV1LoadModel(wingModel.c_str());
@@ -66,7 +70,6 @@ bool GameScene::Load()
 
     planeModel = MV1LoadModel("../3DModel/Plane.mv1");
     m_beamModelHandle = MV1LoadModel("../3DModel/Fighter_Bullet.mv1");
-
     m_enemyBulletModelHandle = MV1LoadModel("../3DModel/Enemy/Bullet/EnemyBullet_0.mv1");
 
     skyHandel = MV1LoadModel("../3DModel/SkyBox/SkyBox.mv1");
@@ -95,6 +98,7 @@ bool GameScene::Load()
         GetColorF(0.0f, 0.0f, 0.0f, 1.0f),
         0.0f };
 
+    // 敵の種類分のテクスチャ読み込み
     int enemyTypeCount = m_enemyLoader.GetTypeCount();
     for (short i = 0; i < enemyTypeCount; i++)
     {
@@ -121,15 +125,15 @@ bool GameScene::Load()
     m_fighterLoader.LoadBody();
     m_fighterLoader.LoadWing();
     m_fighterLoader.LoadDiffuser();
-    m_fighterLoader.LoadSpecialWeapon();
+    m_fighterLoader.LoadSpecialWeapon();*/
 
     // 敵の読み込み
-    for (short i = 0; i < enemyTypeCount; i++)
+    /*for (short i = 0; i < enemyTypeCount; i++)
     {
         std::string enemyModelHandle = "../3DModel/Enemy/Enemy_" + std::to_string(i) + "/Enemy_" + std::to_string(i) + ".mv1";
 
         m_enemyModel[i] = MV1LoadModel(enemyModelHandle.c_str());
-    }
+    }*/
 
     return true;
 }
@@ -137,6 +141,8 @@ bool GameScene::Load()
 // 初期化
 void GameScene::Initialize()
 {
+    printfDx("Ground: %d\n", m_resource.model.ground);
+
     // プレイヤーの生成
     Actor* p_players[4] = {};
     for (unsigned short i = 0; i < 4; ++i)
@@ -146,18 +152,18 @@ void GameScene::Initialize()
         mat.m[3][0] = (float)(20 * i);
         mat.m[3][1] = WorldSettings::FloorHeight + 150.0f;
         mat.m[3][2] = 0;
-        new Fighter(p_players[i], i + 1, mat, m_beamModelHandle, m_reticleImgHandle);
+        new Fighter(p_players[i], i + 1, mat, m_resource.model.beam, m_reticleImgHandle);
 
         ModelRenderer* mr = p_players[i]->GetComponent<ModelRenderer>();
-        mr->AddTextureMask(m_fighterTexMaskBody);
-        mr->AddTextureMask(m_fighterTexMaskCanopy);
-        mr->AddTextureMask(m_fighterTexMaskEmi);
+        mr->AddTextureMask(m_resource.tex.dif);
+        mr->AddTextureMask(m_resource.tex.canopy);
+        mr->AddTextureMask(m_resource.tex.emi);
     }
 
     // スカイドームの生成
     Actor* skybox = new Actor(p_sceneManager->GetGame());
     SkyboxRenderer* skyComp = new SkyboxRenderer(skybox);
-    skyComp->SetHandles(skyHandel, skyTx);
+    skyComp->SetHandles(m_resource.model.skybox, m_resource.tex.skybox);
 
     // 地形の生成
     Actor* terrain = new Actor(p_sceneManager->GetGame());
@@ -166,7 +172,7 @@ void GameScene::Initialize()
     terrainTrComp->SetPosition(VGet(0.0f, WorldSettings::FloorHeight, 0.0f));
     new PhysicsColliderBox(terrain, VGet(0.0f, 0.0f, 0.0f), VGet(WorldSettings::WorldRadius, 1.0f, WorldSettings::WorldRadius), PhysicsCollider::Fixed, 0);
     ModelRenderer* terrainModelComp = new ModelRenderer(terrain);
-    terrainModelComp->SetModelHandle(planeModel);
+    terrainModelComp->SetModelHandle(m_resource.model.ground);
     
     // 見せかけの地形(背景)の生成
     for (int i = 0; i < 5; ++i)
@@ -184,7 +190,7 @@ void GameScene::Initialize()
             tr->SetPosition(VGet((float)((i - 2) * 8000), WorldSettings::FloorHeight, (float)((j - 2) * 8000)));
 
             ModelRenderer* renderer = new ModelRenderer(act);
-            renderer->SetModelHandle(planeModel);
+            renderer->SetModelHandle(m_resource.model.ground);
         }
     }
 
@@ -211,9 +217,9 @@ void GameScene::Initialize()
 
         // モデルの設定
         ModelRenderer* enemyModel = new ModelRenderer(enemy_obj);
-        enemyModel->SetModelHandle(m_enemyModel[m_enemyLoader.m_enemyTransform[i].enemyID]);
-        enemyModel->AddTextureMask(m_enemyTexMaskBody[m_enemyLoader.m_enemyTransform[i].enemyID]);
-        enemyModel->AddTextureMask(m_enemyTexMaskEmi[m_enemyLoader.m_enemyTransform[i].enemyID]);
+        enemyModel->SetModelHandle(m_resource.model.enemy[m_enemyLoader.m_enemyTransform[i].enemyID]);
+        enemyModel->AddTextureMask(m_resource.tex.enemyBody[m_enemyLoader.m_enemyTransform[i].enemyID]);
+        enemyModel->AddTextureMask(m_resource.tex.enemyEmi[m_enemyLoader.m_enemyTransform[i].enemyID]);
 
         // 敵の種類ごとに処理を分ける
         switch (m_enemyLoader.m_enemyTransform[i].enemyID)
@@ -229,7 +235,7 @@ void GameScene::Initialize()
         case 1:
             enemyModel->SetScale(VGet(0.1f, 0.1f, 0.1f));
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
-            new Cannon(enemy_obj, 200, 20, m_enemyBulletModelHandle);
+            new Cannon(enemy_obj, 200, 20, m_resource.model.enemyBullet);
             new Sound(enemy_obj);
             break;
 

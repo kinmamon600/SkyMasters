@@ -1,6 +1,7 @@
 #include"MenuButtonManager.h"
 #include"../../Component/Input.h"
 #include"../../Component/Sound.h"
+#include"../../Component/Transform.h"
 #include"../../Scene/SceneBase.h"
 
 void MenuButtonManager::Update()
@@ -8,9 +9,15 @@ void MenuButtonManager::Update()
 	Input* inComp = m_owner->GetComponent<Input>();
 	Sound* se = m_owner->GetComponent<Sound>();
 
-	if (inComp->GetButtonDown(Input::Button::UP))
+	// 選択中のボタンのサイズ変更
+	for (short i = 0; i < 4; i++)
 	{
-		se->PlaySE(SE::Pick_Slide);
+		Transform* tr = m_button[i]->GetComponent<Transform>();
+		tr->SetScale(VGet(1.5f, 1.5f, 0.0f));
+		if (i == m_currentButton)
+		{
+			tr->SetScale(VGet(2.0f, 2.0f, 0.0f));
+		}
 	}
 
 	// 右入力
@@ -37,7 +44,7 @@ void MenuButtonManager::Update()
 	if (inComp->GetButtonDown(Input::Button::EAST))
 	{
 		se->PlaySE(SE::OK_Button);
-		sb->RequestSceneChange();
+		m_sb->RequestSceneChange();
 
 		m_ok = true;
 
@@ -67,7 +74,7 @@ void MenuButtonManager::Update()
 	if (inComp->GetButtonDown(Input::Button::SOUTH))
 	{
 		se->PlaySE(SE::Cancel_Button);
-		sb->RequestSceneChange();
+		m_sb->RequestSceneChange();
 
 		m_ok = false;
 	}

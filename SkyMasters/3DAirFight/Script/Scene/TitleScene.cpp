@@ -27,30 +27,30 @@ bool TitleScene::Load()
 void TitleScene::Initialize()
 {
 	// 芥一の生成
-	m_startObject = std::make_unique<Actor>(p_sceneManager->GetGame());
-	m_endObject = std::make_unique<Actor>(p_sceneManager->GetGame());
 	m_buttonManagerObject = std::make_unique<Actor>(p_sceneManager->GetGame());	// ボタンマネージャー
-
-	// ボタンマネージャー
-	new TitleButtonManager(m_buttonManagerObject.get(),this);
-	new Input(m_buttonManagerObject.get());
-	new Sound(m_buttonManagerObject.get());
 
 	// カメラ
 	Actor* camera = new Actor(p_sceneManager->GetGame());
 	new Camera(camera);
-	
+
 	// スタートボタン
-	UIRenderer* startSprite = new UIRenderer(m_startObject.get());
+	Actor* start = new Actor(p_sceneManager->GetGame());
+	UIRenderer* startSprite = new UIRenderer(start);
 	startSprite->SetGrphHandle(startHandle);
-	Transform* startTr = new Transform(m_startObject.get());
+	Transform* startTr = new Transform(start);
 	startTr->SetPosition(VGet(Screen::Width / 3, Screen::Height / 3 * 2, 0.0f));
 
 	// エンドボタン
-	UIRenderer* endSprite = new UIRenderer(m_endObject.get());
+	Actor* end = new Actor(p_sceneManager->GetGame());
+	UIRenderer* endSprite = new UIRenderer(end);
 	endSprite->SetGrphHandle(endHandle);
-	Transform* endTr = new Transform(m_endObject.get());
+	Transform* endTr = new Transform(end);
 	endTr->SetPosition(VGet(Screen::Width / 3 * 2, Screen::Height / 3 * 2, 0.0f));
+
+	// ボタンマネージャー
+	new TitleButtonManager(m_buttonManagerObject.get(), this, start, end);
+	new Input(m_buttonManagerObject.get());
+	new Sound(m_buttonManagerObject.get());
 
 	// 背景
 	Actor* back = new Actor(p_sceneManager->GetGame());
@@ -74,24 +74,7 @@ void TitleScene::Initialize()
 // 更新
 void TitleScene::Execute()
 {
-	Transform* startTr = m_startObject->GetComponent<Transform>();
-	Transform* endTr = m_endObject->GetComponent<Transform>();
-	TitleButtonManager* buttonComp = m_buttonManagerObject->GetComponent<TitleButtonManager>();
-
-	// 選択されているボタンのサイズを大きくする
-	switch (buttonComp->m_currentButton)
-	{
-	case TitleButtonManager::TitleButtonType::Start:
-		startTr->SetScale(VGet(0.25f, 0.25f, 0.0f));
-		endTr->SetScale(VGet(0.2f, 0.2f, 0.0f));
-		break;
-	case TitleButtonManager::TitleButtonType::End:
-		endTr->SetScale(VGet(0.25f, 0.25f, 0.0f));
-		startTr->SetScale(VGet(0.2f, 0.2f, 0.0f));
-		break;
-	default:
-		break;
-	}
+	
 }
 
 // 終了

@@ -6,7 +6,8 @@
 class TitleScene :public SceneBase
 {
 public:
-    TitleScene(SceneManager* sceneManager, GameManager* gameManager) : SceneBase(sceneManager, gameManager) {};
+    TitleScene(SceneManager* sceneManager, GameManager* gameManager, ResourceManager* resourceManager)
+        : SceneBase(sceneManager, gameManager, resourceManager) {}
 
     // 読み込み
     bool Load() override;
@@ -21,8 +22,6 @@ public:
     SceneType Terminate() override;
 
 private:
-    std::unique_ptr<Actor> m_startObject;
-    std::unique_ptr<Actor> m_endObject;
     std::unique_ptr<Actor> m_buttonManagerObject;    // ボタンマネージャー
 
     // 画像ハンドル

@@ -9,8 +9,10 @@ public:
 
 	~GameManager() {}
 
+	// 選んだ機体のIDをセット
 	void SetFighterPartsID(const FighterPartsID& id);
 
+	// 選んだ機体のIDをゲット
 	FighterPartsID GetFighterPartsID()const;
 
 	// プレイヤーの人数を渡す

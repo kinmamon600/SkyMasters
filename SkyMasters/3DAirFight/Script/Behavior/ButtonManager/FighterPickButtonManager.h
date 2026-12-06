@@ -10,6 +10,9 @@ class FighterPickButtonManager : public Component
 {
 public:
 	FighterPickButtonManager(Actor* owner,
+		const std::vector<int> bodyHandles,
+		const std::vector<int> wingHandles,
+		const std::vector<int> diffuserHandles,
 		std::vector<Actor*> body,
 		std::vector<Actor*> wing,
 		std::vector<Actor*> diffuser,
@@ -37,12 +40,17 @@ public:
 	short GetDiffuserID();
 
 private:
-
+	// body.wing.diffの３つ
 	const short partsNum = 3;
 
 	std::vector<Actor*> m_bodyObject;
 	std::vector<Actor*> m_wingObject;
 	std::vector<Actor*> m_diffObject;
+
+	// 各パーツの画像ハンドル
+	const std::vector<int> m_bodyHandles;
+	const std::vector<int> m_wingHandles;
+	const std::vector<int> m_diffuserHandles;
 
 	int bodyID = 0;
 	int wingID = 0;

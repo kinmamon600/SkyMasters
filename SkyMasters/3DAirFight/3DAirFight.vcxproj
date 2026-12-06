@@ -170,6 +170,9 @@
     <ClCompile Include="Script\Game\Game.cpp" />
     <ClCompile Include="Script\Game\GameManager.cpp" />
     <ClCompile Include="Script\Game\Main.cpp" />
+    <ClCompile Include="Script\Game\ResourceManager\ModelManager.cpp" />
+    <ClCompile Include="Script\Game\ResourceManager\ResourceManager.cpp" />
+    <ClCompile Include="Script\Game\ResourceManager\TextureManager.cpp" />
     <ClCompile Include="Script\Game\SoundManager\SoundLilst.h" />
     <ClCompile Include="Script\Game\SoundManager\SoundManager.cpp" />
     <ClCompile Include="Script\Input\ControllerDeviceData.cpp" />
@@ -235,6 +238,9 @@
     <ClInclude Include="Script\Component\SkyBoxRenderer.h" />
     <ClInclude Include="Script\Game\GameManager.h" />
     <ClInclude Include="Script\Game\ObserverManager\EventList.h" />
+    <ClInclude Include="Script\Game\ResourceManager\ModelManager.h" />
+    <ClInclude Include="Script\Game\ResourceManager\ResourceManager.h" />
+    <ClInclude Include="Script\Game\ResourceManager\TextureManager.h" />
     <ClInclude Include="Script\Game\SoundManager\SoundManager.h" />
     <ClInclude Include="Script\Input\ControllerDeviceData.h" />
     <ClInclude Include="Script\Input\ControllerInput.h" />

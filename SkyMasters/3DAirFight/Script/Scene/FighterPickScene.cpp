@@ -17,6 +17,7 @@
 
 #include<string>
 
+// ロードの準備
 bool FighterPickScene::PrepareLoadData()
 {
     m_loader.LoadBody();
@@ -39,22 +40,21 @@ bool FighterPickScene::Load()
 
     short dataNum = m_loader.GetDataNum();
 
-
-    // 機体のモデルを配列に
+    // 機体のモデルの画像を配列に
     for (int i = 0; i < dataNum; i++)
     {
         std::string bodyHandle = "../Sprites/Body/BodyParts" + std::to_string(i) + ".png";
         m_bodyHandles[i] = LoadGraph(bodyHandle.c_str());
     }
 
-    // 翼のモデルを配列に
+    // 翼のモデルの画像を配列に
     for (int i = 0; i < dataNum; i++)
     {
         std::string wingHandle = "../Sprites/Wing/WingParts" + std::to_string(i) + ".png";
         m_wingHandles[i] = LoadGraph(wingHandle.c_str());
     }
 
-    // ディフューザーのモデルを配列に
+    // ディフューザーのの画像モデルを配列に
     for (int i = 0; i < dataNum; i++)
     {
         std::string diffHandle = "../Sprites/Diffuser/DiffuserParts" + std::to_string(i) + ".png";
@@ -81,8 +81,9 @@ void FighterPickScene::Initialize()
     {
         bodyObject[i] = new Actor(p_sceneManager->GetGame());
         
-        UIRenderer* bodyUI = new UIRenderer(bodyObject[i]);
-        bodyUI->SetGrphHandle(m_bodyHandles[i]);
+        new UIRenderer(bodyObject[i]);
+        //UIRenderer* bodyUI = new UIRenderer(bodyObject[i]);
+        //bodyUI->SetGrphHandle(m_bodyHandles[i]);
         Transform* bodyTr = new Transform(bodyObject[i]);
         bodyTr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 2, 0.0f));
     }
@@ -92,8 +93,9 @@ void FighterPickScene::Initialize()
     {
         wingObject[i] = new Actor(p_sceneManager->GetGame());
         
-        UIRenderer* wingUI = new UIRenderer(wingObject[i]);
-        wingUI->SetGrphHandle(m_wingHandles[i]);
+        new UIRenderer(wingObject[i]);
+        //UIRenderer* wingUI = new UIRenderer(wingObject[i]);
+        //wingUI->SetGrphHandle(m_wingHandles[i]);
         Transform* wingTr = new Transform(wingObject[i]);
         wingTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 2, 0.0f));
     }
@@ -103,8 +105,9 @@ void FighterPickScene::Initialize()
     {
         diffuserObject[i] = new Actor(p_sceneManager->GetGame());
         
-        UIRenderer* diffUI = new UIRenderer(diffuserObject[i]);
-        diffUI->SetGrphHandle(m_diffuserHandles[i]);
+        new UIRenderer(diffuserObject[i]);
+        //UIRenderer* diffUI = new UIRenderer(diffuserObject[i]);
+        //diffUI->SetGrphHandle(m_diffuserHandles[i]);
         Transform* diffTr = new Transform(diffuserObject[i]);
         diffTr->SetPosition(VGet((Screen::Width / 4) * 3, Screen::Height / 2, 0.0f));
     }
@@ -118,7 +121,7 @@ void FighterPickScene::Initialize()
 
     // ボタンマネージャー
     new Input(m_buttonManagerObject.get());
-    new FighterPickButtonManager(m_buttonManagerObject.get(), bodyObject, wingObject, diffuserObject, m_loader, this);
+    new FighterPickButtonManager(m_buttonManagerObject.get(),m_bodyHandles, m_wingHandles, m_diffuserHandles,bodyObject, wingObject, diffuserObject,m_loader, this);
     UIRenderer* UIComp = new UIRenderer(m_buttonManagerObject.get());
     UIComp->SetGrphHandle(pickUI);
     Transform* buttonTr = new Transform(m_buttonManagerObject.get());
@@ -141,11 +144,7 @@ void FighterPickScene::Initialize()
 // 更新
 void FighterPickScene::Execute()
 {
-    // 選んでいる機体だけ表示　それ以外は非表示
-    FighterPickButtonManager* fpbm = m_buttonManagerObject->GetComponent<FighterPickButtonManager>();
-    fpbm->BodyVisibleID();
-    fpbm->WingVisibleID();
-    fpbm->DiffuserVisibleID();
+
 }
 
 // 終了

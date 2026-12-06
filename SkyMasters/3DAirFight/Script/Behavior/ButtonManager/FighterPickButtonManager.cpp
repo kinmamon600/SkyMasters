@@ -8,12 +8,18 @@
 
 // コンストラクタ
 FighterPickButtonManager::FighterPickButtonManager(Actor* owner,
+	const std::vector<int> bodyHandles,
+	const std::vector<int> wingHandles,
+	const std::vector<int> diffuserHandles,
 	const std::vector<Actor*> body,
 	const std::vector<Actor*> wing,
 	const std::vector<Actor*> diffuser,
 	FighterDataLoader& loader,
 	SceneBase* base)
 	:Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour)),
+		m_bodyHandles(bodyHandles),
+		m_wingHandles(wingHandles),
+		m_diffuserHandles(diffuserHandles),
 		m_bodyObject(body),
 		m_wingObject(wing),
 		m_diffObject(diffuser),
@@ -29,6 +35,13 @@ void FighterPickButtonManager::Update()
 	Transform* tr = m_owner->GetComponent<Transform>();
 	Sound* slidSE = m_owner->GetComponent<Sound>();
 
+	UIRenderer* bodyUIComp = m_bodyObject[bodyID]->GetComponent<UIRenderer>();
+	bodyUIComp->SetGrphHandle(m_bodyHandles[bodyID]);
+	UIRenderer* wingUIComp = m_wingObject[wingID]->GetComponent<UIRenderer>();
+	wingUIComp->SetGrphHandle(m_wingHandles[wingID]);
+	UIRenderer* diffUIComp = m_diffObject[diffuserID]->GetComponent<UIRenderer>();
+	diffUIComp->SetGrphHandle(m_diffuserHandles[diffuserID]);
+
 	// 上入力
 	if (inComp->GetButtonDown(Input::Button::UP) /* || inComp->GetAnalog(Input::Analog::LX) > 0*/)
 	{
@@ -39,14 +52,17 @@ void FighterPickButtonManager::Update()
 		case Body:
 			bodyID++;
 			bodyID = (bodyID + m_load.GetDataNum()) % m_load.GetDataNum();
+			BodyVisibleID();
 			break;
 		case Wing:
 			wingID++;
 			wingID = (wingID + m_load.GetDataNum()) % m_load.GetDataNum();
+			WingVisibleID();
 			break;
 		case Diffuser:
 			diffuserID++;
 			diffuserID = (diffuserID + m_load.GetDataNum()) % m_load.GetDataNum();
+			DiffuserVisibleID();
 			break;
 		//case Spw:
 		//	spwID++;
@@ -67,14 +83,17 @@ void FighterPickButtonManager::Update()
 		case Body:
 			bodyID--;
 			bodyID = (bodyID + m_load.GetDataNum()) % m_load.GetDataNum();
+			BodyVisibleID();
 			break;
 		case Wing:
 			wingID--;
 			wingID = (wingID + m_load.GetDataNum()) % m_load.GetDataNum();
+			WingVisibleID();
 			break;
 		case Diffuser:
 			diffuserID--;
 			diffuserID = (diffuserID + m_load.GetDataNum()) % m_load.GetDataNum();
+			DiffuserVisibleID();
 			break;
 			//case Spw:
 			//	spwID--;
