@@ -53,3 +53,24 @@ GameSceneModel ModelManager::LoadGame()
 
     return model;
 }
+
+
+// ゲームシーンのモデル解放
+void ModelManager::ReleaseGame(GameSceneModel& model)
+{
+    MV1DeleteModel(model.body);
+    MV1DeleteModel(model.wing);
+    MV1DeleteModel(model.diff);
+    MV1DeleteModel(model.skybox);
+    MV1DeleteModel(model.ground);
+    MV1DeleteModel(model.beam);
+    MV1DeleteModel(model.enemyBullet);
+
+    // 敵モデルの解放
+    for (int handle : model.enemy)
+    {
+        MV1DeleteModel(handle);
+    }
+
+    model.enemy.clear();
+}

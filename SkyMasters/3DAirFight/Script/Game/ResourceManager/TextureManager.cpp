@@ -7,6 +7,7 @@ GameSceneTexture TextureManager::LoadGame()
 {
 	GameSceneTexture tex;
 
+    // スカイボックステクスチャ読み込み
     tex.skybox = LoadGraph("../3DModel/SkyBox/SkyTx.png");
 
     // 機体のテクスチャマスク設定
@@ -58,4 +59,11 @@ GameSceneTexture TextureManager::LoadGame()
     }
 
     return tex;
+}
+
+// ゲームシーンのテクスチャ解放
+void TextureManager::ReleaseGame(GameSceneTexture& tex)
+{
+    // スカイボックスの解放
+    DeleteGraph(tex.skybox);
 }

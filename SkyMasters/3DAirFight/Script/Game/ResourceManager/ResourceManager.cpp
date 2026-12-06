@@ -16,3 +16,9 @@ GameSceneResource ResourceManager::GetGameSceneResource()
 
 	return resource;
 }
+
+void ResourceManager::ReleaseGameResource()
+{
+	m_modelMG->ReleaseGame();
+	m_texMG->ReleaseGame();
+}

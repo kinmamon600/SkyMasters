@@ -19,6 +19,8 @@ public:
 
 	// ゲームシーンのリソース読み込み
 	GameSceneResource GetGameSceneResource();
+
+	void ReleaseGameResource();
 private:
 	Game* p_game;
 

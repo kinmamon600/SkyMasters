@@ -26,6 +26,9 @@ public:
 
 	// ゲームシーンのモデル読み込み
 	GameSceneModel LoadGame();
+
+	// ゲームシーンのモデル解放
+	void ReleaseGame(GameSceneModel& model);
 private:
 	// ゲーム
 	Game* p_game;

@@ -21,8 +21,10 @@ public:
 
 	~TextureManager(){}
 	
-	// ゲームシーンのテクスチャ
+	// ゲームシーンのテクスチャ読み込み
 	GameSceneTexture LoadGame();
+
+	// ゲームシーンのテクスチャ解放
+	void ReleaseGame(GameSceneTexture& tex);
 private:
 	EnemyLoader m_enemyLoader;
-};
