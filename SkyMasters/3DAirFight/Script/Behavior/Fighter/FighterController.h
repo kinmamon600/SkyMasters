@@ -2,7 +2,7 @@
 #define _FIGHTERCONTROLLER_H
 
 // 前方宣言
-class FighterMotor;
+class Actor;
 
 /// <summary>
 /// 自機の制御基底クラス
@@ -11,14 +11,19 @@ class FighterController
 {
 public:
 	// コンストラクタ
-	FighterController(FighterMotor* motor) : p_motor(motor) {}
+	FighterController(){}
 
 	// デストラクタ
 	virtual ~FighterController(){}
 
-protected:
-	// 自機の制御クラス
-	FighterMotor* p_motor;
+	// 処理の開始
+	virtual void Enter(Actor* p_fighter, Actor* p_camera) = 0;
+
+	// 更新
+	virtual void Update(Actor* p_fighter, Actor* p_camera) = 0;
+
+	// 処理の終了
+	virtual void Exit(Actor* p_fighter, Actor* p_camera) = 0;
 };
 
 #endif

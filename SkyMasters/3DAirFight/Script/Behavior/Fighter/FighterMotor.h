@@ -12,20 +12,60 @@ class FighterMotor : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	FighterMotor(Actor* owner, FighterMoveParameters move_params) : MonoBehavior(owner), m_moveParams(move_params){}
+	FighterMotor(Actor* owner, FighterMoveParameters move_params);
 
 	// デストラクタ
 	~FighterMotor(){}
 
+	// 更新
+	void Update() override;
+
 	// マニュアル飛行
-	void ManualFlight();
+	VECTOR ManualFlight();
 
 	// 機体姿勢をニュートラルに戻す
 	bool ReturnNeutral();
 
+	// ピッチ方向にターン
+	bool PitchTurn();
+
+	// ロール方向にターン
+	bool RollTurn();
+
+	// 目標速度設定
+	void SetTargetSpeed(float target);
+
+	// 目標速度をデフォルトに設定
+	void SetTargetSpeedDefault();
+
+	// 目標速度を最高速度に設定
+	void SetTargetSpeedMax();
+
+	// 目標速度を最低速度に設定
+	void SetTargetSpeedMin();
+
+	// 速度の取得
+	float GetSpeed() const;
+
+	// 姿勢判定用の内積値を設定
+	// 初期設定用
+	void SetPastTurnDot(float value);
+
 private:
 	// 自機の移動パラメータ群
 	FighterMoveParameters m_moveParams = {};
+
+	// 現在の速度
+	float m_speed;
+
+	// ターゲット速度
+	float m_targetSpeed;
+
+	// 現状どのくらい傾いているか
+	float m_yawSlopeAngle = 0.0f;
+
+	// オートマチック動作の向き
+	short m_automaticDirection = 0;
 
 	// ターンの進行値(-1.0f ~ 1.0f)
 	// ステート毎に値が変わる
@@ -33,6 +73,9 @@ private:
 
 	// 姿勢判定用の内積値を保持する用
 	float m_pastTurnDot = 0.0f;
+
+	// 飛行速度の更新
+	void UpdateSpeed();
 
 	// 回転のピッチ・ロールをカットする(ヨーのみにして地面と水平にする)
 	VECTOR CutPitchRoll(VECTOR rote);

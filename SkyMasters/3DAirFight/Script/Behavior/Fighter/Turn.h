@@ -11,13 +11,31 @@ class Turn : public FighterController
 {
 public:
 	// コンストラクタ
-	Turn(FighterMotor* motor) : FighterController(motor) {}
+	Turn(){}
 
 	// デストラクタ
 	~Turn() {}
 
-private:
+	// ターンのステップ
+	enum class TurnStep
+	{
+		SetUp,
+		PitchTurn,
+		RollTurn,
+	};
 
+	// 処理の開始
+	void Enter(Actor* p_fighter, Actor* p_camera) override;
+
+	// 更新
+	void Update(Actor* p_fighter, Actor* p_camera) override;
+
+	// 処理の終了
+	void Exit(Actor* p_fighter, Actor* p_camera) override;
+
+private:
+	// ステップ
+	TurnStep m_step = TurnStep::SetUp;
 };
 
 #endif

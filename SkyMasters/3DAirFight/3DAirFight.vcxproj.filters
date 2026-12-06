@@ -12,7 +12,6 @@
     <ClCompile Include="Script\Component\FIghter\Automatic.cpp" />
     <ClCompile Include="Script\Component\FIghter\AutomaticCamera.cpp" />
     <ClCompile Include="Script\Component\Fighter\Fighter.cpp" />
-    <ClCompile Include="Script\Component\Fighter\Manual.cpp" />
     <ClCompile Include="Script\Component\FIghter\ManualCamera.cpp" />
     <ClCompile Include="Script\Component\Input.cpp" />
     <ClCompile Include="Script\Component\ModelRenderer.cpp" />
@@ -57,6 +56,7 @@
     <ClCompile Include="Script\Behavior\ButtonManager\FighterPickButtonManager.cpp" />
     <ClCompile Include="Script\Behavior\ButtonManager\MenuButtonManager.cpp" />
     <ClCompile Include="Script\Behavior\ButtonManager\TitleButtonManager.cpp" />
+    <ClCompile Include="Script\Component\Fighter\Manual.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -73,7 +73,6 @@
     <ClInclude Include="Script\Component\Fighter\Fighter.h" />
     <ClInclude Include="Script\Component\Fighter\FighterData.h" />
     <ClInclude Include="Script\Component\Fighter\FighterDataLoader.h" />
-    <ClInclude Include="Script\Component\Fighter\Manual.h" />
     <ClInclude Include="Script\Component\FIghter\ManualCamera.h" />
     <ClInclude Include="Script\Component\GamePlayer.h" />
     <ClInclude Include="Script\Component\Input.h" />
@@ -128,5 +127,6 @@
     <ClInclude Include="Script\Behavior\ButtonManager\FighterPickButtonManager.h" />
     <ClInclude Include="Script\Behavior\ButtonManager\MenuButtonManager.h" />
     <ClInclude Include="Script\Behavior\ButtonManager\TitleButtonManager.h" />
+    <ClInclude Include="Script\Component\Fighter\Manual.h" />
   </ItemGroup>
 </Project>

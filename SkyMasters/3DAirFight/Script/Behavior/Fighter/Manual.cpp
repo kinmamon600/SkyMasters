@@ -1,0 +1,55 @@
+// ライブラリ・ヘッダ
+#include "Actor/Actor.h"
+#include "Manual.h"
+#include "Turn.h"
+#include "SpinningDive.h"
+#include "Fighter.h"
+#include "FighterMotor.h"
+#include "FighterCamera.h"
+#include "Component/Input.h"
+
+// 処理の開始
+void Manual::Enter(Actor* p_fighter, Actor* p_camera)
+{
+
+}
+
+// 更新
+void Manual::Update(Actor* p_fighter, Actor* p_camera)
+{
+	FighterMotor* motor = p_fighter->GetComponent<FighterMotor>();
+	FighterCamera* camera = p_camera->GetComponent<FighterCamera>();
+
+	// マニュアル飛行
+	VECTOR value = motor->ManualFlight();
+	camera->Manual(value.x, value.y);
+
+	// 入力の取得
+	Input* input = p_fighter->GetComponent<Input>();
+
+	// ブレーキ・ブースト
+	if (input->GetButton(Input::Button::L))
+	{
+		// ブレーキ
+		motor->SetTargetSpeedMin();
+
+		// オートマチック制御
+		Fighter* fighter = p_fighter->GetComponent<Fighter>();
+		fighter->SetState(std::make_unique<Turn>());
+	}
+	else if (input->GetButton(Input::Button::R))
+	{
+		// ブースト
+		motor->SetTargetSpeedMax();
+	}
+	else
+	{
+		motor->SetTargetSpeedDefault();
+	}
+}
+
+// 処理の終了
+void Manual::Exit(Actor* p_fighter, Actor* p_camera)
+{
+
+}

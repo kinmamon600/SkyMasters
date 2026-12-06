@@ -11,8 +11,24 @@
 #include "Component/Transform.h"
 #include "Component/PhysicsCollider.h"
 
+// コンストラクタ
+FighterMotor::FighterMotor(Actor* owner, FighterMoveParameters move_params)
+	: MonoBehavior(owner), m_moveParams(move_params)
+{
+	// 速度設定
+	m_speed = move_params.defaultSpeed;
+	m_targetSpeed = move_params.defaultSpeed;
+}
+
+// 更新
+void FighterMotor::Update()
+{
+	// 速度更新
+	UpdateSpeed();
+}
+
 // マニュアル飛行
-void FighterMotor::ManualFlight()
+VECTOR FighterMotor::ManualFlight()
 {
 	// どのくらい動いているかを -1.0f ~ 1.0f で返す
 	float result_x = 0.0f;
@@ -69,7 +85,7 @@ void FighterMotor::ManualFlight()
 	VECTOR forward = pcs->GetDirection(VGet(0.0f, 0.0f, -1.0f));
 
 	// 速度設定
-	VECTOR linear_velocity = VScale(forward, m_moveParams.currentSpeed);
+	VECTOR linear_velocity = VScale(forward, m_speed);
 
 	// 角速度設定 & ヨー時の傾き設定
 	// プレイヤー操作時で無ければ0
@@ -91,18 +107,18 @@ void FighterMotor::ManualFlight()
 	// ヨーの傾き設定
 	target_yawslopeangle = -input_x / ANALOG_INPUT_MAX * m_moveParams.yawSlopeAngleMax;
 
-	if (target_yawslopeangle > m_moveParams.yawSlopeAngle)
+	if (target_yawslopeangle > m_yawSlopeAngle)
 	{
-		float spd = VariableTransition_QuadraticFluctuation((target_yawslopeangle - m_moveParams.yawSlopeAngle) / (m_moveParams.yawSlopeAngleMax * 2.0f),
+		float spd = VariableTransition_QuadraticFluctuation((target_yawslopeangle - m_yawSlopeAngle) / (m_moveParams.yawSlopeAngleMax * 2.0f),
 			m_moveParams.yawSlopeAngleSpeedMin, m_moveParams.yawSlopeAngleSpeedMax);
-		current_yawslopeangle = m_moveParams.yawSlopeAngle + spd / Screen::FPS;
+		current_yawslopeangle = m_yawSlopeAngle + spd / Screen::FPS;
 		if (current_yawslopeangle > target_yawslopeangle) { current_yawslopeangle = target_yawslopeangle; }
 	}
-	else if (target_yawslopeangle < m_moveParams.yawSlopeAngle)
+	else if (target_yawslopeangle < m_yawSlopeAngle)
 	{
-		float spd = VariableTransition_QuadraticFluctuation((m_moveParams.yawSlopeAngle - target_yawslopeangle) / (m_moveParams.yawSlopeAngleMax * 2.0f),
+		float spd = VariableTransition_QuadraticFluctuation((m_yawSlopeAngle - target_yawslopeangle) / (m_moveParams.yawSlopeAngleMax * 2.0f),
 			m_moveParams.yawSlopeAngleSpeedMin, m_moveParams.yawSlopeAngleSpeedMax);
-		current_yawslopeangle = m_moveParams.yawSlopeAngle - spd / Screen::FPS;
+		current_yawslopeangle = m_yawSlopeAngle - spd / Screen::FPS;
 		if (current_yawslopeangle < target_yawslopeangle) { current_yawslopeangle = target_yawslopeangle; }
 	}
 	else
@@ -114,7 +130,7 @@ void FighterMotor::ManualFlight()
 	VECTOR axis_z = VScale(forward, -1.0f);
 	VECTOR direction = pcs->GetDirection(VGet(1.0f, 0.0f, 0.0f));
 
-	float rad = m_moveParams.yawSlopeAngle * DX_PI_F / 180.0f;
+	float rad = m_yawSlopeAngle * DX_PI_F / 180.0f;
 	float c = std::cos(rad);
 	float s = std::sin(rad);
 
@@ -128,11 +144,11 @@ void FighterMotor::ManualFlight()
 		axis_x.y * pitch + axis_y.y * yaw,
 		axis_x.z * pitch + axis_y.z * yaw);
 
-	float yawslopeangle_changeamount = current_yawslopeangle - m_moveParams.yawSlopeAngle;
+	float yawslopeangle_changeamount = current_yawslopeangle - m_yawSlopeAngle;
 	VECTOR yawslope_angularvelocity = VGet(axis_z.x * yawslopeangle_changeamount,
 		axis_z.y * yawslopeangle_changeamount,
 		axis_z.z * yawslopeangle_changeamount);
-	m_moveParams.yawSlopeAngle = current_yawslopeangle;
+	m_yawSlopeAngle = current_yawslopeangle;
 
 	VECTOR angular_velocity = VAdd(control_angularvelocity, yawslope_angularvelocity);
 
@@ -141,14 +157,14 @@ void FighterMotor::ManualFlight()
 	pcs->SetAngularVelocity(angular_velocity);
 
 	// 返り値設定
-	//result_x = -fighter->m_yawSlopeAngle / fighter->m_yawSlopeAngleMax;
-	//VECTOR result = VGet(result_x, -result_y, 0);
-	//if (VSize(result) > 1.0f)
-	//{
-	//	result = VNorm(result);
-	//}
-	//
-	//return result;
+	result_x = -m_yawSlopeAngle / m_moveParams.yawSlopeAngleMax;
+	VECTOR result = VGet(result_x, -result_y, 0);
+	if (VSize(result) > 1.0f)
+	{
+		result = VNorm(result);
+	}
+	
+	return result;
 }
 
 // 機体姿勢をニュートラルに戻す
@@ -165,20 +181,13 @@ bool FighterMotor::ReturnNeutral()
 	VECTOR reference_right = VNorm(VCross(forward, VGet(0.0f, 1.0f, 0.0f)));
 	float dot = VDot(right, reference_right);
 
-	m_moveParams.currentSpeed -= (m_moveParams.deceleration / Screen::FPS);
-
-	if (m_moveParams.currentSpeed < m_moveParams.minSpeed)
-	{
-		m_moveParams.currentSpeed = m_moveParams.minSpeed;
-	}
-
 	// ピッチ・ヨー方向がニュートラルなら処理終了
-	if (dot <= m_pastTurnDot && (m_moveParams.currentSpeed == m_moveParams.minSpeed))
+	if (dot <= m_pastTurnDot)
 	{
 		pcs->SetLinerVelocity(VGet(0.0f, 0.0f, 0.0f));
 		pcs->SetAngularVelocity(VGet(0.0f, 0.0f, 0.0f));
 
-		m_moveParams.yawSlopeAngle = 0.0f;
+		m_yawSlopeAngle = 0.0f;
 		Transform* tr = m_owner->GetComponent<Transform>();
 		VECTOR rote = tr->GetRotation();
 		tr->SetRotation(CutPitchRoll(rote));
@@ -193,7 +202,7 @@ bool FighterMotor::ReturnNeutral()
 	float pitch_dot = VDot(VGet(0.0f, 1.0f, 0.0f), forward);
 
 	// 速度設定
-	VECTOR linear_velocity = VScale(forward, m_moveParams.currentSpeed);
+	VECTOR linear_velocity = VScale(forward, m_speed);
 
 	// 角速度設定 & ヨー時の傾き設定
 	float pitch = 0.0f;
@@ -221,21 +230,21 @@ bool FighterMotor::ReturnNeutral()
 	}
 
 	// ヨーの傾き設定
-	if (target_yawslopeangle > m_moveParams.yawSlopeAngle)
+	if (target_yawslopeangle > m_yawSlopeAngle)
 	{
-		float spd = VariableTransition_QuadraticFluctuation((target_yawslopeangle - m_moveParams.yawSlopeAngle) / (m_moveParams.yawSlopeAngleMax * 2.0f),
+		float spd = VariableTransition_QuadraticFluctuation((target_yawslopeangle - m_yawSlopeAngle) / (m_moveParams.yawSlopeAngleMax * 2.0f),
 			m_moveParams.yawSlopeAngleSpeedMin, m_moveParams.yawSlopeAngleSpeedMax);
-		current_yawslopeangle = m_moveParams.yawSlopeAngle + spd / Screen::FPS;
+		current_yawslopeangle = m_yawSlopeAngle + spd / Screen::FPS;
 		if (current_yawslopeangle > target_yawslopeangle)
 		{
 			current_yawslopeangle = target_yawslopeangle;
 		}
 	}
-	else if (target_yawslopeangle < m_moveParams.yawSlopeAngle)
+	else if (target_yawslopeangle < m_yawSlopeAngle)
 	{
-		float spd = VariableTransition_QuadraticFluctuation((m_moveParams.yawSlopeAngle - target_yawslopeangle) / (m_moveParams.yawSlopeAngleMax * 2.0f),
+		float spd = VariableTransition_QuadraticFluctuation((m_yawSlopeAngle - target_yawslopeangle) / (m_moveParams.yawSlopeAngleMax * 2.0f),
 			m_moveParams.yawSlopeAngleSpeedMin, m_moveParams.yawSlopeAngleSpeedMax);
-		current_yawslopeangle = m_moveParams.yawSlopeAngle - spd / Screen::FPS;
+		current_yawslopeangle = m_yawSlopeAngle - spd / Screen::FPS;
 		if (current_yawslopeangle < target_yawslopeangle)
 		{
 			current_yawslopeangle = target_yawslopeangle;
@@ -247,12 +256,12 @@ bool FighterMotor::ReturnNeutral()
 	}
 
 	// 機体の軸方向設定
-	float yawslopeangle_changeamount = current_yawslopeangle - m_moveParams.yawSlopeAngle;
+	float yawslopeangle_changeamount = current_yawslopeangle - m_yawSlopeAngle;
 
 	VECTOR axis_z = VScale(forward, -1.0f);
 	VECTOR direction = pcs->GetDirection(VGet(1.0f, 0.0f, 0.0f));
 
-	float rad = m_moveParams.yawSlopeAngle * DX_PI_F / 180.0f;
+	float rad = m_yawSlopeAngle * DX_PI_F / 180.0f;
 	float c = std::cos(rad);
 	float s = std::sin(rad);
 
@@ -262,13 +271,174 @@ bool FighterMotor::ReturnNeutral()
 	VECTOR angularvelocity = VGet(axis_x.x * pitch + axis_z.x * yawslopeangle_changeamount,
 		axis_x.y * pitch + axis_z.y * yawslopeangle_changeamount,
 		axis_x.z * pitch + axis_z.z * yawslopeangle_changeamount);
-	m_moveParams.yawSlopeAngle = current_yawslopeangle;
+	m_yawSlopeAngle = current_yawslopeangle;
 
 	// 速度設定
 	pcs->SetLinerVelocity(linear_velocity);
 	pcs->SetAngularVelocity(angularvelocity);
 
 	return false;
+}
+
+// ピッチ方向にターン
+bool FighterMotor::PitchTurn()
+{
+	// 入力・物理コライダーの取得
+	PhysicsCollider* pcs = m_owner->GetComponent<PhysicsCollider>();
+
+	// 自機の向きの取得
+	VECTOR forward = pcs->GetDirection(VGet(0.0f, 0.0f, -1.0f));
+	VECTOR up = pcs->GetDirection(VGet(0.0f, 1.0f, 0.0f));
+
+	// 現在の姿勢取得
+	float pitch_dot = VDot(VGet(0.0f, 1.0f, 0.0f), up);
+
+	// 機体がひっくり返っていたなら処理終了
+	if (pitch_dot >= m_pastTurnDot)
+	{
+		pcs->SetLinerVelocity(VGet(0.0f, 0.0f, 0.0f));
+		pcs->SetAngularVelocity(VGet(0.0f, 0.0f, 0.0f));
+		return false;
+	}
+
+	m_currentTurnValue = -pitch_dot;
+	m_pastTurnDot = pitch_dot;
+
+	// 速度設定
+	VECTOR linear_velocity = VScale(forward, m_moveParams.minSpeed);
+
+	float pitch = m_moveParams.pitchAngularVelocity * -m_automaticDirection;
+
+	// 機体の軸方向設定
+	VECTOR axis_z = VScale(forward, -1.0f);
+	VECTOR direction = pcs->GetDirection(VGet(1.0f, 0.0f, 0.0f));
+
+	float rad = m_yawSlopeAngle * DX_PI_F / 180.0f;
+	float c = std::cos(rad);
+	float s = std::sin(rad);
+
+	VECTOR axis_x = VAdd(VScale(direction, c), VScale(VCross(axis_z, direction), s));
+
+	// 角速度設定
+	VECTOR angular_velocity = VGet(axis_x.x * pitch,
+		axis_x.y * pitch,
+		axis_x.z * pitch);
+
+	// 速度設定
+	pcs->SetLinerVelocity(linear_velocity);
+	pcs->SetAngularVelocity(angular_velocity);
+
+	return true;
+}
+
+// ロール方向にターン
+bool FighterMotor::RollTurn()
+{
+	// 入力・物理コライダーの取得
+	PhysicsCollider* pcs = m_owner->GetComponent<PhysicsCollider>();
+
+	// 自機の向きの取得
+	VECTOR forward = pcs->GetDirection(VGet(0.0f, 0.0f, -1.0f));
+	VECTOR down = pcs->GetDirection(VGet(0.0f, -1.0f, 0.0f));
+
+	// 現在の姿勢取得
+	float dot = VDot(VGet(0.0f, 1.0f, 0.0f), down);
+
+	// 機体がひっくり返っていたなら処理終了
+	if (dot >= m_pastTurnDot)
+	{
+		pcs->SetLinerVelocity(VGet(0.0f, 0.0f, 0.0f));
+		pcs->SetAngularVelocity(VGet(0.0f, 0.0f, 0.0f));
+
+		m_yawSlopeAngle = 0.0f;
+		Transform* tr = m_owner->GetComponent<Transform>();
+		VECTOR rote = tr->GetRotation();
+		tr->SetRotation(CutPitchRoll(rote));
+
+		return false;
+	}
+
+	m_currentTurnValue = -dot / 2.0f - 0.5f;
+	m_pastTurnDot = dot;
+
+	// 速度設定
+	VECTOR linear_velocity = VScale(forward, m_speed);
+	pcs->SetLinerVelocity(linear_velocity);
+
+	float roll = m_moveParams.rollAngularVelocityMax * (-m_currentTurnValue + m_moveParams.rollAngularVelocityMin);
+
+	// 機体の軸方向設定
+	VECTOR axis_z = VScale(forward, -1.0f);
+
+	// 角速度設定
+	VECTOR angular_velocity = VGet(axis_z.x * roll,
+		axis_z.y * roll,
+		axis_z.z * roll);
+
+	// 速度設定
+	pcs->SetAngularVelocity(angular_velocity);
+
+	return true;
+}
+
+// 目標速度設定
+void FighterMotor::SetTargetSpeed(float target)
+{
+	m_targetSpeed = target;
+}
+
+// 目標速度をデフォルトに設定
+void FighterMotor::SetTargetSpeedDefault()
+{
+	m_targetSpeed = m_moveParams.defaultSpeed;
+}
+
+// 目標速度を最高速度に設定
+void FighterMotor::SetTargetSpeedMax()
+{
+	m_targetSpeed = m_moveParams.maxSpeed;
+}
+
+// 目標速度を最低速度に設定
+void FighterMotor::SetTargetSpeedMin()
+{
+	m_targetSpeed = m_moveParams.minSpeed;
+}
+
+// 速度の取得
+float FighterMotor::GetSpeed() const
+{
+	return m_speed;
+}
+
+// 姿勢判定用の内積値を設定
+// 初期設定用
+void FighterMotor::SetPastTurnDot(float value)
+{
+	m_pastTurnDot = value;
+}
+
+// 飛行速度の更新
+void FighterMotor::UpdateSpeed()
+{
+	if (m_speed < m_targetSpeed)
+	{
+		m_speed += (m_moveParams.acceleration / Screen::FPS);
+
+		if (m_speed > m_targetSpeed)
+		{
+			m_speed = m_targetSpeed;
+		}
+	}
+	else if (m_speed > m_targetSpeed)
+	{
+		m_speed -= (m_moveParams.deceleration / Screen::FPS);
+
+		if (m_speed < m_targetSpeed)
+		{
+			m_speed = m_targetSpeed;
+		}
+	}
 }
 
 // 回転のピッチ・ロールをカットする(ヨーのみにして地面と水平にする)
