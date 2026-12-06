@@ -29,29 +29,9 @@
 #include "../Component/Sound.h"
 
 
-// ロードの準備
-/*bool GameScene::PrepareLoadData()
-{
-    // CSV読み込み
-    if (!m_enemyLoader.StatusLoad()) return false;
-    if (!m_enemyLoader.TransformLoad()) return false;
-
-    // 敵の種類数を取得
-    int enemyTypeCount = m_enemyLoader.GetTypeCount();
-
-    // 配列サイズ確保
-    m_enemyModel.resize(enemyTypeCount);
-    m_enemyTexMaskBody.resize(enemyTypeCount);
-    m_enemyTexMaskEmi.resize(enemyTypeCount);
-
-    return true;
-}*/
-
 // 読み込み
 bool GameScene::Load()
 {
-    // ロードの準備呼ぶ
-    //if (!PrepareLoadData()) { return false; }
     
     // CSV読み込み
     if (!m_enemyLoader.TransformLoad()) return false;
@@ -60,80 +40,6 @@ bool GameScene::Load()
     m_reticleImgHandle = LoadGraph("../Sprites/Reticle.png");
 
     m_resource = p_resourceManager->GetGameSceneResource();
-
-    /*std::string bodyModel = "../3DModel/BodyParts" + std::to_string(m_fpID.bodyID) + ".mv1";
-    m_bodyModel = MV1LoadModel(bodyModel.c_str()); 
-    std::string wingModel = "../3DModel/WingParts" + std::to_string(m_fpID.wingID) + ".mv1";
-    m_wingModel = MV1LoadModel(wingModel.c_str());
-    std::string diffuserModel = "../3DModel/DiffuserParts" + std::to_string(m_fpID.diffuserID) + ".mv1";
-    m_diffuserModel = MV1LoadModel(diffuserModel.c_str());
-
-    planeModel = MV1LoadModel("../3DModel/Plane.mv1");
-    m_beamModelHandle = MV1LoadModel("../3DModel/Fighter_Bullet.mv1");
-    m_enemyBulletModelHandle = MV1LoadModel("../3DModel/Enemy/Bullet/EnemyBullet_0.mv1");
-
-    skyHandel = MV1LoadModel("../3DModel/SkyBox/SkyBox.mv1");
-    skyTx = LoadGraph("../3DModel/SkyBox/SkyTx.png");
-
-    // 機体のテクスチャマスク設定
-    int dif_tx = LoadGraph("../Texture/FighterTextureCo.png");
-    int canopy_tx = LoadGraph("../Texture/FighterTextureCanopy.png");
-    int emi_tx = LoadGraph("../Texture/FighterTextureEm.png");
-    m_fighterTexMaskBody = { dif_tx,
-        GetColorF(0.4f, 0.4f, 0.4f, 1.0f),
-        GetColorF(0.8f, 0.8f, 0.8f, 1.0f),
-        GetColorF(0.1f, 0.1f, 0.1f, 1.0f),
-        GetColorF(0.8f, 0.8f, 0.8f, 1.0f),
-        64.0f };
-    m_fighterTexMaskCanopy = { canopy_tx,
-        GetColorF(0.588f, 0.588f, 0.588f, 1.0f),
-        GetColorF(1.0f, 1.0f, 1.0f, 1.0f),
-        GetColorF(0.1f, 0.1f, 0.1f, 1.0f),
-        GetColorF(0.275f, 0.314f, 0.431f, 1.0f),
-        100.0f };
-    m_fighterTexMaskEmi = { emi_tx,
-        GetColorF(0.0f, 0.0f, 0.0f, 1.0f),
-        GetColorF(0.0f, 0.0f, 0.0f, 1.0f),
-        GetColorF(1.0f, 1.0f, 1.0f, 1.0f),
-        GetColorF(0.0f, 0.0f, 0.0f, 1.0f),
-        0.0f };
-
-    // 敵の種類分のテクスチャ読み込み
-    int enemyTypeCount = m_enemyLoader.GetTypeCount();
-    for (short i = 0; i < enemyTypeCount; i++)
-    {
-        std::string difEnemy = "../Texture/Enemy/Enemy_" + std::to_string(i) + "/Enemy_" + std::to_string(i) + "_Diffuse.png";
-        int difEnemy_tx = LoadGraph(difEnemy.c_str());
-        std::string emiEnemy = "../Texture/Enemy/Enemy_" + std::to_string(i) + "/Enemy_" + std::to_string(i) + "_Emissive.png";
-        int emiEnemy_tx = LoadGraph(emiEnemy.c_str());
-        m_enemyTexMaskBody[i] = {difEnemy_tx,
-           GetColorF(0.4f, 0.4f, 0.4f, 1.0f),
-           GetColorF(0.8f, 0.8f, 0.8f, 1.0f),
-           GetColorF(0.1f, 0.1f, 0.1f, 1.0f),
-           GetColorF(0.8f, 0.8f, 0.8f, 1.0f),
-           64.0f };
-        m_enemyTexMaskEmi[i] = {emiEnemy_tx,
-            GetColorF(0.0f, 0.0f, 0.0f, 1.0f),
-            GetColorF(0.0f, 0.0f, 0.0f, 1.0f),
-            GetColorF(1.0f, 1.0f, 1.0f, 1.0f),
-            GetColorF(0.0f, 0.0f, 0.0f, 1.0f),
-            0.0f };
-    }
-
-    // 機体の読み込み
-    m_fpID = p_gameManager->GetFighterPartsID();
-    m_fighterLoader.LoadBody();
-    m_fighterLoader.LoadWing();
-    m_fighterLoader.LoadDiffuser();
-    m_fighterLoader.LoadSpecialWeapon();*/
-
-    // 敵の読み込み
-    /*for (short i = 0; i < enemyTypeCount; i++)
-    {
-        std::string enemyModelHandle = "../3DModel/Enemy/Enemy_" + std::to_string(i) + "/Enemy_" + std::to_string(i) + ".mv1";
-
-        m_enemyModel[i] = MV1LoadModel(enemyModelHandle.c_str());
-    }*/
 
     return true;
 }
