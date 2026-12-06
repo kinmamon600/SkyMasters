@@ -121,7 +121,7 @@ void FighterPickScene::Initialize()
 
     // ボタンマネージャー
     new Input(m_buttonManagerObject.get());
-    new FighterPickButtonManager(m_buttonManagerObject.get(), bodyObject, wingObject, diffuserObject,m_bodyHandles, m_wingHandles, m_diffuserHandles, m_loader, this);
+    new FighterPickButtonManager(m_buttonManagerObject.get(),m_bodyHandles, m_wingHandles, m_diffuserHandles,bodyObject, wingObject, diffuserObject,m_loader, this);
     UIRenderer* UIComp = new UIRenderer(m_buttonManagerObject.get());
     UIComp->SetGrphHandle(pickUI);
     Transform* buttonTr = new Transform(m_buttonManagerObject.get());

@@ -8,21 +8,18 @@
 
 // コンストラクタ
 FighterPickButtonManager::FighterPickButtonManager(Actor* owner,
-<<<<<<< HEAD
-	const std::vector<Actor*>& body,
-	const std::vector<Actor*>& wing,
-	const std::vector<Actor*>& diffuser,
 	const std::vector<int> bodyHandles,
 	const std::vector<int> wingHandles,
 	const std::vector<int> diffuserHandles,
-=======
 	const std::vector<Actor*> body,
 	const std::vector<Actor*> wing,
 	const std::vector<Actor*> diffuser,
->>>>>>> main
 	FighterDataLoader& loader,
 	SceneBase* base)
 	:Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour)),
+		m_bodyHandles(bodyHandles),
+		m_wingHandles(wingHandles),
+		m_diffuserHandles(diffuserHandles),
 		m_bodyObject(body),
 		m_wingObject(wing),
 		m_diffObject(diffuser),
@@ -45,11 +42,6 @@ void FighterPickButtonManager::Update()
 	UIRenderer* diffUIComp = m_diffObject[diffuserID]->GetComponent<UIRenderer>();
 	diffUIComp->SetGrphHandle(m_diffuserHandles[diffuserID]);
 
-	// 選んでいる機体だけ表示　それ以外は非表示
-	//BodyVisibleID();
-	//WingVisibleID();
-	//DiffuserVisibleID();
-
 	// 上入力
 	if (inComp->GetButtonDown(Input::Button::UP) /* || inComp->GetAnalog(Input::Analog::LX) > 0*/)
 	{
@@ -60,14 +52,17 @@ void FighterPickButtonManager::Update()
 		case Body:
 			bodyID++;
 			bodyID = (bodyID + m_load.GetDataNum()) % m_load.GetDataNum();
+			BodyVisibleID();
 			break;
 		case Wing:
 			wingID++;
 			wingID = (wingID + m_load.GetDataNum()) % m_load.GetDataNum();
+			WingVisibleID();
 			break;
 		case Diffuser:
 			diffuserID++;
 			diffuserID = (diffuserID + m_load.GetDataNum()) % m_load.GetDataNum();
+			DiffuserVisibleID();
 			break;
 		//case Spw:
 		//	spwID++;
@@ -88,14 +83,17 @@ void FighterPickButtonManager::Update()
 		case Body:
 			bodyID--;
 			bodyID = (bodyID + m_load.GetDataNum()) % m_load.GetDataNum();
+			BodyVisibleID();
 			break;
 		case Wing:
 			wingID--;
 			wingID = (wingID + m_load.GetDataNum()) % m_load.GetDataNum();
+			WingVisibleID();
 			break;
 		case Diffuser:
 			diffuserID--;
 			diffuserID = (diffuserID + m_load.GetDataNum()) % m_load.GetDataNum();
+			DiffuserVisibleID();
 			break;
 			//case Spw:
 			//	spwID--;
