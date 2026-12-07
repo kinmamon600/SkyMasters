@@ -59,10 +59,12 @@ void Manual::Update(Actor* p_fighter, Actor* p_camera)
 	{
 		// ブースト
 		motor->SetTargetSpeedMax();
+		camera->SetTargetFovMax();
 	}
 	else
 	{
 		motor->SetTargetSpeedDefault();
+		camera->SetTargetFovDefault();
 	}
 }
 

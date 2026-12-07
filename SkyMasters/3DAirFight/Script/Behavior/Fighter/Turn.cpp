@@ -17,7 +17,7 @@ void Turn::Enter(Actor* p_fighter, Actor* p_camera)
 
 	// ‘¬“x‚Æ‹–ìŠp‚ğİ’è
 	motor->SetTargetSpeedMin();
-	camera->SetTargetFovRatio(0.0f);
+	camera->SetTargetFovDefault();
 }
 
 // XV

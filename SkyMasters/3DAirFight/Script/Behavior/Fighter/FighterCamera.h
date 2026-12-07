@@ -15,8 +15,7 @@ class FighterCamera : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	FighterCamera(Actor* owner, Actor* fighter, FighterCameraParameters camera_params)
-		: MonoBehavior(owner), p_myFighter(fighter), m_cameraParams(camera_params) {}
+	FighterCamera(Actor* owner, Actor* fighter, FighterCameraParameters camera_params);
 
 	// デストラクタ
 	~FighterCamera() {}
@@ -42,8 +41,17 @@ public:
 	// カメラを揺らす
 	void ToShake(short power = 60, short step = 2);
 
-	// 目標視野角の設定(-1.0 ~ 1.0)
-	void SetTargetFovRatio(float ratio);
+	// 目標視野角設定
+	void SetTargetFov(float target);
+
+	// 目標視野角をデフォルトに設定
+	void SetTargetFovDefault();
+
+	// 目標視野角を最大に設定
+	void SetTargetFovMax();
+
+	// 目標視野角を最小に設定
+	void SetTargetFovMin();
 
 private:
 	// 自機のカメラパラメータ群
@@ -51,6 +59,12 @@ private:
 
 	// 自機のアクター
 	Actor* p_myFighter;
+
+	// 現在の視野角
+	float m_fov;
+
+	// ターゲット視野角
+	float m_targetFov;
 
 	// カメラの揺れのステップ
 	unsigned short m_shakingStep = 0;
@@ -61,6 +75,9 @@ private:
 
 	// カメラの揺れの更新
 	void UpdateShaking();
+
+	// 視野角の更新
+	void UpdateFov();
 
 	// 画面中心の設定
 	void SetMyDispCenter(int x, int y);

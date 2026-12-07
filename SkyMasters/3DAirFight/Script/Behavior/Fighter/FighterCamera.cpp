@@ -8,11 +8,21 @@
 #include "Component/Transform.h"
 #include "Component/PhysicsCollider.h"
 
+FighterCamera::FighterCamera(Actor* owner, Actor* fighter, FighterCameraParameters camera_params)
+	: MonoBehavior(owner), p_myFighter(fighter), m_cameraParams(camera_params)
+{
+	m_fov = camera_params.defaultFov;
+	m_targetFov = camera_params.defaultFov;
+}
+
 // 更新
 void FighterCamera::Update()
 {
 	// 揺れの更新
 	UpdateShaking();
+
+	// 視野角の更新
+	UpdateFov();
 }
 
 // マニュアル操作時のカメラ
@@ -38,7 +48,19 @@ void FighterCamera::Manual(float x_value, float y_value)
 
 	// カメラをロドリゲスの回転公式で自機正面が見えるよう位置調整
 	VECTOR axis = fighter_pc->GetDirection(VGet(1.0f, 0.0f, 0.0f));
-	float rad = ((-m_cameraParams.cameraDefaultPitchAngle * (1.0f - abs(y_value))) + m_cameraParams.cameraPitchAngle * y_value) * DX_PI_F / 180.0f;
+
+	float pitch_angle = 0.0f;
+
+	if (y_value < 0)
+	{
+		pitch_angle = m_cameraParams.cameraPitchAngleUp;
+	}
+	else
+	{
+		pitch_angle = m_cameraParams.cameraPitchAngleDown;
+	}
+
+	float rad = ((-m_cameraParams.cameraDefaultPitchAngle * (1.0f - abs(y_value))) + pitch_angle * y_value) * DX_PI_F / 180.0f;
 	float c = std::cos(rad);
 	float s = std::sin(rad);
 	camera_pos = VAdd(VScale(camera_pos, c), VScale(VCross(axis, camera_pos), s));
@@ -254,27 +276,28 @@ void FighterCamera::ToShake(short power, short step)
 	m_shakingY = (short)(((float)m_shakingY / size) * (float)power);
 }
 
-// 視野角の設定(-1.0 ~ 1.0)
-void FighterCamera::SetTargetFovRatio(float ratio)
+// 目標視野角設定
+void FighterCamera::SetTargetFov(float target)
 {
-	Camera* camera = m_owner->GetComponent<Camera>();
+	m_targetFov = target;
+}
 
-	if (ratio > 0.0f)
-	{
-		if (ratio > 1.0f) { ratio = 1.0f; }
+// 目標視野角をデフォルトに設定
+void FighterCamera::SetTargetFovDefault()
+{
+	m_targetFov = m_cameraParams.defaultFov;
+}
 
-		camera->SetFOV(((m_cameraParams.maxFov - m_cameraParams.defaultFov) * ratio) + m_cameraParams.defaultFov);
-	}
-	else if (ratio < 0.0f)
-	{
-		if (ratio < -1.0f) { ratio = -1.0f; }
+// 目標視野角を最大に設定
+void FighterCamera::SetTargetFovMax()
+{
+	m_targetFov = m_cameraParams.maxFov;
+}
 
-		camera->SetFOV(((m_cameraParams.minFov - m_cameraParams.defaultFov) * ratio) + m_cameraParams.defaultFov);
-	}
-	else
-	{
-		camera->SetFOV(m_cameraParams.defaultFov);
-	}
+// 目標視野角を最小に設定
+void FighterCamera::SetTargetFovMin()
+{
+	m_targetFov = m_cameraParams.minFov;
 }
 
 // カメラの揺れの更新
@@ -292,6 +315,32 @@ void FighterCamera::UpdateShaking()
 		m_shakingX /= -2;
 		m_shakingY /= -2;
 	}
+}
+
+// 視野角の更新
+void FighterCamera::UpdateFov()
+{
+	if (m_fov < m_targetFov)
+	{
+		m_fov += (m_cameraParams.fovSpeed / Screen::FPS);
+
+		if (m_fov > m_targetFov)
+		{
+			m_fov = m_targetFov;
+		}
+	}
+	else if (m_fov > m_targetFov)
+	{
+		m_fov -= (m_cameraParams.fovSpeed / Screen::FPS);
+
+		if (m_fov < m_targetFov)
+		{
+			m_fov = m_targetFov;
+		}
+	}
+
+	Camera* camera = m_owner->GetComponent<Camera>();
+	camera->SetFOV(m_fov);
 }
 
 // 画面中心の設定
