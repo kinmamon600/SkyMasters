@@ -28,13 +28,16 @@ public:
 	void Manual(float x_value, float y_value);
 
 	// ターン(セットアップ時)のカメラ
-	void TurnSetUp();
+	float TurnSetUp();
 
 	// ターン(ピッチ方向ターン時)のカメラ
-	void TurnPitch();
+	void TurnPitch(float correction_value);
 
 	// ターン(ロール方向ターン時)のカメラ
 	void TurnRoll();
+
+	// ターン時の注視点制御
+	void TurnFixation();
 
 	// カメラを揺らす
 	void ToShake(short power = 60, short step = 2);

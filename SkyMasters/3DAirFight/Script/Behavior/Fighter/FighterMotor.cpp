@@ -10,6 +10,7 @@
 #include "Input/ControllerInput.h"
 #include "Component/Transform.h"
 #include "Component/PhysicsCollider.h"
+#include "Math/VariableTransition.h"
 
 // コンストラクタ
 FighterMotor::FighterMotor(Actor* owner, FighterMoveParameters move_params)
@@ -281,7 +282,7 @@ bool FighterMotor::ReturnNeutral()
 }
 
 // ピッチ方向にターン
-bool FighterMotor::PitchTurn()
+bool FighterMotor::PitchTurn(short turn_direction)
 {
 	// 入力・物理コライダーの取得
 	PhysicsCollider* pcs = m_owner->GetComponent<PhysicsCollider>();
@@ -307,7 +308,7 @@ bool FighterMotor::PitchTurn()
 	// 速度設定
 	VECTOR linear_velocity = VScale(forward, m_moveParams.minSpeed);
 
-	float pitch = m_moveParams.pitchAngularVelocity * -m_automaticDirection;
+	float pitch = m_moveParams.pitchAngularVelocity * -turn_direction;
 
 	// 機体の軸方向設定
 	VECTOR axis_z = VScale(forward, -1.0f);
@@ -362,8 +363,8 @@ bool FighterMotor::RollTurn()
 	m_pastTurnDot = dot;
 
 	// 速度設定
-	VECTOR linear_velocity = VScale(forward, m_speed);
-	pcs->SetLinerVelocity(linear_velocity);
+	m_speed = m_moveParams.minSpeed + (m_moveParams.defaultSpeed - m_moveParams.minSpeed) * (1.0f + m_currentTurnValue);
+	pcs->SetLinerVelocity(VScale(forward, m_speed));
 
 	float roll = m_moveParams.rollAngularVelocityMax * (-m_currentTurnValue + m_moveParams.rollAngularVelocityMin);
 
@@ -411,17 +412,17 @@ float FighterMotor::GetSpeed() const
 	return m_speed;
 }
 
-// オートマチック動作の向き設定
-void FighterMotor::SetAutomaticDirection(short direction)
-{
-	m_automaticDirection = direction;
-}
-
 // 姿勢判定用の内積値を設定
 // 初期設定用
 void FighterMotor::SetPastTurnDot(float value)
 {
 	m_pastTurnDot = value;
+}
+
+// ターンの進行値を取得
+float FighterMotor::GetCurrentTurnValue() const
+{
+	return m_currentTurnValue;
 }
 
 // 飛行速度の更新

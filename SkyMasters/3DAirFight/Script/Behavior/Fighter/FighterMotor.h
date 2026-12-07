@@ -27,7 +27,7 @@ public:
 	bool ReturnNeutral();
 
 	// ピッチ方向にターン
-	bool PitchTurn();
+	bool PitchTurn(short turn_direction);
 
 	// ロール方向にターン
 	bool RollTurn();
@@ -47,12 +47,12 @@ public:
 	// 速度の取得
 	float GetSpeed() const;
 
-	// オートマチック動作の向き設定
-	void SetAutomaticDirection(short direction);
-
 	// 姿勢判定用の内積値を設定
 	// 初期設定用
 	void SetPastTurnDot(float value);
+
+	// ターンの進行値を取得
+	float GetCurrentTurnValue() const;
 
 private:
 	// 自機の移動パラメータ群
@@ -66,9 +66,6 @@ private:
 
 	// 現状どのくらい傾いているか
 	float m_yawSlopeAngle = 0.0f;
-
-	// オートマチック動作の向き
-	short m_automaticDirection = 0;
 
 	// ターンの進行値(-1.0f ~ 1.0f)
 	// ステート毎に値が変わる

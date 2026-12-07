@@ -19,7 +19,7 @@ Cannon::Cannon(Actor* owner, int hp, int atk, int bullet)
 	p_detector = new Actor(owner->GetGame());
 	Transform* tr = owner->GetComponent<Transform>();
 	new Detector(p_detector, tr->GetPosition(), m_detectionRadius, ActorLayer::Player,
-		[this](Actor* p_player) {this->DetectPlayer(p_player); },this);
+		[this](Actor* p_player) { this->DetectPlayer(p_player); }, this);
 
 	// ’e‚Ìƒ‚ƒfƒ‹ƒnƒ“ƒhƒ‹‚Ìİ’è
 	m_bulletModelhandle = bullet;

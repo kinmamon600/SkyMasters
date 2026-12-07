@@ -20,8 +20,8 @@ public:
 	enum class TurnStep
 	{
 		SetUp,
-		PitchTurn,
-		RollTurn,
+		Pitch,
+		Roll,
 	};
 
 	// 処理の開始
@@ -36,6 +36,15 @@ public:
 private:
 	// ステップ
 	TurnStep m_step = TurnStep::SetUp;
+
+	// ターンの向き
+	short m_direction = 1;
+
+	// カメラの座標補正値Y
+	float m_cameraCorrectionY = 0.0f;
+
+	// ターンの向きを取得
+	short GetTurnDirection(float y);
 };
 
 #endif

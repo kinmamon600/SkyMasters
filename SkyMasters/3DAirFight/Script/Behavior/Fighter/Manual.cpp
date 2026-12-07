@@ -34,8 +34,6 @@ void Manual::Update(Actor* p_fighter, Actor* p_camera)
 	// XZ方向にエリア外なら自動的にターン
 	if (xz_size >= WorldSettings::WorldRadius * 0.9f)
 	{
-		motor->SetAutomaticDirection(GetTurnDirection(pos.y));
-
 		Fighter* fighter = p_fighter->GetComponent<Fighter>();
 		fighter->SetState(std::make_unique<Turn>());
 	}
@@ -54,8 +52,6 @@ void Manual::Update(Actor* p_fighter, Actor* p_camera)
 		motor->SetTargetSpeedMin();
 
 		// オートマチック制御
-		motor->SetAutomaticDirection(GetTurnDirection(pos.y));
-
 		Fighter* fighter = p_fighter->GetComponent<Fighter>();
 		fighter->SetState(std::make_unique<Turn>());
 	}
@@ -74,19 +70,4 @@ void Manual::Update(Actor* p_fighter, Actor* p_camera)
 void Manual::Exit(Actor* p_fighter, Actor* p_camera)
 {
 
-}
-
-// ターンの向きを取得
-short Manual::GetTurnDirection(float y)
-{
-	float height_center = (WorldSettings::WorldLength - WorldSettings::FloorHeight) / 2.0f + WorldSettings::FloorHeight;
-
-	if (y < height_center)
-	{
-		return 1;
-	}
-	else
-	{
-		return -1;
-	}
 }

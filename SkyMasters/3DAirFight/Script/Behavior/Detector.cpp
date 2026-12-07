@@ -42,6 +42,6 @@ void Detector::IsContact(Actor* other)
 	// 指定されたレイヤーと一致したら関数実行
 	if (other->GetLayer() == m_targetLayer)
 	{
-			p_func(other);
+		p_func(other);
 	}
 }
