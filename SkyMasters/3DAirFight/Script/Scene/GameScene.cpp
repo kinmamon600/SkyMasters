@@ -12,24 +12,6 @@
 #include<string>
 
 // コンポーネントたち
-<<<<<<< HEAD
-#include "../Component/SkyboxRenderer.h"
-#include "../Component/UIRenderer.h"
-#include "../Component/ModelRenderer.h"
-#include "../Component/Transform.h"
-#include "../Component/Camera.h"
-#include "../Component/Input.h"
-#include "../Component/PhysicsColliderSphere.h"
-#include "../Component/PhysicsColliderBox.h"
-#include "../Component/PhysicsColliderCylinder.h"
-#include "../Component/Fighter/Fighter.h"
-#include "../Component/Fighter/Manual.h"
-#include "../Component/FIghter/ManualCamera.h"
-#include "../Component/FIghter/Automatic.h"
-#include "../Component/FIghter/AutomaticCamera.h"
-#include "../Component/Sound.h"
-
-=======
 #include "Component/SkyboxRenderer.h"
 #include "Component/UIRenderer.h"
 #include "Component/ModelRenderer.h"
@@ -41,15 +23,10 @@
 #include "Component/PhysicsColliderCylinder.h"
 #include "Behavior/Fighter/Fighter.h"
 #include "Component/Sound.h"
->>>>>>> Nakada/Home_Fighter
 
 // 読み込み
 bool GameScene::Load()
 {
-<<<<<<< HEAD
-    
-=======
->>>>>>> Nakada/Home_Fighter
     // CSV読み込み
     if (!m_enemyLoader.TransformLoad()) return false;
 

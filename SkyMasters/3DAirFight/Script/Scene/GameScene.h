@@ -48,8 +48,4 @@ private:
 
     // 画像ハンドル
     int m_reticleImgHandle = -1;    // レティクルの画像ハンドル
-<<<<<<< HEAD
-
-=======
->>>>>>> Nakada/Home_Fighter
 };
