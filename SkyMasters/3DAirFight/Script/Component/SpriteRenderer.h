@@ -16,10 +16,10 @@ public:
     }
 
     // デストラクタ
-    ~SpriteRenderer();
+    ~SpriteRenderer()override;
 
     // 更新
-    void Update();
+    void Update()override;
 
     // 画像ハンドルのセット
     void SetGrphHandle(int handle);

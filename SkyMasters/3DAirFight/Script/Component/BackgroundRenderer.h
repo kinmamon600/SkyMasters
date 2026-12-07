@@ -13,10 +13,10 @@ public:
         :Component(owner, static_cast<int>(ComponentUpdateOrder::BackgroundRenderer)){}
 
     // デストラクタ
-    ~BackgroundRenderer();
+    ~BackgroundRenderer()override;
 
     // 更新
-    void Update();
+    void Update()override;
 
     // 画像ハンドルのセット
     void SetGrphHandle(int handle);
