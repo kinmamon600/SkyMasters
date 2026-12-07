@@ -5,18 +5,18 @@
 #include "Component.h"
 #include "ComponentUpdateOrder.h"
 
-class UIRenderer : public Component
+class SpriteRenderer : public Component
 {
 public:
     // コンストラクタ
-    UIRenderer(Actor* owner)
+    SpriteRenderer(Actor* owner)
         :Component(owner, static_cast<int>(ComponentUpdateOrder::UIRenderer)) 
     {
 
     }
 
     // デストラクタ
-    ~UIRenderer();
+    ~SpriteRenderer();
 
     // 更新
     void Update();

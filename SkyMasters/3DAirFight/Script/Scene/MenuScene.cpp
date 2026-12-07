@@ -3,7 +3,7 @@
 #include"SceneManager.h"
 #include"../Game/GameManager.h"
 #include"../Screen/Screen.h"
-#include"../Component/UIRenderer.h"
+#include"../Component/SpriteRenderer.h"
 #include"../Component/Transform.h"
 #include"../Component/Sound.h"
 #include"../Component/BackgroundRenderer.h"
@@ -37,7 +37,7 @@ void MenuScene::Initialize()
 		button[i] = new Actor(p_sceneManager->GetGame());
 		Transform* tr = new Transform(button[i]);
 		tr->SetPosition(VGet((Screen::Width / 5) * (i + 1), (Screen::Height / 3) * 2, 0.0f));
-		UIRenderer* ui = new UIRenderer(button[i]);
+		SpriteRenderer* ui = new SpriteRenderer(button[i]);
 		ui->SetGrphHandle(m_buttonHandle[i]);
 	}
 
@@ -52,7 +52,7 @@ void MenuScene::Initialize()
 	Transform* titleTr = new Transform(title);
 	titleTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 3, 0.0f));
 	titleTr->SetScale(VGet(1.5f, 1.5f, 0.0f));
-	UIRenderer* titleUI = new UIRenderer(title);
+	SpriteRenderer* titleUI = new SpriteRenderer(title);
 	titleUI->SetGrphHandle(titleHandle);
 
 	// 背景

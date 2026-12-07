@@ -6,7 +6,7 @@
 
 #include"../Component/Input.h"
 #include"../Component/Camera.h"
-#include"../Component/UIRenderer.h"
+#include"../Component/SpriteRenderer.h"
 #include"../Component/BackgroundRenderer.h"
 #include"../Component/Transform.h"
 #include"../Behavior/ButtonManager/FighterPickButtonManager.h"
@@ -81,7 +81,7 @@ void FighterPickScene::Initialize()
     {
         bodyObject[i] = new Actor(p_sceneManager->GetGame());
         
-        new UIRenderer(bodyObject[i]);
+        new SpriteRenderer(bodyObject[i]);
         //UIRenderer* bodyUI = new UIRenderer(bodyObject[i]);
         //bodyUI->SetGrphHandle(m_bodyHandles[i]);
         Transform* bodyTr = new Transform(bodyObject[i]);
@@ -93,7 +93,7 @@ void FighterPickScene::Initialize()
     {
         wingObject[i] = new Actor(p_sceneManager->GetGame());
         
-        new UIRenderer(wingObject[i]);
+        new SpriteRenderer(wingObject[i]);
         //UIRenderer* wingUI = new UIRenderer(wingObject[i]);
         //wingUI->SetGrphHandle(m_wingHandles[i]);
         Transform* wingTr = new Transform(wingObject[i]);
@@ -105,7 +105,7 @@ void FighterPickScene::Initialize()
     {
         diffuserObject[i] = new Actor(p_sceneManager->GetGame());
         
-        new UIRenderer(diffuserObject[i]);
+        new SpriteRenderer(diffuserObject[i]);
         //UIRenderer* diffUI = new UIRenderer(diffuserObject[i]);
         //diffUI->SetGrphHandle(m_diffuserHandles[i]);
         Transform* diffTr = new Transform(diffuserObject[i]);
@@ -122,7 +122,7 @@ void FighterPickScene::Initialize()
     // ボタンマネージャー
     new Input(m_buttonManagerObject.get());
     new FighterPickButtonManager(m_buttonManagerObject.get(),m_bodyHandles, m_wingHandles, m_diffuserHandles,bodyObject, wingObject, diffuserObject,m_loader, this);
-    UIRenderer* UIComp = new UIRenderer(m_buttonManagerObject.get());
+    SpriteRenderer* UIComp = new SpriteRenderer(m_buttonManagerObject.get());
     UIComp->SetGrphHandle(pickUI);
     Transform* buttonTr = new Transform(m_buttonManagerObject.get());
     buttonTr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 2, 0.0f));
