@@ -15,7 +15,7 @@
 #include "Component/Input.h"
 #include "Component/Sound.h"
 #include "Component/Camera.h"
-#include "Component/UIRenderer.h"
+#include "Component/SpriteRenderer.h"
 
 // コンストラクタ
 Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat)
@@ -67,13 +67,13 @@ Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat)
 	p_myReticle1 = new Actor(owner->GetGame());
 	Transform* reticle_tr1 = new Transform(p_myReticle1);
 	reticle_tr1->SetScale(VGet(0.1f, 0.1f, 0.1f));
-	UIRenderer* reticleRenderer1 = new UIRenderer(p_myReticle1);
+	SpriteRenderer* reticleRenderer1 = new SpriteRenderer(p_myReticle1);
 	//reticleRenderer1->SetGrphHandle(reticle);
 
 	p_myReticle2 = new Actor(owner->GetGame());
 	Transform* reticle_tr2 = new Transform(p_myReticle2);
 	reticle_tr2->SetScale(VGet(0.05f, 0.05f, 0.05f));
-	UIRenderer* reticleRenderer2 = new UIRenderer(p_myReticle2);
+	SpriteRenderer* reticleRenderer2 = new SpriteRenderer(p_myReticle2);
 	//reticleRenderer2->SetGrphHandle(reticle);
 
 	// 初期ステートの設定

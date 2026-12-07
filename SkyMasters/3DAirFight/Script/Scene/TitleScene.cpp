@@ -6,7 +6,7 @@
 #include"../Behavior/ButtonManager/TitleButtonManager.h"
 #include"../Component/Input.h"
 #include"../Component/Camera.h"
-#include"../Component/UIRenderer.h"
+#include"../Component/SpriteRenderer.h"
 #include"../Component/Transform.h"
 #include"../Component/BackgroundRenderer.h"
 #include"../Component/Sound.h"
@@ -35,14 +35,14 @@ void TitleScene::Initialize()
 
 	// スタートボタン
 	Actor* start = new Actor(p_sceneManager->GetGame());
-	UIRenderer* startSprite = new UIRenderer(start);
+	SpriteRenderer* startSprite = new SpriteRenderer(start);
 	startSprite->SetGrphHandle(startHandle);
 	Transform* startTr = new Transform(start);
 	startTr->SetPosition(VGet(Screen::Width / 3, Screen::Height / 3 * 2, 0.0f));
 
 	// エンドボタン
 	Actor* end = new Actor(p_sceneManager->GetGame());
-	UIRenderer* endSprite = new UIRenderer(end);
+	SpriteRenderer* endSprite = new SpriteRenderer(end);
 	endSprite->SetGrphHandle(endHandle);
 	Transform* endTr = new Transform(end);
 	endTr->SetPosition(VGet(Screen::Width / 3 * 2, Screen::Height / 3 * 2, 0.0f));
@@ -59,7 +59,7 @@ void TitleScene::Initialize()
 
 	// タイトルロゴ
 	Actor* title = new Actor(p_sceneManager->GetGame());
-	UIRenderer* titleUI = new UIRenderer(title);
+	SpriteRenderer* titleUI = new SpriteRenderer(title);
 	titleUI->SetGrphHandle(titleHandle);
 	Transform* titleTr = new Transform(title);
 	titleTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 3 * 1, 0.0f));

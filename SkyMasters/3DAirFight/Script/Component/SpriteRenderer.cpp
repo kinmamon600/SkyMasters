@@ -1,21 +1,21 @@
-#include "UIRenderer.h"
+#include "SpriteRenderer.h"
 #include"Transform.h"
 #include"../Actor/Actor.h"
 
 
-UIRenderer::~UIRenderer() 
+SpriteRenderer::~SpriteRenderer() 
 {
 	//printfDx("UIのデストラクタ呼ばれたよ\n");
 	DeleteGraph(m_graphHandle);
 }
 
-void UIRenderer::SetGrphHandle(int handle)
+void SpriteRenderer::SetGrphHandle(int handle)
 {
 	m_graphHandle = handle;
 }
 
 // 更新
-void UIRenderer::Update()
+void SpriteRenderer::Update()
 {
 	if (m_isVisible)
 	{
@@ -24,7 +24,7 @@ void UIRenderer::Update()
 }
 
 // 画像の描画
-void UIRenderer::Draw()
+void SpriteRenderer::Draw()
 {
 	if (m_graphHandle == -1)
 	{
@@ -53,7 +53,7 @@ void UIRenderer::Draw()
 }
 
 
-void UIRenderer::SetIsVisible(bool isVisible)
+void SpriteRenderer::SetIsVisible(bool isVisible)
 {
 	m_isVisible = isVisible;
 }

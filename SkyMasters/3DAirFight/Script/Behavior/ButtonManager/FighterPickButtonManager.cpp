@@ -1,7 +1,7 @@
 #include"FighterPickButtonManager.h"
 #include"../../Screen/Screen.h"
 #include"../../Component/Input.h"
-#include"../../Component/UIRenderer.h"
+#include"../../Component/SpriteRenderer.h"
 #include"../../Component/Transform.h"
 #include"../../Component/Sound.h"
 #include"../../Game/SoundManager/SoundLilst.h"
@@ -35,11 +35,11 @@ void FighterPickButtonManager::Update()
 	Transform* tr = m_owner->GetComponent<Transform>();
 	Sound* slidSE = m_owner->GetComponent<Sound>();
 
-	UIRenderer* bodyUIComp = m_bodyObject[bodyID]->GetComponent<UIRenderer>();
+	SpriteRenderer* bodyUIComp = m_bodyObject[bodyID]->GetComponent<SpriteRenderer>();
 	bodyUIComp->SetGrphHandle(m_bodyHandles[bodyID]);
-	UIRenderer* wingUIComp = m_wingObject[wingID]->GetComponent<UIRenderer>();
+	SpriteRenderer* wingUIComp = m_wingObject[wingID]->GetComponent<SpriteRenderer>();
 	wingUIComp->SetGrphHandle(m_wingHandles[wingID]);
-	UIRenderer* diffUIComp = m_diffObject[diffuserID]->GetComponent<UIRenderer>();
+	SpriteRenderer* diffUIComp = m_diffObject[diffuserID]->GetComponent<SpriteRenderer>();
 	diffUIComp->SetGrphHandle(m_diffuserHandles[diffuserID]);
 
 	// è„ì¸óÕ
@@ -168,7 +168,7 @@ void FighterPickButtonManager::BodyVisibleID()
 
 	for (short i = 0; i < dataNum; i++)
 	{
-		UIRenderer* bodyUIComp = m_bodyObject[i]->GetComponent<UIRenderer>();
+		SpriteRenderer* bodyUIComp = m_bodyObject[i]->GetComponent<SpriteRenderer>();
 		if (i == bodyID)
 		{
 			bodyUIComp->SetIsVisible(true);
@@ -187,7 +187,7 @@ void FighterPickButtonManager::WingVisibleID()
 
 	for (short i = 0; i < dataNum; i++)
 	{
-		UIRenderer* wingUIComp = m_wingObject[i]->GetComponent<UIRenderer>();
+		SpriteRenderer* wingUIComp = m_wingObject[i]->GetComponent<SpriteRenderer>();
 		if (i == wingID)
 		{
 			wingUIComp->SetIsVisible(true);
@@ -206,7 +206,7 @@ void FighterPickButtonManager::DiffuserVisibleID()
 
 	for (short i = 0; i < dataNum; i++)
 	{
-		UIRenderer* diffUIComp = m_diffObject[i]->GetComponent<UIRenderer>();
+		SpriteRenderer* diffUIComp = m_diffObject[i]->GetComponent<SpriteRenderer>();
 		if (i == diffuserID)
 		{
 			diffUIComp->SetIsVisible(true);

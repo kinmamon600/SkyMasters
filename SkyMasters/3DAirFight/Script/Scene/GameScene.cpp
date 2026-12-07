@@ -13,7 +13,7 @@
 
 // コンポーネントたち
 #include "Component/SkyboxRenderer.h"
-#include "Component/UIRenderer.h"
+#include "Component/SpriteRenderer.h"
 #include "Component/ModelRenderer.h"
 #include "Component/Transform.h"
 #include "Component/Camera.h"
