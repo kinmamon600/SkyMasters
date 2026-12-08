@@ -20,6 +20,9 @@ public:
 	// 更新
 	void Update() override;
 
+	// パラメータの取得
+	FighterMoveParameters* GetParameters();
+
 	// マニュアル飛行
 	VECTOR ManualFlight();
 

@@ -28,6 +28,12 @@ void FighterMotor::Update()
 	UpdateSpeed();
 }
 
+// パラメータの取得
+FighterMoveParameters* FighterMotor::GetParameters()
+{
+	return &m_moveParams;
+}
+
 // マニュアル飛行
 VECTOR FighterMotor::ManualFlight()
 {
@@ -182,22 +188,7 @@ bool FighterMotor::ReturnNeutral()
 	VECTOR reference_right = VNorm(VCross(forward, VGet(0.0f, 1.0f, 0.0f)));
 	float dot = VDot(right, reference_right);
 
-	// ピッチ・ヨー方向がニュートラルなら処理終了
-	if (dot <= m_pastTurnDot)
-	{
-		pcs->SetLinerVelocity(VGet(0.0f, 0.0f, 0.0f));
-		pcs->SetAngularVelocity(VGet(0.0f, 0.0f, 0.0f));
-
-		m_yawSlopeAngle = 0.0f;
-		Transform* tr = m_owner->GetComponent<Transform>();
-		VECTOR rote = tr->GetRotation();
-		tr->SetRotation(CutPitchRoll(rote));
-
-		return true;
-	}
-
 	m_currentTurnValue = -VDot(VGet(0.0f, 1.0f, 0.0f), down);
-	m_pastTurnDot = dot;
 
 	// 自機の向きの取得
 	float pitch_dot = VDot(VGet(0.0f, 1.0f, 0.0f), forward);
@@ -277,6 +268,20 @@ bool FighterMotor::ReturnNeutral()
 	// 速度設定
 	pcs->SetLinerVelocity(linear_velocity);
 	pcs->SetAngularVelocity(angularvelocity);
+
+	// ピッチ・ヨー方向がニュートラルなら処理終了
+	if (dot <= m_pastTurnDot)
+	{
+		pcs->SetAngularVelocity(VGet(0.0f, 0.0f, 0.0f));
+
+		m_yawSlopeAngle = 0.0f;
+		Transform* tr = m_owner->GetComponent<Transform>();
+		VECTOR rote = tr->GetRotation();
+		tr->SetRotation(CutPitchRoll(rote));
+
+		return true;
+	}
+	m_pastTurnDot = dot;
 
 	return false;
 }
@@ -392,18 +397,21 @@ void FighterMotor::SetTargetSpeed(float target)
 void FighterMotor::SetTargetSpeedDefault()
 {
 	m_targetSpeed = m_moveParams.defaultSpeed;
+	//printfDx("ターゲット速度 : デフォルト\n");
 }
 
 // 目標速度を最高速度に設定
 void FighterMotor::SetTargetSpeedMax()
 {
 	m_targetSpeed = m_moveParams.maxSpeed;
+	//printfDx("ターゲット速度 : 最高\n");
 }
 
 // 目標速度を最低速度に設定
 void FighterMotor::SetTargetSpeedMin()
 {
 	m_targetSpeed = m_moveParams.minSpeed;
+	//printfDx("ターゲット速度 : 最低\n");
 }
 
 // 速度の取得

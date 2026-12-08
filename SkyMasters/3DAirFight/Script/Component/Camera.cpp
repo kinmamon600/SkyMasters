@@ -12,6 +12,9 @@ void Camera::Update()
 
 	// カメラ座標・ターゲット座標・上方向の設定
 	SetCameraPositionAndTargetAndUpVec(m_position, m_target, m_up);
+
+	// 視野角設定
+	SetupCamera_Perspective((m_fov / 180.0f) * DX_PI_F);
 }
 
 // カメラの現在座標の取得
@@ -77,7 +80,6 @@ void Camera::SetDispCenter(unsigned int x, unsigned int y)
 void Camera::SetFOV(float fov)
 {
 	m_fov = fov;
-	SetupCamera_Perspective((m_fov / 180.0f) * DX_PI_F);
 }
 
 // 視野角の取得

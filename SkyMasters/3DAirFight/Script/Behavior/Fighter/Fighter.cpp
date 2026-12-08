@@ -112,6 +112,7 @@ void Fighter::SetState(std::unique_ptr<FighterController> state)
 	if (p_myState)
 	{
 		p_myState->Exit(m_owner, p_myCamera);
+		p_myState.reset();
 	}
 
 	// V‚µ‚¢ó‘Ô‚ğmove‚Åó‚¯æ‚é

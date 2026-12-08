@@ -30,7 +30,9 @@ void Turn::Update(Actor* p_fighter, Actor* p_camera)
 	switch (m_step)
 	{
 	case Turn::TurnStep::SetUp:
-		if (motor->ReturnNeutral())
+	{
+		bool neutral = motor->ReturnNeutral();
+		if (neutral && (motor->GetSpeed() <= motor->GetParameters()->minSpeed))
 		{
 			// ƒ^[ƒ“•ûŒü‚ÌŽæ“¾
 			Transform* tr = p_fighter->GetComponent<Transform>();
@@ -44,6 +46,7 @@ void Turn::Update(Actor* p_fighter, Actor* p_camera)
 
 		// ƒJƒƒ‰Ý’è
 		m_cameraCorrectionY = camera->TurnSetUp();
+	}
 		break;
 
 	case Turn::TurnStep::Pitch:

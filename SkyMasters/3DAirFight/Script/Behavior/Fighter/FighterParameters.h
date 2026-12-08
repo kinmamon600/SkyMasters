@@ -25,7 +25,7 @@ struct FighterMoveParameters
 	float defaultSpeed = 300.0f;			// 通常速度
 	float minSpeed = 130.0f;				// 最低速度
 
-	float acceleration = 100.0f;			// 加速度
+	float acceleration = 500.0f;			// 加速度
 	float deceleration = 500.0f;			// 減速度
 };
 
@@ -54,11 +54,11 @@ struct FighterCameraParameters
 	const float correctionValueY_Max = 10.0f;		// カメラの最大座標補正値Y
 	const float correctionValueY_Min = -2.0f;		// カメラの最小座標補正値Y
 
-	const float maxFov = 120.0f;						// 最大視野角
+	const float maxFov = 90.0f;						// 最大視野角
 	const float defaultFov = 70.0f;					// 通常視野角
 	const float minFov = 50.0f;						// 最小視野角
 
-	const float fovSpeed = 50.0f;					// 視野角の変化速度
+	const float fovSpeed = 100.0f;					// 視野角の変化速度
 
 	const float m_reticleDistance = 100.0f;			// レティクルの距離
 
