@@ -54,10 +54,41 @@ void GameScene::Initialize()
         mat.m[3][2] = 0;
         new Fighter(p_players[i], i + 1, mat);
 
-        ModelRenderer* mr = p_players[i]->GetComponent<ModelRenderer>();
-        mr->AddTextureMask(m_resource.tex.dif);
-        mr->AddTextureMask(m_resource.tex.canopy);
-        mr->AddTextureMask(m_resource.tex.emi);
+        ModelRenderer* body_mr = p_players[i]->GetComponent<ModelRenderer>();
+        body_mr->SetModelHandle(m_resource.model.body);
+        body_mr->AddTextureMask(m_resource.tex.dif);
+        body_mr->AddTextureMask(m_resource.tex.canopy);
+        body_mr->AddTextureMask(m_resource.tex.emi);
+
+        // ウィング・ディフューザーのモデル設定
+        BodyData body_data = m_fighterLoader.GetBody(i);
+        WingData wing_data = m_fighterLoader.GetWing(i);
+        for (unsigned short j = 0; j < body_data.position.size(); ++j)
+        {
+            Actor* p_wing_obj = new Actor(p_sceneManager->GetGame());
+            Transform* p_wing_tr = new Transform(p_wing_obj);
+            //p_wing_tr->SetPosition();
+            //p_wing_tr->SetRotation();
+            ModelRenderer* wing_mr = new ModelRenderer(p_wing_obj);
+            wing_mr->SetModelHandle(m_resource.model.wing);
+            wing_mr->AddTextureMask(m_resource.tex.dif);
+            wing_mr->AddTextureMask(m_resource.tex.canopy);
+            wing_mr->AddTextureMask(m_resource.tex.emi);
+
+            for (unsigned short k = 0; k < wing_data.position.size(); ++k)
+            {
+                Actor* p_diff_obj = new Actor(p_sceneManager->GetGame());
+                Transform* p_diff_tr = new Transform(p_diff_obj);
+                //p_diff_tr->SetPosition();
+                //p_diff_tr->SetRotation();
+                ModelRenderer* diffuser_mr = new ModelRenderer(p_diff_obj);
+                diffuser_mr->SetModelHandle(m_resource.model.diff);
+                diffuser_mr->AddTextureMask(m_resource.tex.dif);
+                diffuser_mr->AddTextureMask(m_resource.tex.canopy);
+                diffuser_mr->AddTextureMask(m_resource.tex.emi);
+            }
+        }
+
     }
 
     // スカイドームの生成

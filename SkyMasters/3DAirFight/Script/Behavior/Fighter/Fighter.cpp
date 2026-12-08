@@ -45,8 +45,8 @@ Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat)
 	//new PhysicsColliderCylinder(owner, VGet(0.0f, 0.0f, 0.0f), 2.0f, 0.5f, PhysicsCollider::Active, 1.0f);
 	new PhysicsColliderSphere(owner, VGet(0.0f, 0.0f, 0.0f), 2.0f, PhysicsCollider::Active, 1.0f);
 
-	ModelRenderer* model_renderer = new ModelRenderer(owner);
-	model_renderer->SetModelHandle(MV1LoadModel("../3DModel/testFighter.mv1"));
+	//ModelRenderer* model_renderer = new ModelRenderer(owner);
+	//model_renderer->SetModelHandle(MV1LoadModel("../3DModel/testFighter.mv1"));
 
 	Input* input = new Input(owner);
 	input->SetPlayerNum(static_cast<Input::PlayerNum>(m_playerNum - 1));
