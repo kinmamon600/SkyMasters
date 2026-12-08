@@ -10,7 +10,7 @@ class SpriteRenderer : public Component
 public:
     // コンストラクタ
     SpriteRenderer(Actor* owner)
-        :Component(owner, static_cast<int>(ComponentUpdateOrder::UIRenderer)) 
+        :Component(owner, static_cast<int>(ComponentUpdateOrder::SpriteRenderer)) 
     {
 
     }

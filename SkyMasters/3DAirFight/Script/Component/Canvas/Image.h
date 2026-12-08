@@ -21,7 +21,6 @@ public:
     void SetIsVisible(bool isVisible);
 
 private:
-
     // 親キャンバス
     Canvas* m_canvas;
 

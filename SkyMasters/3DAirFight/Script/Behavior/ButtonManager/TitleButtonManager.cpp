@@ -3,6 +3,20 @@
 #include"../../Component/Sound.h"
 #include"../../Component/Transform.h"
 #include"../../Scene/SceneBase.h"
+#include"../../Component/Canvas/Button.h"
+
+TitleButtonManager::TitleButtonManager(Actor* owner, SceneBase* base, Actor* start, Actor* end)
+	:Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour))
+{
+	m_sb = base;
+	m_startButton = start;
+	m_endButton = end;
+
+	Button* startButton = m_startButton->GetComponent<Button>();
+	startButton->SetFunc([this]() {StartButton();});
+	Button* endButton = m_endButton->GetComponent<Button>();
+	endButton->SetFunc([this]() {EndButton();});
+};
 
 void TitleButtonManager::Update()
 {
@@ -11,6 +25,9 @@ void TitleButtonManager::Update()
 
 	Transform* startTr = m_startButton->GetComponent<Transform>();
 	Transform* endTr = m_endButton->GetComponent<Transform>();
+
+	Button* startButton = m_startButton->GetComponent<Button>();
+	Button* endButton = m_endButton->GetComponent<Button>();
 
 	// 選択されているボタンのサイズを大きくする
 	switch (m_currentButton)
@@ -35,6 +52,9 @@ void TitleButtonManager::Update()
 		m_currentButton++;
 
 		m_currentButton = (m_currentButton + TitleButtonType::Count) % TitleButtonType::Count;
+
+		startButton->SetSelected(TitleButtonType::Start == m_currentButton);
+		endButton->SetSelected(TitleButtonType::End == m_currentButton);
 	}
 
 	// 左入力
@@ -45,27 +65,24 @@ void TitleButtonManager::Update()
 		m_currentButton--;
 
 		m_currentButton = (m_currentButton + TitleButtonType::Count) % TitleButtonType::Count;
-	}
 
-	// 決定
-	if (inComp->GetButtonDown(Input::Button::EAST))
-	{
-		switch (m_currentButton)
-		{
-		case TitleButtonManager::TitleButtonType::Start:
-		{
-			se->PlaySE(SE::OK_Button);
-			m_sb->RequestSceneChange();
-		}
-			break;
-		case TitleButtonManager::TitleButtonType::End:
-		{
-			se->PlaySE(SE::Cancel_Button);
-			m_sb->RequestSceneChange();
-		}
-			break;
-		default:
-			break;
-		}
+		startButton->SetSelected(TitleButtonType::Start == m_currentButton);
+		endButton->SetSelected(TitleButtonType::End == m_currentButton);
 	}
+}
+
+// スタートボタンを押したときの処理
+void TitleButtonManager::StartButton()
+{
+	Sound* se = m_owner->GetComponent<Sound>();
+	se->PlaySE(SE::OK_Button);
+	m_sb->RequestSceneChange();
+}
+
+// エンドボタンを押したときの処理
+void TitleButtonManager::EndButton()
+{
+	Sound* se = m_owner->GetComponent<Sound>();
+	se->PlaySE(SE::Cancel_Button);
+	m_sb->RequestSceneChange();
 }

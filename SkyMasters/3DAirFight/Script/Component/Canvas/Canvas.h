@@ -15,6 +15,7 @@ private:
 		short m_h;	  // ‚‚³
 	};
 
+	// •`‰æ—Ìˆæ
 	Territory m_ter;
 
 public:
