@@ -6,7 +6,6 @@
 #include"../Behavior/ButtonManager/TitleButtonManager.h"
 #include"../Component/Input.h"
 #include"../Component/Camera.h"
-#include"../Component/SpriteRenderer.h"
 #include"../Component/Transform.h"
 #include"../Component/BackgroundRenderer.h"
 #include"../Component/Sound.h"
@@ -68,7 +67,7 @@ void TitleScene::Initialize()
 
 	// ƒ^ƒCƒgƒ‹ƒƒS
 	Actor* title = new Actor(p_sceneManager->GetGame());
-	SpriteRenderer* titleUI = new SpriteRenderer(title);
+	Image* titleUI = new Image(title,canvas);
 	titleUI->SetGrphHandle(titleHandle);
 	Transform* titleTr = new Transform(title);
 	titleTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 3 * 1, 0.0f));

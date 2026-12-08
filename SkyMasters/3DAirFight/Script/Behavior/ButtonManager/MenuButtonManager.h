@@ -11,12 +11,9 @@
 class MenuButtonManager : public Component
 {
 public:
-	MenuButtonManager(Actor* owner, SceneBase* base,std::array<Actor*,4>button)
-		:Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour)) {
-		m_sb = base;
-		m_button = button;
-	};
+	MenuButtonManager(Actor* owner, SceneBase* base, std::array<Actor*, 4>button);
 
+	// 更新
 	void Update()override;
 
 	// 遊ぶ人数をセット
@@ -24,6 +21,9 @@ public:
 
 	// 遊ぶ人数をゲット
 	int GetPlayerNum();
+
+	// ボタンを押したときの処理
+	void PushButton(short num);
 
 	enum MenuButtonType
 	{

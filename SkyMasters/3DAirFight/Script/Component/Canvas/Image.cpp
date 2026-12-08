@@ -37,7 +37,7 @@ void Image::Draw()
 	auto ter = m_canvas->GetTerritory();
 
 	// •`‰æ—Ìˆæ“à‚Ì‚Æ‚«‚¾‚¯•`‰æ
-	if (ter.m_x <= pos.x + ter.m_x && pos.x + ter.m_w >= pos.x + ter.m_x && ter.m_y <= pos.y + ter.m_y && pos.y + ter.m_h >= pos.y + ter.m_y)
+	if (ter.m_x <= pos.x + ter.m_x && ter.m_x + ter.m_w >= pos.x + ter.m_x && ter.m_y <= pos.y + ter.m_y && ter.m_y + ter.m_h >= pos.y + ter.m_y)
 	{
 		DrawRotaGraph3(pos.x + ter.m_x, pos.y + ter.m_y, sizeXBuf / 2, sizeYBuf / 2, scale.x, scale.y, angle, m_graphHandle, TRUE, FALSE);
 	}

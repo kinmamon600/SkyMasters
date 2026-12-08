@@ -14,8 +14,10 @@ TitleButtonManager::TitleButtonManager(Actor* owner, SceneBase* base, Actor* sta
 
 	Button* startButton = m_startButton->GetComponent<Button>();
 	startButton->SetFunc([this]() {StartButton();});
+	startButton->SetSelected(true);
 	Button* endButton = m_endButton->GetComponent<Button>();
 	endButton->SetFunc([this]() {EndButton();});
+	endButton->SetSelected(false);
 };
 
 void TitleButtonManager::Update()
