@@ -14,7 +14,7 @@ public:
 		:Component(owner, static_cast<int>(ComponentUpdateOrder::Input)) {}
 
     // デストラクタ
-    ~Sound(){}
+    ~Sound()override{}
 
     // BGMの再生
     void PlayBGM(BGM id);

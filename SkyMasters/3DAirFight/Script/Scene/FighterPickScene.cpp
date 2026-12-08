@@ -1,17 +1,15 @@
 #include"FighterPickScene.h"
-
 #include"SceneManager.h"
 #include"../Screen/Screen.h"
 #include"../Game/Game.h"
-
 #include"../Component/Input.h"
 #include"../Component/Camera.h"
-#include"../Component/SpriteRenderer.h"
 #include"../Component/BackgroundRenderer.h"
 #include"../Component/Transform.h"
-#include"../Behavior/ButtonManager/FighterPickButtonManager.h"
 #include"../Component/Sound.h"
-
+#include"../Component/Canvas/Canvas.h"
+#include"../Component/Canvas/Image.h"
+#include"../Behavior/ButtonManager/FighterPickButtonManager.h"
 #include"../Loader/FighterDataLoader.h"
 #include"../Loader/FighterPartsID.h"
 
@@ -71,6 +69,9 @@ bool FighterPickScene::Load()
 // 初期化
 void FighterPickScene::Initialize()
 {
+    Actor* can = new Actor(p_sceneManager->GetGame());
+    Canvas* canvas = new Canvas(can, 0, 0, Screen::Width, Screen::Height);
+
     const unsigned int dataNum = m_loader.GetDataNum();
     std::vector<Actor*>bodyObject{ dataNum };
     std::vector<Actor*>wingObject{ dataNum };
@@ -81,7 +82,7 @@ void FighterPickScene::Initialize()
     {
         bodyObject[i] = new Actor(p_sceneManager->GetGame());
         
-        new SpriteRenderer(bodyObject[i]);
+        new Image(bodyObject[i],canvas);
         //UIRenderer* bodyUI = new UIRenderer(bodyObject[i]);
         //bodyUI->SetGrphHandle(m_bodyHandles[i]);
         Transform* bodyTr = new Transform(bodyObject[i]);
@@ -93,7 +94,7 @@ void FighterPickScene::Initialize()
     {
         wingObject[i] = new Actor(p_sceneManager->GetGame());
         
-        new SpriteRenderer(wingObject[i]);
+        new Image(wingObject[i],canvas);
         //UIRenderer* wingUI = new UIRenderer(wingObject[i]);
         //wingUI->SetGrphHandle(m_wingHandles[i]);
         Transform* wingTr = new Transform(wingObject[i]);
@@ -105,7 +106,7 @@ void FighterPickScene::Initialize()
     {
         diffuserObject[i] = new Actor(p_sceneManager->GetGame());
         
-        new SpriteRenderer(diffuserObject[i]);
+        new Image(diffuserObject[i],canvas);
         //UIRenderer* diffUI = new UIRenderer(diffuserObject[i]);
         //diffUI->SetGrphHandle(m_diffuserHandles[i]);
         Transform* diffTr = new Transform(diffuserObject[i]);
@@ -122,7 +123,7 @@ void FighterPickScene::Initialize()
     // ボタンマネージャー
     new Input(m_buttonManagerObject.get());
     new FighterPickButtonManager(m_buttonManagerObject.get(),m_bodyHandles, m_wingHandles, m_diffuserHandles,bodyObject, wingObject, diffuserObject,m_loader, this);
-    SpriteRenderer* UIComp = new SpriteRenderer(m_buttonManagerObject.get());
+    Image* UIComp = new Image(m_buttonManagerObject.get(),canvas);
     UIComp->SetGrphHandle(pickUI);
     Transform* buttonTr = new Transform(m_buttonManagerObject.get());
     buttonTr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 2, 0.0f));

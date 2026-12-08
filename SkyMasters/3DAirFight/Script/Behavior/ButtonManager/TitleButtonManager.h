@@ -8,15 +8,16 @@
 class TitleButtonManager : public Component
 {
 public:
-	TitleButtonManager(Actor* owner,SceneBase* base,Actor* start,Actor* end)
-		:Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour))
-	{
-		m_sb = base;
-		m_startButton = start;
-		m_endButton = end;
-	};
+	TitleButtonManager(Actor* owner, SceneBase* base, Actor* start, Actor* end);
 
+	// 更新
 	void Update()override;
+
+	// スタートボタンを押したときの処理
+	void StartButton();
+
+	// エンドボタンを押したときの処理
+	void EndButton();
 
 	enum TitleButtonType
 	{

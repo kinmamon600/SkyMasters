@@ -21,7 +21,9 @@ enum class ComponentUpdateOrder
 	ModelRenderer,
 	EndRenderComponent,		// ここまでレンダリング系コンポーネント (この値はオーダーに設定しない)
 
-	UIRenderer,
+	Button,
+	Image,
+	SpriteRenderer,
 };
 
 #endif

@@ -4,6 +4,7 @@
 #include"../../Component/SpriteRenderer.h"
 #include"../../Component/Transform.h"
 #include"../../Component/Sound.h"
+#include"../../Component/Canvas/Image.h"
 #include"../../Game/SoundManager/SoundLilst.h"
 
 // コンストラクタ
@@ -35,11 +36,11 @@ void FighterPickButtonManager::Update()
 	Transform* tr = m_owner->GetComponent<Transform>();
 	Sound* slidSE = m_owner->GetComponent<Sound>();
 
-	SpriteRenderer* bodyUIComp = m_bodyObject[bodyID]->GetComponent<SpriteRenderer>();
+	Image* bodyUIComp = m_bodyObject[bodyID]->GetComponent<Image>();
 	bodyUIComp->SetGrphHandle(m_bodyHandles[bodyID]);
-	SpriteRenderer* wingUIComp = m_wingObject[wingID]->GetComponent<SpriteRenderer>();
+	Image* wingUIComp = m_wingObject[wingID]->GetComponent<Image>();
 	wingUIComp->SetGrphHandle(m_wingHandles[wingID]);
-	SpriteRenderer* diffUIComp = m_diffObject[diffuserID]->GetComponent<SpriteRenderer>();
+	Image* diffUIComp = m_diffObject[diffuserID]->GetComponent<Image>();
 	diffUIComp->SetGrphHandle(m_diffuserHandles[diffuserID]);
 
 	// 上入力
@@ -118,21 +119,6 @@ void FighterPickButtonManager::Update()
 		}
 
 		pickParts = (pickParts + partsNum) % partsNum;
-
-		switch (pickParts)
-		{
-		case Body:
-			tr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 2, 0.0f));
-			break;
-		case Wing:
-			tr->SetPosition(VGet((Screen::Width / 4) * 2, Screen::Height / 2, 0.0f));
-			break;
-		case Diffuser:
-			tr->SetPosition(VGet((Screen::Width / 4) * 3, Screen::Height / 2, 0.0f));
-			break;
-		default:
-			break;
-		}
 	}
 
 	// キャンセル
@@ -143,21 +129,21 @@ void FighterPickButtonManager::Update()
 		pickParts--;
 
 		pickParts = (pickParts + partsNum) % partsNum;
+	}
 
-		switch (pickParts)
-		{
-		case Body:
-			tr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 2, 0.0f));
-			break;
-		case Wing:
-			tr->SetPosition(VGet((Screen::Width / 4) * 2, Screen::Height / 2, 0.0f));
-			break;
-		case Diffuser:
-			tr->SetPosition(VGet((Screen::Width / 4) * 3, Screen::Height / 2, 0.0f));
-			break;
-		default:
-			break;
-		}
+	switch (pickParts)
+	{
+	case Body:
+		tr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 2, 0.0f));
+		break;
+	case Wing:
+		tr->SetPosition(VGet((Screen::Width / 4) * 2, Screen::Height / 2, 0.0f));
+		break;
+	case Diffuser:
+		tr->SetPosition(VGet((Screen::Width / 4) * 3, Screen::Height / 2, 0.0f));
+		break;
+	default:
+		break;
 	}
 }
 
