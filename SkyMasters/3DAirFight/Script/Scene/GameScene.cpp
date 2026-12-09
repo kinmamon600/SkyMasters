@@ -60,6 +60,9 @@ void GameScene::Initialize()
 
     for (unsigned short i = 0; i < 4; ++i)
     {
+        // パーツのIDの取得
+        FighterPartsID parts_ids = p_gameManager->GetFighterPartsID();
+
         p_players[i] = new Actor(p_sceneManager->GetGame());
         MATRIX mat = MGetIdent();
         mat.m[3][0] = (float)(20 * i);
@@ -76,8 +79,8 @@ void GameScene::Initialize()
         Transform* body_tr = p_players[i]->GetComponent<Transform>();
         
         // ウィング・ディフューザーのモデル設定
-        BodyData body_data = m_fighterLoader.GetBody(i);
-        WingData wing_data = m_fighterLoader.GetWing(i);
+        BodyData body_data = m_fighterLoader.GetBody(parts_ids.bodyID);
+        WingData wing_data = m_fighterLoader.GetWing(parts_ids.wingID);
         for (unsigned short j = 0; j < body_data.position.size(); ++j)
         {
             Actor* p_wing_obj = new Actor(p_sceneManager->GetGame());
