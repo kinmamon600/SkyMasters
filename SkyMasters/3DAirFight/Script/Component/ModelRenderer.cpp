@@ -97,6 +97,12 @@ void ModelRenderer::Draw()
 // モデルハンドルのセット
 void ModelRenderer::SetModelHandle(int handle)
 {
+	// 既存のハンドル消去
+	if (m_modelHandle > -1)
+	{
+		MV1DeleteModel(m_modelHandle);
+	}
+	
 	// ハンドル設定
 	m_modelHandle = MV1DuplicateModel(handle);
 	m_textureHandle = MV1GetTextureGraphHandle(m_modelHandle, 0);

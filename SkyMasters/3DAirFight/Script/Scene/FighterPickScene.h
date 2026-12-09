@@ -6,11 +6,17 @@
 #include"../Loader/FighterDataLoader.h"
 #include<vector>
 
+#include "Component/ModelRenderer.h"
+
 class FighterPickScene : public SceneBase
 {
 public:
+    // コンストラクタ
 	FighterPickScene(SceneManager* sceneManager, GameManager* gameManager, ResourceManager* resourceManager)
         : SceneBase(sceneManager, gameManager, resourceManager) {};
+
+    // デストラクタ
+    ~FighterPickScene(){}
 
     // ロードの準備
     bool PrepareLoadData();
@@ -31,9 +37,19 @@ private:
     std::unique_ptr<Actor> m_buttonManagerObject;    // ボタンマネージャー
 
     // 各パーツの画像ハンドル
-    std::vector<int> m_bodyHandles;
-    std::vector<int> m_wingHandles;
-    std::vector<int> m_diffuserHandles;
+    std::vector<int> m_bodyImgHandles;
+    std::vector<int> m_wingImgHandles;
+    std::vector<int> m_diffuserImgHandles;
+
+    // 各パーツのモデルハンドル
+    std::vector<int> m_bodyModelHandles;
+    std::vector<int> m_wingModelHandles;
+    std::vector<int> m_diffuserModelHandles;
+
+    // 自機のテクスチャマスク
+    ModelRenderer::TextureMask m_difTxMask;
+    ModelRenderer::TextureMask m_canopyTxMask;
+    ModelRenderer::TextureMask m_emiTxMask;
 
     // 機体データのLoader
     FighterDataLoader m_loader;

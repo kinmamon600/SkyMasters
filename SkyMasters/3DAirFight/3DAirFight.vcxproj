@@ -151,6 +151,7 @@
     <ClCompile Include="Script\Behavior\Fighter\SpinningDive.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\Turn.cpp" />
     <ClCompile Include="Script\Behavior\FightObserver.cpp" />
+    <ClCompile Include="Script\Behavior\ShowFighter.cpp" />
     <ClCompile Include="Script\Component\BackgroundRenderer.cpp" />
     <ClCompile Include="Script\Behavior\MonoBehavior.cpp" />
     <ClCompile Include="Script\Behavior\ButtonManager\FighterPickButtonManager.cpp" />
@@ -221,6 +222,7 @@
     <ClInclude Include="Script\Behavior\Fighter\SpinningDive.h" />
     <ClInclude Include="Script\Behavior\Fighter\Turn.h" />
     <ClInclude Include="Script\Behavior\FightObserver.h" />
+    <ClInclude Include="Script\Behavior\ShowFighter.h" />
     <ClInclude Include="Script\Component\BackgroundRenderer.h" />
     <ClInclude Include="Script\Behavior\MonoBehavior.h" />
     <ClInclude Include="Script\Behavior\ButtonManager\FighterPickButtonManager.h" />
