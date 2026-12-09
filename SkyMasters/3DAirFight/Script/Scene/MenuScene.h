@@ -28,6 +28,6 @@ private:
     std::unique_ptr<Actor> m_buttonManager;
 
     std::array<int, 4> m_buttonHandle{};  // ボタンのハンドル
-    int backgroundHandle = -1;
-    int titleHandle = -1;
+    int m_backgroundHandle = -1;
+    int m_selectLogoHandle = -1;
 };

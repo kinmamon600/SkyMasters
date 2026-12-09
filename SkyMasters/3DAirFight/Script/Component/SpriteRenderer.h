@@ -10,16 +10,16 @@ class SpriteRenderer : public Component
 public:
     // コンストラクタ
     SpriteRenderer(Actor* owner)
-        :Component(owner, static_cast<int>(ComponentUpdateOrder::UIRenderer)) 
+        :Component(owner, static_cast<int>(ComponentUpdateOrder::SpriteRenderer)) 
     {
 
     }
 
     // デストラクタ
-    ~SpriteRenderer();
+    ~SpriteRenderer()override;
 
     // 更新
-    void Update();
+    void Update()override;
 
     // 画像ハンドルのセット
     void SetGrphHandle(int handle);

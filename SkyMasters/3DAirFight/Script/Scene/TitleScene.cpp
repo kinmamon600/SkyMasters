@@ -6,10 +6,12 @@
 #include"../Behavior/ButtonManager/TitleButtonManager.h"
 #include"../Component/Input.h"
 #include"../Component/Camera.h"
-#include"../Component/SpriteRenderer.h"
 #include"../Component/Transform.h"
 #include"../Component/BackgroundRenderer.h"
 #include"../Component/Sound.h"
+#include"../Component/Canvas/Canvas.h"
+#include"../Component/Canvas/Button.h"
+#include"../Component/Canvas/Image.h"
 
 
 // 読み込み
@@ -33,17 +35,23 @@ void TitleScene::Initialize()
 	Actor* camera = new Actor(p_sceneManager->GetGame());
 	new Camera(camera);
 
+	// キャンバス
+	Actor* can = new Actor(p_sceneManager->GetGame());
+	Canvas* canvas = new Canvas(can, 0, 0, Screen::Width, Screen::Height);
+
 	// スタートボタン
 	Actor* start = new Actor(p_sceneManager->GetGame());
-	SpriteRenderer* startSprite = new SpriteRenderer(start);
-	startSprite->SetGrphHandle(startHandle);
+	new Input(start);
+	Button* startButton = new Button(start, canvas);
+	startButton->SetGrphHandle(startHandle);
 	Transform* startTr = new Transform(start);
 	startTr->SetPosition(VGet(Screen::Width / 3, Screen::Height / 3 * 2, 0.0f));
 
 	// エンドボタン
 	Actor* end = new Actor(p_sceneManager->GetGame());
-	SpriteRenderer* endSprite = new SpriteRenderer(end);
-	endSprite->SetGrphHandle(endHandle);
+	new Input(end);
+	Button* endButton = new Button(end,canvas);
+	endButton->SetGrphHandle(endHandle);
 	Transform* endTr = new Transform(end);
 	endTr->SetPosition(VGet(Screen::Width / 3 * 2, Screen::Height / 3 * 2, 0.0f));
 
@@ -59,7 +67,7 @@ void TitleScene::Initialize()
 
 	// タイトルロゴ
 	Actor* title = new Actor(p_sceneManager->GetGame());
-	SpriteRenderer* titleUI = new SpriteRenderer(title);
+	Image* titleUI = new Image(title,canvas);
 	titleUI->SetGrphHandle(titleHandle);
 	Transform* titleTr = new Transform(title);
 	titleTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 3 * 1, 0.0f));

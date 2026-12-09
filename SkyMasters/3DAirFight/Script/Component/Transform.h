@@ -13,7 +13,7 @@ public:
 		:Component(owner, static_cast<int>(ComponentUpdateOrder::Transform)) {}
 
 	// デストラクタ
-	~Transform() {}
+	~Transform()override{}
 
 	// 行列の取得
 	MATRIX GetMatrix() const;

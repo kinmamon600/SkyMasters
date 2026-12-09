@@ -3,23 +3,25 @@
 #include"SceneManager.h"
 #include"../Game/GameManager.h"
 #include"../Screen/Screen.h"
-#include"../Component/SpriteRenderer.h"
 #include"../Component/Transform.h"
 #include"../Component/Sound.h"
 #include"../Component/BackgroundRenderer.h"
 #include"../Component/Input.h"
 #include"../Component/Camera.h"
+#include"../Component/Canvas/Canvas.h"
+#include"../Component/Canvas/Button.h"
+#include"../Component/Canvas/Image.h"
 #include"../Behavior/ButtonManager/MenuButtonManager.h"
 
 bool MenuScene::Load()
 {
 	// 画像の読み込み
-	for (short i = 0;i < 4;i++)
-	{
-		m_buttonHandle[i] = LoadGraph("../Sprites/Bom.png");
-	}
-	backgroundHandle = LoadGraph("../Sprites/Title_Background.png");
-	titleHandle = LoadGraph("../Sprites/Title.png");
+	m_buttonHandle[0] = LoadGraph("../Sprites/UI_1P.png");
+	m_buttonHandle[1] = LoadGraph("../Sprites/UI_2P.png");
+	m_buttonHandle[2] = LoadGraph("../Sprites/UI_3P.png");
+	m_buttonHandle[3] = LoadGraph("../Sprites/UI_4P.png");
+	m_backgroundHandle = LoadGraph("../Sprites/Title_Background.png");
+	m_selectLogoHandle = LoadGraph("../Sprites/UI_SelectPlayers.png");
 
 	return true;
 }
@@ -30,6 +32,9 @@ void MenuScene::Initialize()
 	Actor* camera = new Actor(p_sceneManager->GetGame());
 	Camera* cameraComp = new Camera(camera);
 
+	Actor* can = new Actor(p_sceneManager->GetGame());
+	Canvas* canvas = new Canvas(can,0,0, Screen::Width, Screen::Height);
+
 	// ボタン
 	std::array<Actor*, 4> button;
 	for (short i = 0;i < 4;i++)
@@ -37,8 +42,9 @@ void MenuScene::Initialize()
 		button[i] = new Actor(p_sceneManager->GetGame());
 		Transform* tr = new Transform(button[i]);
 		tr->SetPosition(VGet((Screen::Width / 5) * (i + 1), (Screen::Height / 3) * 2, 0.0f));
-		SpriteRenderer* ui = new SpriteRenderer(button[i]);
-		ui->SetGrphHandle(m_buttonHandle[i]);
+		Button* butComp = new Button(button[i],canvas);
+		butComp->SetGrphHandle(m_buttonHandle[i]);
+		new Input(button[i]);
 	}
 
 	// ボタンマネージャー
@@ -47,18 +53,18 @@ void MenuScene::Initialize()
 	new Input(m_buttonManager.get());
 	new Sound(m_buttonManager.get());
 
-	// タイトルロゴ
-	Actor* title = new Actor(p_sceneManager->GetGame());
-	Transform* titleTr = new Transform(title);
-	titleTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 3, 0.0f));
-	titleTr->SetScale(VGet(1.5f, 1.5f, 0.0f));
-	SpriteRenderer* titleUI = new SpriteRenderer(title);
-	titleUI->SetGrphHandle(titleHandle);
+	// セレクトロゴ
+	Actor* select = new Actor(p_sceneManager->GetGame());
+	Transform* selectTr = new Transform(select);
+	selectTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 3, 0.0f));
+	selectTr->SetScale(VGet(0.65f, 0.65f, 0.0f));
+	Image* selectUI = new Image(select, canvas);
+	selectUI->SetGrphHandle(m_selectLogoHandle);
 
 	// 背景
 	Actor* back = new Actor(p_sceneManager->GetGame());
 	BackgroundRenderer* backComp = new BackgroundRenderer(back);
-	backComp->SetGrphHandle(backgroundHandle);
+	backComp->SetGrphHandle(m_backgroundHandle);
 
 }
 
