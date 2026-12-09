@@ -1,7 +1,6 @@
 #include"FighterPickButtonManager.h"
 #include"../../Screen/Screen.h"
 #include"../../Component/Input.h"
-#include"../../Component/SpriteRenderer.h"
 #include"../../Component/Transform.h"
 #include"../../Component/Sound.h"
 #include"../../Component/Canvas/Image.h"
@@ -154,7 +153,7 @@ void FighterPickButtonManager::BodyVisibleID()
 
 	for (short i = 0; i < dataNum; i++)
 	{
-		SpriteRenderer* bodyUIComp = m_bodyObject[i]->GetComponent<SpriteRenderer>();
+		Image* bodyUIComp = m_bodyObject[i]->GetComponent<Image>();
 		if (i == bodyID)
 		{
 			bodyUIComp->SetIsVisible(true);
@@ -173,7 +172,7 @@ void FighterPickButtonManager::WingVisibleID()
 
 	for (short i = 0; i < dataNum; i++)
 	{
-		SpriteRenderer* wingUIComp = m_wingObject[i]->GetComponent<SpriteRenderer>();
+		Image* wingUIComp = m_wingObject[i]->GetComponent<Image>();
 		if (i == wingID)
 		{
 			wingUIComp->SetIsVisible(true);
@@ -192,7 +191,7 @@ void FighterPickButtonManager::DiffuserVisibleID()
 
 	for (short i = 0; i < dataNum; i++)
 	{
-		SpriteRenderer* diffUIComp = m_diffObject[i]->GetComponent<SpriteRenderer>();
+		Image* diffUIComp = m_diffObject[i]->GetComponent<Image>();
 		if (i == diffuserID)
 		{
 			diffUIComp->SetIsVisible(true);
