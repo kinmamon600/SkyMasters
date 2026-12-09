@@ -141,6 +141,11 @@
     <ClCompile Include="Script\Actor\Actor.cpp" />
     <ClCompile Include="Script\Behavior\Bullet.cpp" />
     <ClCompile Include="Script\Behavior\Detector.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\a.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\Boss.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\State\StateManager.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\MoveStrategy.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\MoveStrategyManager.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Cannnon.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\EnemyBase.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\Fighter.cpp" />
@@ -207,6 +212,14 @@
     <ClInclude Include="Script\Actor\ActorLayer.h" />
     <ClInclude Include="Script\Behavior\Bullet.h" />
     <ClInclude Include="Script\Behavior\Detector.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\Boss.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\State\MoveState.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\State\StateBase.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\StateDef.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\StateDefine.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\State\StateManager.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\Strategey\MoveStrategy.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\Strategey\MoveStrategyManager.h" />
     <ClInclude Include="Script\Behavior\Enemy\Cannon.h" />
     <ClInclude Include="Script\Behavior\Enemy\EnemyBase.h" />
     <ClInclude Include="Script\Behavior\Fighter\Fighter.h" />
