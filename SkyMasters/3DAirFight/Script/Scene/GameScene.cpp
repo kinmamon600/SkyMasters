@@ -22,6 +22,7 @@
 #include "Component/PhysicsColliderBox.h"
 #include "Component/PhysicsColliderCylinder.h"
 #include "Behavior/Fighter/Fighter.h"
+#include "Behavior/Fighter/FighterParts.h"
 #include "Component/Sound.h"
 
 // 読み込み
@@ -29,6 +30,9 @@ bool GameScene::Load()
 {
     // CSV読み込み
     if (!m_enemyLoader.TransformLoad()) return false;
+    if (!m_fighterLoader.LoadBody()) return false;
+    if (!m_fighterLoader.LoadWing()) return false;
+    if (!m_fighterLoader.LoadDiffuser()) return false;
 
     // 各画像の読み込み
     m_reticleImgHandle = LoadGraph("../Sprites/Reticle.png");
@@ -54,40 +58,44 @@ void GameScene::Initialize()
         mat.m[3][2] = 0;
         new Fighter(p_players[i], i + 1, mat);
 
-        ModelRenderer* body_mr = p_players[i]->GetComponent<ModelRenderer>();
+        ModelRenderer* body_mr = new ModelRenderer(p_players[i]);
         body_mr->SetModelHandle(m_resource.model.body);
         body_mr->AddTextureMask(m_resource.tex.dif);
-        body_mr->AddTextureMask(m_resource.tex.canopy);
-        body_mr->AddTextureMask(m_resource.tex.emi);
+        //printfDx("%d\n", m_resource.tex.dif.textureHandle);
+        //body_mr->AddTextureMask(m_resource.tex.canopy);
+        //body_mr->AddTextureMask(m_resource.tex.emi);
 
-        // ウィング・ディフューザーのモデル設定
-        BodyData body_data = m_fighterLoader.GetBody(i);
-        WingData wing_data = m_fighterLoader.GetWing(i);
-        for (unsigned short j = 0; j < body_data.position.size(); ++j)
-        {
-            Actor* p_wing_obj = new Actor(p_sceneManager->GetGame());
-            Transform* p_wing_tr = new Transform(p_wing_obj);
-            //p_wing_tr->SetPosition();
-            //p_wing_tr->SetRotation();
-            ModelRenderer* wing_mr = new ModelRenderer(p_wing_obj);
-            wing_mr->SetModelHandle(m_resource.model.wing);
-            wing_mr->AddTextureMask(m_resource.tex.dif);
-            wing_mr->AddTextureMask(m_resource.tex.canopy);
-            wing_mr->AddTextureMask(m_resource.tex.emi);
-
-            for (unsigned short k = 0; k < wing_data.position.size(); ++k)
-            {
-                Actor* p_diff_obj = new Actor(p_sceneManager->GetGame());
-                Transform* p_diff_tr = new Transform(p_diff_obj);
-                //p_diff_tr->SetPosition();
-                //p_diff_tr->SetRotation();
-                ModelRenderer* diffuser_mr = new ModelRenderer(p_diff_obj);
-                diffuser_mr->SetModelHandle(m_resource.model.diff);
-                diffuser_mr->AddTextureMask(m_resource.tex.dif);
-                diffuser_mr->AddTextureMask(m_resource.tex.canopy);
-                diffuser_mr->AddTextureMask(m_resource.tex.emi);
-            }
-        }
+        //Transform* body_tr = p_players[i]->GetComponent<Transform>();
+        //
+        //// ウィング・ディフューザーのモデル設定
+        //BodyData body_data = m_fighterLoader.GetBody(i);
+        //WingData wing_data = m_fighterLoader.GetWing(i);
+        //for (unsigned short j = 0; j < body_data.position.size(); ++j)
+        //{
+        //    Actor* p_wing_obj = new Actor(p_sceneManager->GetGame());
+        //    Transform* p_wing_tr = new Transform(p_wing_obj);
+        //    FighterParts* p_wing_parts = new FighterParts(p_wing_obj, body_tr, VGet(body_data.position.at(j).x, body_data.position.at(j).y, -body_data.position.at(j).z), body_data.rotation.at(j));
+        //    ModelRenderer* wing_mr = new ModelRenderer(p_wing_obj);
+        //    wing_mr->SetModelHandle(m_resource.model.wing);
+        //    wing_mr->AddTextureMask(m_resource.tex.dif);
+        //    wing_mr->AddTextureMask(m_resource.tex.canopy);
+        //    wing_mr->AddTextureMask(m_resource.tex.emi);
+        //
+        //    for (unsigned short k = 0; k < wing_data.position.size(); ++k)
+        //    {
+        //        Actor* p_diff_obj = new Actor(p_sceneManager->GetGame());
+        //        Transform* p_diff_tr = new Transform(p_diff_obj);
+        //        VECTOR diffuser_offset = VAdd(body_data.position.at(j), wing_data.position.at(k));
+        //        FighterParts* p_diff_parts = new FighterParts(p_diff_obj, body_tr, 
+        //            VGet(diffuser_offset.x, diffuser_offset.y, -diffuser_offset.z), 
+        //            VAdd(body_data.rotation.at(j), wing_data.rotation.at(k)));
+        //        ModelRenderer* diffuser_mr = new ModelRenderer(p_diff_obj);
+        //        diffuser_mr->SetModelHandle(m_resource.model.diff);
+        //        diffuser_mr->AddTextureMask(m_resource.tex.dif);
+        //        diffuser_mr->AddTextureMask(m_resource.tex.canopy);
+        //        diffuser_mr->AddTextureMask(m_resource.tex.emi);
+        //    }
+        //}
 
     }
 

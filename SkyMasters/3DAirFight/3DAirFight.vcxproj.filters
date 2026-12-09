@@ -61,6 +61,10 @@
     <ClCompile Include="Script\Behavior\Fighter\Manual.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\SpinningDive.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\Turn.cpp" />
+    <ClCompile Include="Script\Component\Canvas\Button.cpp" />
+    <ClCompile Include="Script\Component\Canvas\Canvas.cpp" />
+    <ClCompile Include="Script\Component\Canvas\Image.cpp" />
+    <ClCompile Include="Script\Behavior\Fighter\FighterParts.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -138,5 +142,9 @@
     <ClInclude Include="Script\Behavior\Fighter\Manual.h" />
     <ClInclude Include="Script\Behavior\Fighter\SpinningDive.h" />
     <ClInclude Include="Script\Behavior\Fighter\Turn.h" />
+    <ClInclude Include="Script\Component\Canvas\Button.h" />
+    <ClInclude Include="Script\Component\Canvas\Canvas.h" />
+    <ClInclude Include="Script\Component\Canvas\Image.h" />
+    <ClInclude Include="Script\Behavior\Fighter\FighterParts.h" />
   </ItemGroup>
 </Project>
