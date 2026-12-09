@@ -16,10 +16,11 @@
 #include "Component/Sound.h"
 #include "Component/Camera.h"
 #include "Component/SpriteRenderer.h"
+#include "Behavior/Bullet.h"
 
 // コンストラクタ
-Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat)
-	: MonoBehavior(owner), m_playerNum(pl_num)
+Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, BulletParameters bullet_params, int reticle_grph)
+	: MonoBehavior(owner), m_playerNum(pl_num), m_bulletParams(bullet_params)
 {
 	// レイヤー設定
 	owner->SetLayer(ActorLayer::Player);
@@ -68,13 +69,13 @@ Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat)
 	Transform* reticle_tr1 = new Transform(p_myReticle1);
 	reticle_tr1->SetScale(VGet(0.1f, 0.1f, 0.1f));
 	SpriteRenderer* reticleRenderer1 = new SpriteRenderer(p_myReticle1);
-	//reticleRenderer1->SetGrphHandle(reticle);
+	//reticleRenderer1->SetGrphHandle(reticle_grph);
 
-	p_myReticle2 = new Actor(owner->GetGame());
-	Transform* reticle_tr2 = new Transform(p_myReticle2);
-	reticle_tr2->SetScale(VGet(0.05f, 0.05f, 0.05f));
-	SpriteRenderer* reticleRenderer2 = new SpriteRenderer(p_myReticle2);
-	//reticleRenderer2->SetGrphHandle(reticle);
+	//p_myReticle2 = new Actor(owner->GetGame());
+	//Transform* reticle_tr2 = new Transform(p_myReticle2);
+	//reticle_tr2->SetScale(VGet(0.05f, 0.05f, 0.05f));
+	//SpriteRenderer* reticleRenderer2 = new SpriteRenderer(p_myReticle2);
+	//reticleRenderer2->SetGrphHandle(reticle_grph);
 
 	// 初期ステートの設定
 	SetState(std::make_unique<Manual>());
@@ -91,6 +92,47 @@ void Fighter::Update()
 {
 	// 現在のステートの更新処理を呼ぶ
 	p_myState->Update(m_owner, p_myCamera);
+
+	// 攻撃処理(仮)
+	Input* input = m_owner->GetComponent<Input>();
+	if (input->GetButtonDown(Input::Button::ZR))
+	{
+		PhysicsCollider* pc = m_owner->GetComponent<PhysicsCollider>();
+		VECTOR direction = pc->GetDirection(VGet(0.0f, 0.0f, -1.0f));
+
+		// アクター生成
+		Actor* bullet = new Actor(m_owner->GetGame());
+		bullet->SetLayer(ActorLayer::PlayerBullet);
+
+		// 機体のトランスフォームと行列取得
+		Transform* fighter_tr = m_owner->GetComponent<Transform>();
+		MATRIX mat = fighter_tr->GetMatrix();
+
+		// トランスフォームのアタッチと設定
+		Transform* tr = new Transform(bullet);
+		tr->SetMatrix(mat);
+		tr->SetPosition(fighter_tr->GetPosition());
+
+		VECTOR fighter_rote = fighter_tr->GetRotation();
+		VECTOR bullet_rote = VGet(fighter_rote.x, fighter_rote.y, fighter_rote.z);
+		//tr->SetRotation(bullet_rote);
+
+		// モデルのアタッチ
+		ModelRenderer* renderer = new ModelRenderer(bullet);
+		renderer->SetModelHandle(m_bulletParams.modelHandle);
+		renderer->SetScale(VGet(0.03f, 0.03f, 0.08f));
+
+		renderer->SetDiffuse(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
+		renderer->SetSpecular(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
+		renderer->SetEmissive(GetColorF(1.0f, 1.0f, 0.0f, 1.0f));
+		renderer->SetAmbient(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
+		renderer->SetSpecularPower(0.0f);
+
+		m_bulletParams.velocity = VScale(direction, m_bulletParams.maxSpeed);
+
+		// 弾ビヘイビアをアタッチ
+		new Bullet(bullet, m_bulletParams);
+	}
 }
 
 // 当たり判定

@@ -146,5 +146,6 @@
     <ClInclude Include="Script\Component\Canvas\Canvas.h" />
     <ClInclude Include="Script\Component\Canvas\Image.h" />
     <ClInclude Include="Script\Behavior\Fighter\FighterParts.h" />
+    <ClInclude Include="Script\Behavior\BulletParameters.h" />
   </ItemGroup>
 </Project>

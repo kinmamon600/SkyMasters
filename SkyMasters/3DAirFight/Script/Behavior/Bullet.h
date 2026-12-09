@@ -3,6 +3,7 @@
 
 // ライブラリ・ヘッダ
 #include "MonoBehavior.h"
+#include "Behavior/BulletParameters.h"
 
 // 前方宣言
 class Actor;
@@ -15,7 +16,7 @@ class Bullet : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	Bullet(Actor* owner, VECTOR velocity, float acceleration);
+	Bullet(Actor* owner, BulletParameters params);
 
 	// デストラクタ
 	~Bullet() {}
@@ -26,16 +27,12 @@ public:
 	// 当たり判定
 	void IsContact(Actor* other) override;
 
+	// パラメータの取得
+	BulletParameters GetParams() const;
+
 protected:
-	// 弾速
-	VECTOR m_velocity;
-
-private:
-	// 加速度
-	float m_acceleration;
-
-	// 最高速度
-	const float m_maxSpeed = 30.0f;
+	// 弾のパラメータ
+	BulletParameters m_params = {};
 };
 
 #endif

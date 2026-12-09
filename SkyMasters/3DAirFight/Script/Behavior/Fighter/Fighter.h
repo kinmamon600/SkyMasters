@@ -7,6 +7,8 @@
 #include "Behavior/MonoBehavior.h"
 #include "Behavior/Fighter/FighterController.h"
 
+#include "Behavior/BulletParameters.h"
+
 // 前方宣言
 class FighterData;
 
@@ -17,7 +19,7 @@ class Fighter : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat);
+	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, BulletParameters bullet_params, int reticle_grph);
 
 	// デストラクタ
 	~Fighter() {}
@@ -59,6 +61,9 @@ private:
 	// レティクル
 	Actor* p_myReticle1;
 	Actor* p_myReticle2;
+
+	// 自身が撃つ弾のパラメータ
+	BulletParameters m_bulletParams;
 	
 	// 死ぬ
 	void Dead();

@@ -2,7 +2,9 @@
 
 // ライブラリ・ヘッダ
 #include <memory>
-#include"EnemyBase.h"
+#include "EnemyBase.h"
+
+#include "Behavior/BulletParameters.h"
 
 /// <summary>
 /// 敵 : 砲台
@@ -11,7 +13,7 @@ class Cannon : public EnemyBase
 {
 public:
 	// コンストラクタ
-	Cannon(Actor* owner, int hp, int atk, int bullet);
+	Cannon(Actor* owner, int hp, BulletParameters bullet_params);
 
 	// デストラクタ
 	~Cannon() override;
@@ -41,8 +43,8 @@ private:
 	// 弾速
 	float m_projectileSpeed = 800.0f;
 
-	// 弾のモデルハンドル
-	int m_bulletModelhandle;
+	// 自身が撃つ弾のパラメータ
+	BulletParameters m_bulletParams;
 
 	// 攻撃
 	void Attack(Actor* target);

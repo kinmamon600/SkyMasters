@@ -11,35 +11,21 @@
 #include "../Game/ObserverManager/EventList.h"
 
 // コンストラクタ
-Bullet::Bullet(Actor* owner, VECTOR velocity, float acceleration)
-	:MonoBehavior(owner)
+Bullet::Bullet(Actor* owner, BulletParameters params)
+	: MonoBehavior(owner), m_params(params)
 {
-	// 弾速設定
-	//m_speed = speed / Screen::FPS;
-	//m_speed = speed;
-	//m_velocity = VScale(velocity, 1.0f / Screen::FPS);
-	m_velocity = VScale(velocity, 1.0f / Screen::FPS);
-	m_acceleration = acceleration / Screen::FPS;
+	// パラメータ設定
+	m_params.velocity = VScale(m_params.velocity, 1.0f / Screen::FPS);
+	m_params.acceleration = m_params.acceleration / Screen::FPS;
 
-	//ePfxMotionType::kPfxMotionTypeTrigger
 	// コライダーのアタッチと設定
 	new PhysicsColliderSphere(owner, VGet(0.0f, 0.0f, 0.0f), 3.0f, PhysicsCollider::Trigger, 1.0f);
 	//new PhysicsColliderCylinder(owner, VGet(0.0f, 0.0f, 0.0f), 10.0f, 1.2f, PhysicsCollider::Trigger, 1.0f);
-	//printfDx("アタッチされたよ\n");
 }
 
 // 更新
 void Bullet::Update()
 {
-	//printfDx("前へ進め！\n");
-	// 前進
-	//PhysicsColliderSphere* pc = m_owner->GetComponent<PhysicsColliderSphere>();
-	//pc->SetLinerVelocity(m_velocity);
-
-	//VECTOR direction = pc->GetDirection(VGet(0.0f, 0.0f, -1.0f));
-	//VECTOR velocity = VScale(direction, m_speed);
-	//printfDx("%f, %f, %f\n", direction.x, direction.y, direction.z);
-
 	Transform* tr = m_owner->GetComponent<Transform>();
 
 	VECTOR pos = tr->GetPosition();
@@ -56,13 +42,13 @@ void Bullet::Update()
 		m_owner->SetState(Actor::EDead);
 	}
 
-	if (m_acceleration > 0.0f && VSize(m_velocity) < m_maxSpeed)
+	if (m_params.acceleration > 0.0f && VSize(m_params.velocity) < m_params.maxSpeed)
 	{
-		VECTOR vec = VScale(VNorm(m_velocity), m_acceleration);
-		m_velocity = VAdd(m_velocity, vec);
+		VECTOR vec = VScale(VNorm(m_params.velocity), m_params.acceleration);
+		m_params.velocity = VAdd(m_params.velocity, vec);
 	}
 
-	tr->SetPosition(VAdd(pos, m_velocity));
+	tr->SetPosition(VAdd(pos, m_params.velocity));
 }
 
 // 当たり判定
@@ -72,8 +58,11 @@ void Bullet::IsContact(Actor* other)
 	if (other->GetLayer() == ActorLayer::Terrain)
 	{
 		m_owner->SetState(Actor::EDead);
-		//m_owner->GetGame()->RemoveActor(m_owner);
-		//delete m_owner;
-		//m_owner = nullptr;
 	}
+}
+
+// パラメータの取得
+BulletParameters Bullet::GetParams() const
+{
+	return m_params;
 }

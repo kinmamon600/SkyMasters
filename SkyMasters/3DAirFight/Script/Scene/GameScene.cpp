@@ -25,6 +25,8 @@
 #include "Behavior/Fighter/FighterParts.h"
 #include "Component/Sound.h"
 
+#include "Behavior/BulletParameters.h"
+
 // 読み込み
 bool GameScene::Load()
 {
@@ -49,6 +51,13 @@ void GameScene::Initialize()
 
     // プレイヤーの生成
     Actor* p_players[4] = {};
+
+    BulletParameters player_bullet_params = {};
+    player_bullet_params.damage = 25;
+    player_bullet_params.modelHandle = m_resource.model.beam;
+    player_bullet_params.acceleration = 200.0f;
+    player_bullet_params.maxSpeed = 1100.0f;
+
     for (unsigned short i = 0; i < 4; ++i)
     {
         p_players[i] = new Actor(p_sceneManager->GetGame());
@@ -56,47 +65,45 @@ void GameScene::Initialize()
         mat.m[3][0] = (float)(20 * i);
         mat.m[3][1] = WorldSettings::FloorHeight + 150.0f;
         mat.m[3][2] = 0;
-        new Fighter(p_players[i], i + 1, mat);
+        new Fighter(p_players[i], i + 1, mat, player_bullet_params, m_reticleImgHandle);
 
         ModelRenderer* body_mr = new ModelRenderer(p_players[i]);
         body_mr->SetModelHandle(m_resource.model.body);
         body_mr->AddTextureMask(m_resource.tex.dif);
-        //printfDx("%d\n", m_resource.tex.dif.textureHandle);
-        //body_mr->AddTextureMask(m_resource.tex.canopy);
-        //body_mr->AddTextureMask(m_resource.tex.emi);
+        body_mr->AddTextureMask(m_resource.tex.canopy);
+        body_mr->AddTextureMask(m_resource.tex.emi);
 
-        //Transform* body_tr = p_players[i]->GetComponent<Transform>();
-        //
-        //// ウィング・ディフューザーのモデル設定
-        //BodyData body_data = m_fighterLoader.GetBody(i);
-        //WingData wing_data = m_fighterLoader.GetWing(i);
-        //for (unsigned short j = 0; j < body_data.position.size(); ++j)
-        //{
-        //    Actor* p_wing_obj = new Actor(p_sceneManager->GetGame());
-        //    Transform* p_wing_tr = new Transform(p_wing_obj);
-        //    FighterParts* p_wing_parts = new FighterParts(p_wing_obj, body_tr, VGet(body_data.position.at(j).x, body_data.position.at(j).y, -body_data.position.at(j).z), body_data.rotation.at(j));
-        //    ModelRenderer* wing_mr = new ModelRenderer(p_wing_obj);
-        //    wing_mr->SetModelHandle(m_resource.model.wing);
-        //    wing_mr->AddTextureMask(m_resource.tex.dif);
-        //    wing_mr->AddTextureMask(m_resource.tex.canopy);
-        //    wing_mr->AddTextureMask(m_resource.tex.emi);
-        //
-        //    for (unsigned short k = 0; k < wing_data.position.size(); ++k)
-        //    {
-        //        Actor* p_diff_obj = new Actor(p_sceneManager->GetGame());
-        //        Transform* p_diff_tr = new Transform(p_diff_obj);
-        //        VECTOR diffuser_offset = VAdd(body_data.position.at(j), wing_data.position.at(k));
-        //        FighterParts* p_diff_parts = new FighterParts(p_diff_obj, body_tr, 
-        //            VGet(diffuser_offset.x, diffuser_offset.y, -diffuser_offset.z), 
-        //            VAdd(body_data.rotation.at(j), wing_data.rotation.at(k)));
-        //        ModelRenderer* diffuser_mr = new ModelRenderer(p_diff_obj);
-        //        diffuser_mr->SetModelHandle(m_resource.model.diff);
-        //        diffuser_mr->AddTextureMask(m_resource.tex.dif);
-        //        diffuser_mr->AddTextureMask(m_resource.tex.canopy);
-        //        diffuser_mr->AddTextureMask(m_resource.tex.emi);
-        //    }
-        //}
-
+        Transform* body_tr = p_players[i]->GetComponent<Transform>();
+        
+        // ウィング・ディフューザーのモデル設定
+        BodyData body_data = m_fighterLoader.GetBody(i);
+        WingData wing_data = m_fighterLoader.GetWing(i);
+        for (unsigned short j = 0; j < body_data.position.size(); ++j)
+        {
+            Actor* p_wing_obj = new Actor(p_sceneManager->GetGame());
+            Transform* p_wing_tr = new Transform(p_wing_obj);
+            FighterParts* p_wing_parts = new FighterParts(p_wing_obj, body_tr, VGet(body_data.position.at(j).x, body_data.position.at(j).y, -body_data.position.at(j).z), body_data.rotation.at(j));
+            ModelRenderer* wing_mr = new ModelRenderer(p_wing_obj);
+            wing_mr->SetModelHandle(m_resource.model.wing);
+            wing_mr->AddTextureMask(m_resource.tex.dif);
+            wing_mr->AddTextureMask(m_resource.tex.canopy);
+            wing_mr->AddTextureMask(m_resource.tex.emi);
+        
+            for (unsigned short k = 0; k < wing_data.position.size(); ++k)
+            {
+                Actor* p_diff_obj = new Actor(p_sceneManager->GetGame());
+                Transform* p_diff_tr = new Transform(p_diff_obj);
+                VECTOR diffuser_offset = VAdd(body_data.position.at(j), wing_data.position.at(k));
+                FighterParts* p_diff_parts = new FighterParts(p_diff_obj, body_tr, 
+                    VGet(diffuser_offset.x, diffuser_offset.y, -diffuser_offset.z), 
+                    VAdd(body_data.rotation.at(j), wing_data.rotation.at(k)));
+                ModelRenderer* diffuser_mr = new ModelRenderer(p_diff_obj);
+                diffuser_mr->SetModelHandle(m_resource.model.diff);
+                diffuser_mr->AddTextureMask(m_resource.tex.dif);
+                diffuser_mr->AddTextureMask(m_resource.tex.canopy);
+                diffuser_mr->AddTextureMask(m_resource.tex.emi);
+            }
+        }
     }
 
     // スカイドームの生成
@@ -172,10 +179,15 @@ void GameScene::Initialize()
             break;
 
         case 1:
+        {
             enemyModel->SetScale(VGet(0.1f, 0.1f, 0.1f));
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
-            new Cannon(enemy_obj, 200, 20, m_resource.model.enemyBullet);
+            BulletParameters bullet_params = {};
+            bullet_params.modelHandle = m_resource.model.enemyBullet;
+            bullet_params.damage = 20;
+            new Cannon(enemy_obj, 200, bullet_params);
             new Sound(enemy_obj);
+        }
             break;
 
         default:

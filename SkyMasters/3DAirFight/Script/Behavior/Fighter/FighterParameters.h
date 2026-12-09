@@ -2,7 +2,7 @@
 #define _FIGHTERPARAMETERS_H
 
 // ライブラリ・ヘッダ
-#include "DxLib.h";
+#include "DxLib.h"
 
 /// <summary>
 /// 自機の移動パラメータ群

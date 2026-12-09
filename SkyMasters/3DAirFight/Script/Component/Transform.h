@@ -42,6 +42,9 @@ public:
 	// サイズのセット
 	void SetScale(const VECTOR& scale);
 
+	// 行列の作成
+	MATRIX CreateTransformMatrix(const VECTOR& position, const VECTOR& rotation, const VECTOR& scale);
+
 private:
 	//VECTOR m_position = VGet(0.0f, 0.0f, 0.0f);
 	//VECTOR m_rotation = VGet(0.0f, 0.0f, 0.0f);
@@ -49,7 +52,4 @@ private:
 
 	// 行列
 	MATRIX m_matrix = MGetIdent();
-
-	// 行列の作成
-	MATRIX CreateTransformMatrix(const VECTOR& position, const VECTOR& rotation, const VECTOR& scale);
 };

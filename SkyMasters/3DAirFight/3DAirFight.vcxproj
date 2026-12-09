@@ -207,6 +207,7 @@
     <ClInclude Include="..\SuperDxPhysics\AddFiles\SuperDxPhysics.h" />
     <ClInclude Include="Script\Actor\ActorLayer.h" />
     <ClInclude Include="Script\Behavior\Bullet.h" />
+    <ClInclude Include="Script\Behavior\BulletParameters.h" />
     <ClInclude Include="Script\Behavior\Detector.h" />
     <ClInclude Include="Script\Behavior\Enemy\Cannon.h" />
     <ClInclude Include="Script\Behavior\Enemy\EnemyBase.h" />
