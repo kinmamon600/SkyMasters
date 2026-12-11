@@ -1,6 +1,7 @@
 // ライブラリ・ヘッダ
 #include "ShowFighter.h"
 
+#include "World/WorldSettings.h"
 #include "Component/Transform.h"
 #include "Component/ModelRenderer.h"
 #include "Behavior/ButtonManager/FighterPickButtonManager.h"
@@ -12,17 +13,17 @@ ShowFighter::ShowFighter(Actor* owner, FighterPickButtonManager* manager,
 	std::vector<int>* body_h,
 	std::vector<int>* wing_h,
 	std::vector<int>* diff_h,
-	ModelRenderer::TextureMask* dif_tm,
-	ModelRenderer::TextureMask* canopy_tm,
-	ModelRenderer::TextureMask* emi_tm)
+	ModelRenderer::TextureMask dif_tm,
+	ModelRenderer::TextureMask canopy_tm,
+	ModelRenderer::TextureMask emi_tm)
 	: MonoBehavior(owner), p_buttonManager(manager),
 	  p_fighterDataLoader(loader),
 	  p_bodyModelHandles(body_h),
 	  p_wingModelHandles(wing_h),
 	  p_diffModelHandles(diff_h),
-	  p_difTxMask(dif_tm),
-	  p_canopyTxMask(canopy_tm),
-	  p_emiTxMask(emi_tm)
+	  m_difTxMask(dif_tm),
+	  m_canopyTxMask(canopy_tm),
+	  m_emiTxMask(emi_tm)
 {
 	// 自身にトランスフォームをアタッチ
 	Transform* tr = new Transform(owner);
@@ -30,10 +31,7 @@ ShowFighter::ShowFighter(Actor* owner, FighterPickButtonManager* manager,
 
 	// 自身にレンダラーをアタッチ
 	p_bodyRenderer = new ModelRenderer(owner);
-	//p_bodyRenderer->SetModelHandle(body_h->at(0));
-	//p_bodyRenderer->AddTextureMask(*dif_tm);
-	//p_bodyRenderer->AddTextureMask(*canopy_tm);
-	//p_bodyRenderer->AddTextureMask(*emi_tm);
+	p_bodyRenderer->SetScale(VGet(1.0f, 1.0f, 1.0f));
 
 	// ボディが変更されたときの処理で初期表示
 	ChangeBody();
@@ -84,6 +82,9 @@ void ShowFighter::ChangeBody()
 {
 	// ボディのモデルを変更
 	p_bodyRenderer->SetModelHandle(p_bodyModelHandles->at(m_bodyID));
+	p_bodyRenderer->AddTextureMask(m_difTxMask);
+	p_bodyRenderer->AddTextureMask(m_canopyTxMask);
+	p_bodyRenderer->AddTextureMask(m_emiTxMask);
 
 	// ウィングが変更されたときの処理でウィングとディフューザーを更新
 	ChangeWing();
@@ -107,34 +108,48 @@ void ShowFighter::ChangeWing()
 	for (unsigned short i = 0; i < body_data.position.size(); ++i)
 	{
 		p_wingActors.push_back(new Actor(m_owner->GetGame()));
-		Transform* wing_tr = new Transform(p_wingActors.at(i));
+
+		new Transform(p_wingActors.at(i));
 
 		// 座標と回転の設定
-		new FighterParts(p_wingActors.at(i), body_tr, VGet(body_data.position.at(i).x, body_data.position.at(i).y, -body_data.position.at(i).z), body_data.rotation.at(i));
+		VECTOR wing_offset = body_data.position.at(i);
+		wing_offset.x /=  WorldSettings::WorldScale;
+		wing_offset.y /=  WorldSettings::WorldScale;
+		wing_offset.z /= -WorldSettings::WorldScale;
+		new FighterParts(p_wingActors.at(i), body_tr, wing_offset, body_data.rotation.at(i));
 
 		// レンダラーとモデル、テクスチャマスクの設定
 		ModelRenderer* wing_mr = new ModelRenderer(p_wingActors.at(i));
+		wing_mr->SetScale(VGet(1.0f, 1.0f, 1.0f));
 		wing_mr->SetModelHandle(p_wingModelHandles->at(m_wingID));
-		wing_mr->AddTextureMask(*p_difTxMask);
-		wing_mr->AddTextureMask(*p_canopyTxMask);
-		wing_mr->AddTextureMask(*p_emiTxMask);
+		wing_mr->AddTextureMask(m_difTxMask);
+		wing_mr->AddTextureMask(m_canopyTxMask);
+		wing_mr->AddTextureMask(m_emiTxMask);
 
 		// ディフューザーのアクターとモデルを生成
 		for (unsigned short j = 0; j < wing_data.position.size(); ++j)
 		{
-			p_diffActors.push_back(new Actor(m_owner->GetGame()));
-			Transform* diff_tr = new Transform(p_diffActors.at(j));
+			//printfDx("ウィング:%d  ディフューザー:%d\n", i, j);
+			Actor* diff_act = new Actor(m_owner->GetGame());
+			p_diffActors.push_back(diff_act);
+
+			new Transform(diff_act);
 
 			// 座標と回転の設定
-			VECTOR diff_offset = VAdd(body_data.position.at(i), wing_data.position.at(j));
-			new FighterParts(p_diffActors.at(j), body_tr, VGet(diff_offset.x, diff_offset.y, -diff_offset.z), VAdd(body_data.rotation.at(i), wing_data.rotation.at(j)));
+			VECTOR diff_offset = wing_data.position.at(j);
+			diff_offset.x /=  WorldSettings::WorldScale;
+			diff_offset.y /=  WorldSettings::WorldScale;
+			diff_offset.z /= -WorldSettings::WorldScale;
+			//diff_offset.x *= (float)(2 * i);
+			new FighterParts(diff_act, body_tr, VAdd(diff_offset, wing_offset), VAdd(body_data.rotation.at(i), wing_data.rotation.at(j)));
 
 			// レンダラーとモデル、テクスチャマスクの設定
-			ModelRenderer* diff_mr = new ModelRenderer(p_diffActors.at(j));
+			ModelRenderer* diff_mr = new ModelRenderer(diff_act);
+			diff_mr->SetScale(VGet(1.0f, 1.0f, 1.0f));
 			diff_mr->SetModelHandle(p_diffModelHandles->at(m_diffID));
-			diff_mr->AddTextureMask(*p_difTxMask);
-			diff_mr->AddTextureMask(*p_canopyTxMask);
-			diff_mr->AddTextureMask(*p_emiTxMask);
+			diff_mr->AddTextureMask(m_difTxMask);
+			diff_mr->AddTextureMask(m_canopyTxMask);
+			diff_mr->AddTextureMask(m_emiTxMask);
 		}
 	}
 }
@@ -142,11 +157,24 @@ void ShowFighter::ChangeWing()
 // ディフューザーを変更
 void ShowFighter::ChangeDiff()
 {
+	std::vector<ModelRenderer*> diff_mr_olds;
+
 	for (auto act : p_diffActors)
 	{
-		// モデルの再設定
-		ModelRenderer* diff_mr = act->GetComponent<ModelRenderer>();
-		diff_mr->SetModelHandle(p_diffModelHandles->at(m_diffID));
+		// モデルの設定
+		ModelRenderer* diff_mr_new = new ModelRenderer(act);
+		diff_mr_new->SetScale(VGet(1.0f, 1.0f, 1.0f));
+		diff_mr_new->SetModelHandle(p_diffModelHandles->at(m_diffID));
+		diff_mr_new->AddTextureMask(m_difTxMask);
+		diff_mr_new->AddTextureMask(m_canopyTxMask);
+		diff_mr_new->AddTextureMask(m_emiTxMask);
+	}
+
+	for (auto act : p_diffActors)
+	{
+		// 古いモデルの消去
+		ModelRenderer* diff_mr_old = act->GetComponent<ModelRenderer>();
+		act->RemoveComponent(diff_mr_old);
 	}
 }
 

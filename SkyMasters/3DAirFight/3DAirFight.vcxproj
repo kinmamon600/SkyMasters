@@ -223,6 +223,7 @@
     <ClInclude Include="Script\Behavior\Fighter\Turn.h" />
     <ClInclude Include="Script\Behavior\FightObserver.h" />
     <ClInclude Include="Script\Behavior\ShowFighter.h" />
+    <ClInclude Include="Script\Behavior\TestMover.h" />
     <ClInclude Include="Script\Component\BackgroundRenderer.h" />
     <ClInclude Include="Script\Behavior\MonoBehavior.h" />
     <ClInclude Include="Script\Behavior\ButtonManager\FighterPickButtonManager.h" />

@@ -11,6 +11,7 @@
 #include"../Component/Canvas/Image.h"
 #include"../Behavior/ButtonManager/FighterPickButtonManager.h"
 #include "Behavior/ShowFighter.h"
+#include "Behavior/TestMover.h"
 #include"../Loader/FighterDataLoader.h"
 #include"../Loader/FighterPartsID.h"
 
@@ -49,7 +50,7 @@ bool FighterPickScene::Load()
         m_bodyImgHandles[i] = LoadGraph(bodyImgPath.c_str());
 
         std::string bodyModelPath = "../3DModel/BodyParts" + std::to_string(i) + ".mv1";
-        m_bodyModelHandles[i] = LoadGraph(bodyModelPath.c_str());
+        m_bodyModelHandles[i] = MV1LoadModel(bodyModelPath.c_str());
     }
 
     // 翼の画像とモデルを配列に
@@ -59,7 +60,7 @@ bool FighterPickScene::Load()
         m_wingImgHandles[i] = LoadGraph(wingImgPath.c_str());
 
         std::string wingModelPath = "../3DModel/WingParts" + std::to_string(i) + ".mv1";
-        m_wingModelHandles[i] = LoadGraph(wingModelPath.c_str());
+        m_wingModelHandles[i] = MV1LoadModel(wingModelPath.c_str());
     }
 
     // ディフューザーの画像とモデルを配列に
@@ -69,7 +70,7 @@ bool FighterPickScene::Load()
         m_diffuserImgHandles[i] = LoadGraph(diffImgPath.c_str());
 
         std::string diffModelPath = "../3DModel/DiffuserParts" + std::to_string(i) + ".mv1";
-        m_diffuserModelHandles[i] = LoadGraph(diffModelPath.c_str());
+        m_diffuserModelHandles[i] = MV1LoadModel(diffModelPath.c_str());
     }
 
     pickUI = LoadGraph("../Sprites/FighterPick_UI.png");
@@ -154,6 +155,8 @@ void FighterPickScene::Initialize()
     // カメラ 
     Actor* cameraAct = new Actor(p_sceneManager->GetGame());
     Camera* camera = new Camera(cameraAct);
+    new Input(cameraAct);
+    TestMover* mover = new TestMover(cameraAct, 10.0f);
 
     // ボタンマネージャー
     new Input(m_buttonManagerObject.get());
@@ -167,25 +170,23 @@ void FighterPickScene::Initialize()
     
     // 機体表示
     Actor* showFighter = new Actor(p_sceneManager->GetGame());
-    //new ShowFighter(showFighter, buttonManager, &m_loader,
-    //    &m_bodyModelHandles, &m_wingModelHandles, &m_diffuserModelHandles,
-    //    &m_difTxMask, &m_canopyTxMask, &m_emiTxMask);
+    new ShowFighter(showFighter, buttonManager, &m_loader,
+        &m_bodyModelHandles, &m_wingModelHandles, &m_diffuserModelHandles,
+        m_difTxMask, m_canopyTxMask, m_emiTxMask);
     Transform* showFighterTr = new Transform(showFighter);
-    showFighterTr->SetPosition(VGet(0.0f, -100.0f, 0.0f));
-    camera->SetTarget(VGet(0.0f, -100.0f, 0.0f));
-    ModelRenderer* test_mr = new ModelRenderer(showFighter);
-    test_mr->SetModelHandle(m_bodyModelHandles.at(0));
+    //camera->SetTarget(VGet(0.0f, -100.0f, 0.0f));
+    //ModelRenderer* test_mr = new ModelRenderer(showFighter);
+    //test_mr->SetModelHandle(m_bodyModelHandles.at(0));
 
     // 背景
-    //Actor* back = new Actor(p_sceneManager->GetGame());
-    //BackgroundRenderer* backComp = new BackgroundRenderer(back);
-    //backComp->SetGrphHandle(backgroundHandle);
+    Actor* back = new Actor(p_sceneManager->GetGame());
+    BackgroundRenderer* backComp = new BackgroundRenderer(back);
+    backComp->SetGrphHandle(backgroundHandle);
 
     // BGM
     Actor* bgm = new Actor(p_sceneManager->GetGame());
     Sound* bgmComp = new Sound(bgm);
     bgmComp->PlayBGM(BGM::FighterPick);
-
 }
 
 // 更新

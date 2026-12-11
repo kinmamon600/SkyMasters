@@ -2,117 +2,117 @@
 1:	モニターの数：2  ディスプレイデバイスの数：4
 1:	No.0  モニター名：\\.\DISPLAY1　1920x1080　32bit　60Hz  96x96dpi
 1:	No.1  モニター名：\\.\DISPLAY2　1280x1024　32bit　60Hz  96x96dpi
-19:ディスプレイ情報のセットアップ完了
-20:ChangeWindowMode実行 
-20:ウインドウモードフラグが立てられました
-22:ＤＸライブラリの初期化処理開始
-23:	システムの情報を出力します
-23:		ＤＸライブラリ Ver3.24f
-23:		論理プロセッサの数 : 16
-23:		ＯＳ  Windows11 ( Build 26300  )
-124:		現時点のＣＰＵ動作速度：大体2.48GHz
-124:		ＭＭＸ命令を使用します
-2177:		ＳＳＥ命令が使用可能です
-2177:		ＳＳＥ２命令が使用可能です
-2177:		ＣＰＵベンダ：GenuineIntel
-2179:		ＣＰＵ名：13th Gen Intel(R) Core(TM) i5-13400
-2179:	ＣＯＭの初期化... 成功
-2184:	非同期読み込み処理の初期化...成功
-2184:	ファイルアクセス処理の初期化...成功
-2185:	メモリ総量:16068.75MB  空きメモリ領域:5700.57MB 
-2185:	タイマーの精度を検査します
-2185:	精度結果 更新回数 マルチメディアタイマー：0  パフォーマンスカウンター：60
-2185:	 パフォーマンスカウンターを使用します タイマー精度 : 10000.000000 KHz 
-2186:	 
-2186:	ソフトの二重起動検査... 二重起動はされていませんでした
-2187:	ウインドウクラスを登録します... 登録に成功しました
-2187:	ウインドウモード起動用のウインドウを作成します
-2187:	ウインドウ矩形 ( -16, -50 )-( 1920, 1069 )
-2191:	ウインドウの作成に成功しました
-2191:	ウインドウを表示します
-2218:	ＩＭＥを無効にしました
-2219:	ウインドウスタイルをウインドウモード用に変更します... 完了
-2252:	XInput DLL の読み込み中... 成功
-2255:	DirectInput関係初期化処理
-2255:		DirectInput8 の取得を試みます...成功
-2274:			引き続き初期化処理... 初期化成功
-2277:		ジョイパッドの初期化... 
-2277:			XInput 対応コントローラーのチェックを開始します
-2277:				XInput 対応コントローラー No.0 をチェック
-2281:				XInput 対応コントローラー No.0 の接続を確認しました
-2281:				XInput 対応コントローラー No.0 を入力ナンバー 0 で登録します
-2281:				XInput 対応コントローラー No.1 をチェック
-2282:				XInput 対応コントローラー No.1 の接続は確認できませんでした
-2282:				XInput 対応コントローラー No.2 をチェック
-2283:				XInput 対応コントローラー No.2 の接続は確認できませんでした
-2283:				XInput 対応コントローラー No.3 をチェック
-2283:				XInput 対応コントローラー No.3 の接続は確認できませんでした
-2283:			XInput 対応コントローラーのチェック完了
-2284:			DirectInput 対応ジョイパッドの列挙を開始します
-2299:				DirectInput 対応入力装置を検出しました
-2299:						Device Product GUID  : 028e045e,0000,0000,00,00,50,49,44,56,49,44
-2300:						Device Instance GUID : 90409810,a280,11ee,80,01,44,45,53,54,00,00
-2300:					DirectInputDevice8 の作成... 成功
-2301:					DirectInputDevice の情報を取得します... 成功
-2301:						Device Product Name  : Controller (XBOX 360 For Windows)
-2301:						Device Instance Name : Controller (XBOX 360 For Windows)
-2301:					検出した DirectInput 対応入力装置が Xbox360コントローラーか確認... 一致
-2302:				検出した DirectInput 対応入力装置の初期化を中断します
-2340:			DirectInput 対応ジョイパッドの列挙終了
-2364:		ジョイパッドの初期化は正常に終了しました
-2364:		マウスデバイスの初期化... 初期化成功
-2365:		キーボードデバイスの初期化... 初期化成功
-2367:	DirectInput 関連の初期化は正常に終了しました
-2370:	WASAPI の初期化を行います
-2375:		デバイス名 : ヘッドホン (WH-CH510)
-2379:		デフォルト遅延時間 : 10.000 ms
-2379:		最小遅延時間       : 3.000 ms
-2379:		遅延時間           : 10.000 ms
-2380:		チャンネル数  　   : 2 ch
-2380:		量子化ビット深度   : 32 bit
-2380:		有効ビット深度　   : 32 bit
-2380:		サンプリングレート : 48000 Hz
-2381:		データ形式         : 浮動小数点型
-2393:		動作モード         : 共有モード
-2394:	WASAPI の初期化は正常に終了しました
-2398:	d3d11.dll の読み込み.... 成功
-2401:	dxgi.dll の読み込み.... 成功
-2401:	API CreateDXGIFactory2 のアドレスを取得します.... 成功
-2402:	IDXGIFactory2 を作成します.... 成功
-2409:	API CreateDXGIFactory6 のアドレスを取得します.... 成功
-2410:	IDXGIAdapter を列挙
-2410:		Adapter No.0 Desc:Radeon RX550/550 Series  VRAM:4075MB
-2410:			Output Device No.0 Name:\\.\DISPLAY1 ( 0, 0 )-( 1920, 1080 )
-2411:			Output Device No.1 Name:\\.\DISPLAY2 ( 1920, 53 )-( 3200, 1077 )
-2411:		Adapter No.1 Desc:Microsoft Basic Render Driver  VRAM:0MB
-2413:	API D3D11CreateDevice のアドレスを取得します.... 成功
-2413:	IDXGIAdapter を取得します.... 成功
-2414:	IDXGIAdapter1 を取得します.... 成功
-2414:	IDXGIAdapter2 を取得します.... 成功
-2415:	IDXGIAdapter3 を取得します.... 成功
-2415:	IDXGIAdapter4 を取得します.... 成功
-2415:	Direct3D 11 FeatureLevel 11_0 以上を対象とします
-2415:	ID3D11Device オブジェクトを取得します.... 成功
-2451:	IDXGIDevice1 を取得します.... 成功
-2452:	IDXGIDevice1->SetMaximunFrameLatency( 1 ); を実行しました
-2452:	[ウインドウモード 1920x1080 ( 0, 0 )-( 1920, 1080 )]
-2452:	IDXGISwapChain2 を作成します.... 成功
-2453:	IDXGIFactory2->CreateSwapChainForHwnd の戻り値：0x00000000
-2454:	IDXGIOutput を取得します.... 成功
-2454:	Graphics Device:Radeon RX550/550 Series
-2455:	画面のフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-2455:	16bit Zバッファフォーマットは DXGI_FORMAT_D16_UNORM です
-2455:	24bit Zバッファフォーマットは DXGI_FORMAT_D24_UNORM_S8_UINT です
-2455:	32bit Zバッファフォーマットは DXGI_FORMAT_D32_FLOAT です
-2455:	16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
-2456:	32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
-2456:	アルファ付き 16bit カラーフォーマットは DXGI_FORMAT_B4G4R4A4_UNORM です
-2456:	アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-2456:	アルファテスト用 16bit カラーフォーマットは DXGI_FORMAT_B5G5R5A1_UNORM です
+20:ディスプレイ情報のセットアップ完了
+21:ChangeWindowMode実行 
+21:ウインドウモードフラグが立てられました
+23:ＤＸライブラリの初期化処理開始
+24:	システムの情報を出力します
+24:		ＤＸライブラリ Ver3.24f
+24:		論理プロセッサの数 : 16
+25:		ＯＳ  Windows11 ( Build 26300  )
+125:		現時点のＣＰＵ動作速度：大体2.49GHz
+125:		ＭＭＸ命令を使用します
+2178:		ＳＳＥ命令が使用可能です
+2179:		ＳＳＥ２命令が使用可能です
+2179:		ＣＰＵベンダ：GenuineIntel
+2180:		ＣＰＵ名：13th Gen Intel(R) Core(TM) i5-13400
+2180:	ＣＯＭの初期化... 成功
+2185:	非同期読み込み処理の初期化...成功
+2185:	ファイルアクセス処理の初期化...成功
+2186:	メモリ総量:16068.75MB  空きメモリ領域:7127.51MB 
+2187:	タイマーの精度を検査します
+2187:	精度結果 更新回数 マルチメディアタイマー：0  パフォーマンスカウンター：60
+2187:	 パフォーマンスカウンターを使用します タイマー精度 : 10000.000000 KHz 
+2187:	 
+2188:	ソフトの二重起動検査... 二重起動はされていませんでした
+2188:	ウインドウクラスを登録します... 登録に成功しました
+2189:	ウインドウモード起動用のウインドウを作成します
+2189:	ウインドウ矩形 ( -16, -50 )-( 1920, 1069 )
+2192:	ウインドウの作成に成功しました
+2192:	ウインドウを表示します
+2220:	ＩＭＥを無効にしました
+2221:	ウインドウスタイルをウインドウモード用に変更します... 完了
+2254:	XInput DLL の読み込み中... 成功
+2257:	DirectInput関係初期化処理
+2258:		DirectInput8 の取得を試みます...成功
+2279:			引き続き初期化処理... 初期化成功
+2282:		ジョイパッドの初期化... 
+2282:			XInput 対応コントローラーのチェックを開始します
+2283:				XInput 対応コントローラー No.0 をチェック
+2286:				XInput 対応コントローラー No.0 の接続を確認しました
+2286:				XInput 対応コントローラー No.0 を入力ナンバー 0 で登録します
+2286:				XInput 対応コントローラー No.1 をチェック
+2286:				XInput 対応コントローラー No.1 の接続は確認できませんでした
+2287:				XInput 対応コントローラー No.2 をチェック
+2287:				XInput 対応コントローラー No.2 の接続は確認できませんでした
+2287:				XInput 対応コントローラー No.3 をチェック
+2288:				XInput 対応コントローラー No.3 の接続は確認できませんでした
+2288:			XInput 対応コントローラーのチェック完了
+2288:			DirectInput 対応ジョイパッドの列挙を開始します
+2304:				DirectInput 対応入力装置を検出しました
+2305:						Device Product GUID  : 028e045e,0000,0000,00,00,50,49,44,56,49,44
+2305:						Device Instance GUID : 90409810,a280,11ee,80,01,44,45,53,54,00,00
+2305:					DirectInputDevice8 の作成... 成功
+2332:					DirectInputDevice の情報を取得します... 成功
+2332:						Device Product Name  : Controller (XBOX 360 For Windows)
+2332:						Device Instance Name : Controller (XBOX 360 For Windows)
+2333:					検出した DirectInput 対応入力装置が Xbox360コントローラーか確認... 一致
+2333:				検出した DirectInput 対応入力装置の初期化を中断します
+2371:			DirectInput 対応ジョイパッドの列挙終了
+2371:		ジョイパッドの初期化は正常に終了しました
+2371:		マウスデバイスの初期化... 初期化成功
+2372:		キーボードデバイスの初期化... 初期化成功
+2375:	DirectInput 関連の初期化は正常に終了しました
+2378:	WASAPI の初期化を行います
+2383:		デバイス名 : ヘッドホン (2515_KRUEP02)
+2386:		デフォルト遅延時間 : 10.000 ms
+2387:		最小遅延時間       : 3.000 ms
+2387:		遅延時間           : 10.000 ms
+2387:		チャンネル数  　   : 2 ch
+2387:		量子化ビット深度   : 32 bit
+2388:		有効ビット深度　   : 32 bit
+2388:		サンプリングレート : 48000 Hz
+2388:		データ形式         : 浮動小数点型
+2399:		動作モード         : 共有モード
+2399:	WASAPI の初期化は正常に終了しました
+2403:	d3d11.dll の読み込み.... 成功
+2405:	dxgi.dll の読み込み.... 成功
+2406:	API CreateDXGIFactory2 のアドレスを取得します.... 成功
+2407:	IDXGIFactory2 を作成します.... 成功
+2415:	API CreateDXGIFactory6 のアドレスを取得します.... 成功
+2415:	IDXGIAdapter を列挙
+2416:		Adapter No.0 Desc:Radeon RX550/550 Series  VRAM:4075MB
+2416:			Output Device No.0 Name:\\.\DISPLAY1 ( 0, 0 )-( 1920, 1080 )
+2417:			Output Device No.1 Name:\\.\DISPLAY2 ( 1920, 53 )-( 3200, 1077 )
+2417:		Adapter No.1 Desc:Microsoft Basic Render Driver  VRAM:0MB
+2417:	API D3D11CreateDevice のアドレスを取得します.... 成功
+2418:	IDXGIAdapter を取得します.... 成功
+2418:	IDXGIAdapter1 を取得します.... 成功
+2418:	IDXGIAdapter2 を取得します.... 成功
+2419:	IDXGIAdapter3 を取得します.... 成功
+2419:	IDXGIAdapter4 を取得します.... 成功
+2420:	Direct3D 11 FeatureLevel 11_0 以上を対象とします
+2420:	ID3D11Device オブジェクトを取得します.... 成功
+2453:	IDXGIDevice1 を取得します.... 成功
+2454:	IDXGIDevice1->SetMaximunFrameLatency( 1 ); を実行しました
+2454:	[ウインドウモード 1920x1080 ( 0, 0 )-( 1920, 1080 )]
+2454:	IDXGISwapChain2 を作成します.... 成功
+2455:	IDXGIFactory2->CreateSwapChainForHwnd の戻り値：0x00000000
+2455:	IDXGIOutput を取得します.... 成功
+2456:	Graphics Device:Radeon RX550/550 Series
+2456:	画面のフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+2456:	16bit Zバッファフォーマットは DXGI_FORMAT_D16_UNORM です
+2456:	24bit Zバッファフォーマットは DXGI_FORMAT_D24_UNORM_S8_UINT です
+2456:	32bit Zバッファフォーマットは DXGI_FORMAT_D32_FLOAT です
+2457:	16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
+2457:	32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
+2457:	アルファ付き 16bit カラーフォーマットは DXGI_FORMAT_B4G4R4A4_UNORM です
+2457:	アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+2457:	アルファテスト用 16bit カラーフォーマットは DXGI_FORMAT_B5G5R5A1_UNORM です
 2457:	アルファテスト用 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
 2457:	ＤＸＴ１テクスチャフォーマットは DXGI_FORMAT_BC1_UNORM です
-2457:	ＤＸＴ２テクスチャフォーマットは使えません
-2457:	ＤＸＴ３テクスチャフォーマットは DXGI_FORMAT_BC2_UNORM です
+2458:	ＤＸＴ２テクスチャフォーマットは使えません
+2458:	ＤＸＴ３テクスチャフォーマットは DXGI_FORMAT_BC2_UNORM です
 2458:	ＤＸＴ４テクスチャフォーマットは使えません
 2458:	ＤＸＴ５テクスチャフォーマットは DXGI_FORMAT_BC3_UNORM です
 2458:	BC7_UNORM テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM です
@@ -134,77 +134,26 @@
 2461:	描画用 ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
 2461:	描画用 ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
 2461:	描画用 ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
-2461:	描画用１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
-2463:	描画用１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
-2463:	描画用１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
-2463:	描画用１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
+2462:	描画用１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
+2462:	描画用１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
+2462:	描画用１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
+2462:	描画用１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
 2463:	描画用２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
 2463:	描画用２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
-2464:	描画用２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
-2464:	描画用２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
-2464:	使用する機能レベル:D3D_FEATURE_LEVEL_11_1
-2464:	同時にレンダリングできるバッファの数:8
+2463:	描画用２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
+2463:	描画用２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
+2463:	使用する機能レベル:D3D_FEATURE_LEVEL_11_1
+2463:	同時にレンダリングできるバッファの数:8
 2464:	最大テクスチャサイズ　幅:16384 高さ:16384
 2464:	標準描画用の頂点バッファの作成.... 成功
-2465:	シェーダーコード関係の初期化.... 成功
+2464:	シェーダーコード関係の初期化.... 成功
 2482:	各種シェーダー用定数バッファの作成.... 成功
 2483:	各種 ID3D11InputLayout の作成.... 成功
-2498:	画像の単純転送処理の初期化... 成功
-2499:	深度バッファを作成します.... 成功
-2500:	フォントの初期化を行います
-2502:	フォントの初期化は正常に終了しました
-2591:	文字コードバッファの初期化を行います... 完了しました
-2610:ＤＸライブラリの初期化処理終了
-6230:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\DiffuserParts0.mv1
-6231:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\DiffuserParts0.mv1 
-
-6231:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\WingParts2.mv1
-6232:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\WingParts2.mv1 
-
-6235:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\BodyParts0.mv1
-6235:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\BodyParts0.mv1 
-
-6245:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\DiffuserParts1.mv1
-6245:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\DiffuserParts1.mv1 
-
-6274:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\WingParts1.mv1
-6275:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\WingParts1.mv1 
-
-6277:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\WingParts3.mv1
-6277:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\WingParts3.mv1 
-
-6285:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\DiffuserParts3.mv1
-6285:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\DiffuserParts3.mv1 
-
-6289:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\WingParts0.mv1
-6289:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\WingParts0.mv1 
-
-6296:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\BodyParts3.mv1
-6296:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\BodyParts3.mv1 
-
-6299:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\BodyParts2.mv1
-6299:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\BodyParts2.mv1 
-
-6307:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\BodyParts1.mv1
-6307:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\BodyParts1.mv1 
-
-6323:Movie File Open Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\DiffuserParts2.mv1
-6324:ムービーファイルオープン処理時にエラーが発生しましたImage File Load Error : E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\3DModel\DiffuserParts2.mv1 
-
-9608:フォントの初期化を行います
-9609:フォントの初期化は正常に終了しました
-9636:d3d11.dll の解放 1
-9636:dxgi.dll の解放 1
-9637:Direct3D11 のオブジェクト数を出力
-9637:Direct3D11 のオブジェクト合計数 : 0
-9640:DirectInput 関連の終了処理... 完了
-9641:サウンド関連の終了処理... 完了
-9657:ウィンドウ関連の終了処理... ウインドウを閉じようとしています
-9661:ウインドウが破棄されようとしています
-9662:ソフトを終了する準備が整いました
-9737:完了
-9737:ＣＯＭを終了... 完了
-9738:
-9738:Alloc memory dump
-9738:	Total size:0(0.000kb)  Alloc num:0
-9738:
+2494:	画像の単純転送処理の初期化... 成功
+2495:	深度バッファを作成します.... 成功
+2496:	フォントの初期化を行います
+2498:	フォントの初期化は正常に終了しました
+2596:	文字コードバッファの初期化を行います... 完了しました
+2614:ＤＸライブラリの初期化処理終了
+77643:画像ファイル E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\Texture\Enemy\Enemy_1\Enemy_1_Emissive.png がありません
+77655:画像ファイル E:\DxLibProject\SkyMasters_1mTeam\SkyMasters\Texture\Enemy\Enemy_0\Enemy_0_Emissive.png がありません

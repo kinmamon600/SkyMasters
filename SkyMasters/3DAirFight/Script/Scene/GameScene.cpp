@@ -84,7 +84,7 @@ void GameScene::Initialize()
         for (unsigned short j = 0; j < body_data.position.size(); ++j)
         {
             Actor* p_wing_obj = new Actor(p_sceneManager->GetGame());
-            Transform* p_wing_tr = new Transform(p_wing_obj);
+            new Transform(p_wing_obj);
             FighterParts* p_wing_parts = new FighterParts(p_wing_obj, body_tr, VGet(body_data.position.at(j).x, body_data.position.at(j).y, -body_data.position.at(j).z), body_data.rotation.at(j));
             ModelRenderer* wing_mr = new ModelRenderer(p_wing_obj);
             wing_mr->SetModelHandle(m_resource.model.wing);
@@ -95,7 +95,7 @@ void GameScene::Initialize()
             for (unsigned short k = 0; k < wing_data.position.size(); ++k)
             {
                 Actor* p_diff_obj = new Actor(p_sceneManager->GetGame());
-                Transform* p_diff_tr = new Transform(p_diff_obj);
+                new Transform(p_diff_obj);
                 VECTOR diffuser_offset = VAdd(body_data.position.at(j), wing_data.position.at(k));
                 FighterParts* p_diff_parts = new FighterParts(p_diff_obj, body_tr, 
                     VGet(diffuser_offset.x, diffuser_offset.y, -diffuser_offset.z), 

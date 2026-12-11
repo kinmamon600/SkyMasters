@@ -13,8 +13,8 @@ enum class ComponentUpdateOrder
 	Sound,
 
 	// 描画処理
-	Camera,
 	BackgroundRenderer,
+	Camera,
 
 	StartRenderComponent,	// ここからレンダリング系コンポーネント (この値はオーダーに設定しない)
 	SkyboxRenderer,

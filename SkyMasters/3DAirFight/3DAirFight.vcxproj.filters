@@ -149,5 +149,6 @@
     <ClInclude Include="Script\Behavior\Fighter\FighterParts.h" />
     <ClInclude Include="Script\Behavior\BulletParameters.h" />
     <ClInclude Include="Script\Behavior\ShowFighter.h" />
+    <ClInclude Include="Script\Behavior\TestMover.h" />
   </ItemGroup>
 </Project>

@@ -20,7 +20,7 @@ public:
 	// コンストラクタ
 	ShowFighter(Actor* owner, FighterPickButtonManager* manager, FighterDataLoader* loader,
 		std::vector<int>* body_h, std::vector<int>* wing_h, std::vector<int>* diff_h, 
-		ModelRenderer::TextureMask* dif_tm, ModelRenderer::TextureMask* canopy_tm, ModelRenderer::TextureMask* emi_tm);
+		ModelRenderer::TextureMask dif_tm, ModelRenderer::TextureMask canopy_tm, ModelRenderer::TextureMask emi_tm);
 
 	// デストラクタ
 	~ShowFighter(){}
@@ -56,9 +56,9 @@ private:
 	std::vector<int>* p_diffModelHandles;
 
 	// 機体のテクスチャマスク
-	ModelRenderer::TextureMask* p_difTxMask;
-	ModelRenderer::TextureMask* p_canopyTxMask;
-	ModelRenderer::TextureMask* p_emiTxMask;
+	ModelRenderer::TextureMask m_difTxMask;
+	ModelRenderer::TextureMask m_canopyTxMask;
+	ModelRenderer::TextureMask m_emiTxMask;
 
 	// 機体情報のローダー
 	FighterDataLoader* p_fighterDataLoader;
