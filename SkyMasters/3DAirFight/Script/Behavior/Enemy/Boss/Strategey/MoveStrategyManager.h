@@ -26,7 +26,7 @@ private:
 	std::unique_ptr<MoveStrategy> p_currentStrategy = nullptr;
 
 	// 現在のストラテジータイプ
-	StrategyType m_currentStateType = StrategyType::CircleMoveStrategy;
+	StrategyType m_currentStrategyType = StrategyType::CircleMoveStrategy;
 
 	bool m_strategyChangeRequest = false;
 

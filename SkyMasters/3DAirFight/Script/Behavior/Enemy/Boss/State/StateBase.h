@@ -27,7 +27,7 @@ public:
 	virtual void Execute() = 0;
 
 	// 終了
-	virtual StateType Terminate() = 0;
+	virtual void Terminate() = 0;
 
 protected:
 };

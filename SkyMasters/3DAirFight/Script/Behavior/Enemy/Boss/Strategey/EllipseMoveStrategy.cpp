@@ -1,0 +1,35 @@
+#include"EllipseMoveStrategy.h"
+#include"../../../../Component/Transform.h"
+#include<cmath>
+
+
+// 初期化
+void EllipseMoveStrategy::Initialize()
+{
+
+}
+
+// 更新
+void EllipseMoveStrategy::Execute()
+{
+	auto currentTime = std::chrono::high_resolution_clock::now();
+	float deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - m_previousTime).count();
+	m_previousTime = currentTime;
+
+	// 角度の更新
+	m_angle += m_speed * static_cast<float>(m_direction) * deltaTime;
+
+	// 座標の計算
+	float x = m_centerX + m_radiusX * cosf(m_angle);
+	float z = m_centerZ + m_radiusZ * sinf(m_angle);
+
+	// ボスの座標を更新
+	Transform* tr = p_boss->GetOwner()->GetComponent<Transform>();
+	tr->SetPosition(VGet(x, m_centerY, z));
+}
+
+// 終了
+void EllipseMoveStrategy::Terminate()
+{
+
+}

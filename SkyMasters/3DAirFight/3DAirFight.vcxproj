@@ -143,7 +143,11 @@
     <ClCompile Include="Script\Behavior\Detector.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\a.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Boss.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\State\MoveState.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\StateManager.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\CircleMoveStrategy.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\EllipseMoveStrategy.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\FigureEightMoveStrategy.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\MoveStrategy.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\MoveStrategyManager.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Cannnon.cpp" />
@@ -218,6 +222,9 @@
     <ClInclude Include="Script\Behavior\Enemy\Boss\StateDef.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\StateDefine.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\State\StateManager.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\Strategey\CircleMoveStrategy.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\Strategey\EllipseMoveStrategy.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\Strategey\FigureEightMoveStrategy.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\Strategey\MoveStrategy.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\Strategey\MoveStrategyManager.h" />
     <ClInclude Include="Script\Behavior\Enemy\Cannon.h" />

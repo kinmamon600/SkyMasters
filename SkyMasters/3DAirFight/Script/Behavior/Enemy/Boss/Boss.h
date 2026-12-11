@@ -15,5 +15,10 @@ public:
 	// コライダーがアタッチされている時、接触時に呼ばれる
 	void IsContact(Actor* other) override;
 
+	short GetArmor();
+	void SetArmor(short num);
+
 private:
+	// アーマーの数
+	short m_armor = 3;
 };

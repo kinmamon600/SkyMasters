@@ -1,5 +1,7 @@
 #pragma once
 #include"StateBase.h"
+#include"../Strategey/MoveStrategyManager.h"
+#include<memory>
 
 class MoveState : public StateBase
 {
@@ -15,5 +17,8 @@ public:
 	void Execute()override{}
 
 	// 終了
-	StateType Terminate()override{}
+	void Terminate()override{}
+private:
+	// ストラテジー管理クラス
+	MoveStrategyManager* p_strategyManager;
 };
