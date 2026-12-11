@@ -1,7 +1,10 @@
 // ライブラリ・ヘッダ
+#include <cmath>
+
 #include "ShowFighter.h"
 
 #include "World/WorldSettings.h"
+#include "Screen/Screen.h"
 #include "Component/Transform.h"
 #include "Component/ModelRenderer.h"
 #include "Behavior/ButtonManager/FighterPickButtonManager.h"
@@ -27,11 +30,9 @@ ShowFighter::ShowFighter(Actor* owner, FighterPickButtonManager* manager,
 {
 	// 自身にトランスフォームをアタッチ
 	Transform* tr = new Transform(owner);
-	tr->SetPosition(VGet(0.0f, -100.0f, 0.0f));
 
 	// 自身にレンダラーをアタッチ
 	p_bodyRenderer = new ModelRenderer(owner);
-	p_bodyRenderer->SetScale(VGet(1.0f, 1.0f, 1.0f));
 
 	// ボディが変更されたときの処理で初期表示
 	ChangeBody();
@@ -58,23 +59,23 @@ void ShowFighter::Update()
 		m_wingID = wing_id;
 		m_diffID = diff_id;
 		ChangeBody();
-		return;
 	}
-
-	if (wing_id != m_wingID)
+	else if (wing_id != m_wingID)
 	{
 		m_wingID = wing_id;
 		m_diffID = diff_id;
 		ChangeWing();
-		return;
 	}
-
-	if (diff_id != m_diffID)
+	else if (diff_id != m_diffID)
 	{
 		m_diffID = diff_id;
 		ChangeDiff();
-		return;
 	}
+
+	// モデルの回転
+	m_rotationAngle += m_rotationAngularVelocity / Screen::FPS;
+	Transform* tr = m_owner->GetComponent<Transform>();
+	tr->SetRotation(VGet(0.0f, m_rotationAngle, 0.0f));
 }
 
 // ボディを変更
@@ -113,14 +114,11 @@ void ShowFighter::ChangeWing()
 
 		// 座標と回転の設定
 		VECTOR wing_offset = body_data.position.at(i);
-		wing_offset.x /=  WorldSettings::WorldScale;
-		wing_offset.y /=  WorldSettings::WorldScale;
-		wing_offset.z /= -WorldSettings::WorldScale;
+		wing_offset.z *= -1.0f;
 		new FighterParts(p_wingActors.at(i), body_tr, wing_offset, body_data.rotation.at(i));
 
 		// レンダラーとモデル、テクスチャマスクの設定
 		ModelRenderer* wing_mr = new ModelRenderer(p_wingActors.at(i));
-		wing_mr->SetScale(VGet(1.0f, 1.0f, 1.0f));
 		wing_mr->SetModelHandle(p_wingModelHandles->at(m_wingID));
 		wing_mr->AddTextureMask(m_difTxMask);
 		wing_mr->AddTextureMask(m_canopyTxMask);
@@ -137,15 +135,11 @@ void ShowFighter::ChangeWing()
 
 			// 座標と回転の設定
 			VECTOR diff_offset = wing_data.position.at(j);
-			diff_offset.x /=  WorldSettings::WorldScale;
-			diff_offset.y /=  WorldSettings::WorldScale;
-			diff_offset.z /= -WorldSettings::WorldScale;
-			//diff_offset.x *= (float)(2 * i);
+			diff_offset.z *= -1.0f;
 			new FighterParts(diff_act, body_tr, VAdd(diff_offset, wing_offset), VAdd(body_data.rotation.at(i), wing_data.rotation.at(j)));
 
 			// レンダラーとモデル、テクスチャマスクの設定
 			ModelRenderer* diff_mr = new ModelRenderer(diff_act);
-			diff_mr->SetScale(VGet(1.0f, 1.0f, 1.0f));
 			diff_mr->SetModelHandle(p_diffModelHandles->at(m_diffID));
 			diff_mr->AddTextureMask(m_difTxMask);
 			diff_mr->AddTextureMask(m_canopyTxMask);
@@ -163,7 +157,6 @@ void ShowFighter::ChangeDiff()
 	{
 		// モデルの設定
 		ModelRenderer* diff_mr_new = new ModelRenderer(act);
-		diff_mr_new->SetScale(VGet(1.0f, 1.0f, 1.0f));
 		diff_mr_new->SetModelHandle(p_diffModelHandles->at(m_diffID));
 		diff_mr_new->AddTextureMask(m_difTxMask);
 		diff_mr_new->AddTextureMask(m_canopyTxMask);

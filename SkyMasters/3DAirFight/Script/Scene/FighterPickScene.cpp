@@ -11,7 +11,6 @@
 #include"../Component/Canvas/Image.h"
 #include"../Behavior/ButtonManager/FighterPickButtonManager.h"
 #include "Behavior/ShowFighter.h"
-#include "Behavior/TestMover.h"
 #include"../Loader/FighterDataLoader.h"
 #include"../Loader/FighterPartsID.h"
 
@@ -122,7 +121,7 @@ void FighterPickScene::Initialize()
         //UIRenderer* bodyUI = new UIRenderer(bodyObject[i]);
         //bodyUI->SetGrphHandle(m_bodyHandles[i]);
         Transform* bodyTr = new Transform(bodyObject[i]);
-        bodyTr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 4, 0.0f));
+        bodyTr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 6, 0.0f));
     }
 
     // 翼のActorとCompの生成・ハンドルの設定
@@ -134,7 +133,7 @@ void FighterPickScene::Initialize()
         //UIRenderer* wingUI = new UIRenderer(wingObject[i]);
         //wingUI->SetGrphHandle(m_wingHandles[i]);
         Transform* wingTr = new Transform(wingObject[i]);
-        wingTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 4, 0.0f));
+        wingTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 6, 0.0f));
     }
 
     // ディフューザーのActorとCompの生成・ハンドルの設定
@@ -146,7 +145,7 @@ void FighterPickScene::Initialize()
         //UIRenderer* diffUI = new UIRenderer(diffuserObject[i]);
         //diffUI->SetGrphHandle(m_diffuserHandles[i]);
         Transform* diffTr = new Transform(diffuserObject[i]);
-        diffTr->SetPosition(VGet((Screen::Width / 4) * 3, Screen::Height / 4, 0.0f));
+        diffTr->SetPosition(VGet((Screen::Width / 4) * 3, Screen::Height / 6, 0.0f));
     }
 
     // 芥一の生成
@@ -155,8 +154,8 @@ void FighterPickScene::Initialize()
     // カメラ 
     Actor* cameraAct = new Actor(p_sceneManager->GetGame());
     Camera* camera = new Camera(cameraAct);
-    new Input(cameraAct);
-    TestMover* mover = new TestMover(cameraAct, 10.0f);
+    camera->SetPosition(VGet(0.0f, 10.0f, 18.0f));
+    camera->SetDispCenter(Screen::Width / 2, Screen::Height * 3 / 5);
 
     // ボタンマネージャー
     new Input(m_buttonManagerObject.get());
@@ -164,7 +163,7 @@ void FighterPickScene::Initialize()
     Image* UIComp = new Image(m_buttonManagerObject.get(),canvas);
     UIComp->SetGrphHandle(pickUI);
     Transform* buttonTr = new Transform(m_buttonManagerObject.get());
-    buttonTr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 4, 0.0f));
+    buttonTr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 6, 0.0f));
     buttonTr->SetScale(VGet(0.5f, 0.5f, 0.0f));
     new Sound(m_buttonManagerObject.get());
     
@@ -174,9 +173,6 @@ void FighterPickScene::Initialize()
         &m_bodyModelHandles, &m_wingModelHandles, &m_diffuserModelHandles,
         m_difTxMask, m_canopyTxMask, m_emiTxMask);
     Transform* showFighterTr = new Transform(showFighter);
-    //camera->SetTarget(VGet(0.0f, -100.0f, 0.0f));
-    //ModelRenderer* test_mr = new ModelRenderer(showFighter);
-    //test_mr->SetModelHandle(m_bodyModelHandles.at(0));
 
     // 背景
     Actor* back = new Actor(p_sceneManager->GetGame());

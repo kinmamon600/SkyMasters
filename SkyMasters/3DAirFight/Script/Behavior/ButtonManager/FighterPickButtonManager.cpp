@@ -133,13 +133,13 @@ void FighterPickButtonManager::Update()
 	switch (pickParts)
 	{
 	case Body:
-		tr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 2, 0.0f));
+		tr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 6, 0.0f));
 		break;
 	case Wing:
-		tr->SetPosition(VGet((Screen::Width / 4) * 2, Screen::Height / 2, 0.0f));
+		tr->SetPosition(VGet((Screen::Width / 4) * 2, Screen::Height / 6, 0.0f));
 		break;
 	case Diffuser:
-		tr->SetPosition(VGet((Screen::Width / 4) * 3, Screen::Height / 2, 0.0f));
+		tr->SetPosition(VGet((Screen::Width / 4) * 3, Screen::Height / 6, 0.0f));
 		break;
 	default:
 		break;

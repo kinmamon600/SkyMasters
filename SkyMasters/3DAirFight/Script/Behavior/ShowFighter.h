@@ -63,6 +63,12 @@ private:
 	// 機体情報のローダー
 	FighterDataLoader* p_fighterDataLoader;
 
+	// 現在の回転角
+	float m_rotationAngle = 0.0f;
+
+	// 回転角速度
+	const float m_rotationAngularVelocity = 60.0f;
+
 	// ボディを変更
 	void ChangeBody();
 
