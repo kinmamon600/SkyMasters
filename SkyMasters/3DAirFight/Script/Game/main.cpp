@@ -54,8 +54,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 			break;
 		}
 
-		ScreenFlip();					// ダブルバッファで画面表示
-		WaitTimer(Screen::OneFrameTime_ms);// 一定時間待つ
+		ScreenFlip();						// ダブルバッファで画面表示
+		WaitTimer(Screen::OneFrameTime_ms);	// 一定時間待つ
 	}
 
 	// ゲームの実行処理終了

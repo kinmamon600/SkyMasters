@@ -264,7 +264,7 @@ void FighterCamera::TurnFixation()
 }
 
 // ƒJƒƒ‰‚ğ—h‚ç‚·
-void FighterCamera::ToShake(short power, short step)
+void FighterCamera::ToShake(unsigned short power, unsigned short step)
 {
 	m_shakingStep = step;
 

@@ -30,6 +30,9 @@ public:
 	// パラメータの取得
 	BulletParameters GetParams() const;
 
+	// ダメージの取得
+	float GetDamage() const;
+
 protected:
 	// 弾のパラメータ
 	BulletParameters m_params = {};

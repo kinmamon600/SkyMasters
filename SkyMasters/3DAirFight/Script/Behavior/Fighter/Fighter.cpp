@@ -84,12 +84,6 @@ Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, BulletParamete
 	SetState(std::make_unique<Manual>());
 }
 
-// 初期化
-void Fighter::Initialize()
-{
-
-}
-
 // 更新
 void Fighter::Update()
 {
@@ -141,7 +135,30 @@ void Fighter::Update()
 // 当たり判定
 void Fighter::IsContact(Actor* other)
 {
+	if (other->GetLayer() == ActorLayer::Terrain || other->GetLayer() == ActorLayer::Enemy)
+	{
+		// 地形か敵に当たったら即死
+		Die();
+	}
+	else if (other->GetLayer() == ActorLayer::EnemyBullet)
+	{
+		// 敵弾に当たったらダメージ
+		Bullet* bullet = other->GetComponent<Bullet>();
+		if (bullet == nullptr) { return; }
 
+		m_hp -= bullet->GetDamage();
+
+		// ヒットポイントが0になったら死亡処理
+		if (m_hp < 1)
+		{
+			Die();
+			return;
+		}
+
+		// カメラを揺らす
+		FighterCamera* fighter_cam = p_myCamera->GetComponent<FighterCamera>();
+		fighter_cam->ToShake();
+	}
 }
 
 // 通知を受け取る
@@ -165,4 +182,31 @@ void Fighter::SetState(std::unique_ptr<FighterController> state)
 
 	// 新しい状態の開始処理を呼ぶ
 	p_myState->Enter(m_owner, p_myCamera);
+}
+
+// パーツの追加
+void Fighter::AddParts(Actor* parts)
+{
+	p_myParts.push_back(parts);
+}
+
+// 死亡処理
+void Fighter::Die()
+{
+	// 爆発音の再生
+	Sound* sound = m_owner->GetComponent<Sound>();
+	sound->PlaySE(SE::Explosion);
+
+	// カメラを揺らす
+	FighterCamera* fighter_cam = p_myCamera->GetComponent<FighterCamera>();
+	fighter_cam->ToShake(120, 12);
+
+	// 自身のパーツの削除
+	for (auto parts : p_myParts)
+	{
+		parts->SetState(Actor::EDead);
+	}
+
+	// 自身の削除
+	m_owner->SetState(Actor::EDead);
 }

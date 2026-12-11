@@ -66,3 +66,9 @@ BulletParameters Bullet::GetParams() const
 {
 	return m_params;
 }
+
+// ƒ_ƒ[ƒW‚Ìæ“¾
+float Bullet::GetDamage() const
+{
+	return m_params.damage;
+}

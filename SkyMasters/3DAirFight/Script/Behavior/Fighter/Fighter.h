@@ -3,6 +3,7 @@
 
 // ライブラリ・ヘッダ
 #include <memory>
+#include <vector>
 
 #include "Behavior/MonoBehavior.h"
 #include "Behavior/Fighter/FighterController.h"
@@ -22,10 +23,7 @@ public:
 	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, BulletParameters bullet_params, int reticle_grph);
 
 	// デストラクタ
-	~Fighter() {}
-
-	// 初期化
-	void Initialize();
+	~Fighter() override {};
 
 	// 更新
 	void Update() override;
@@ -38,6 +36,9 @@ public:
 
 	// ステートの設定
 	void SetState(std::unique_ptr<FighterController> state);
+
+	// パーツの追加
+	void AddParts(Actor* parts);
 
 private:
 	// プレイヤー番号
@@ -60,6 +61,12 @@ private:
 
 	// 自身が撃つ弾のパラメータ
 	BulletParameters m_bulletParams;
+
+	// 自身のパーツ
+	std::vector<Actor*> p_myParts;
+
+	// 死亡処理
+	void Die();
 };
 
 #endif
