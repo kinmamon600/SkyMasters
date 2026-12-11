@@ -5,6 +5,7 @@
 
 #include "Actor/Actor.h"
 #include "Manual.h"
+#include "ReticleController.h"
 #include "Turn.h"
 #include "SpinningDive.h"
 #include "Fighter.h"
@@ -22,8 +23,10 @@ void Manual::Enter(Actor* p_fighter, Actor* p_camera)
 // 更新
 void Manual::Update(Actor* p_fighter, Actor* p_camera)
 {
+	// コンポーネントの取得
 	FighterMotor* motor = p_fighter->GetComponent<FighterMotor>();
 	FighterCamera* camera = p_camera->GetComponent<FighterCamera>();
+	ReticleController* reticle_ctrl = p_fighter->GetComponent<ReticleController>();
 
 	// 入力の取得
 	Input* input = p_fighter->GetComponent<Input>();
@@ -66,10 +69,13 @@ void Manual::Update(Actor* p_fighter, Actor* p_camera)
 	// マニュアル飛行
 	VECTOR value = motor->ManualFlight();
 	camera->Manual(value.x, value.y);
+
+	// レティクル設定
+	reticle_ctrl->DispReticle();
 }
 
 // 処理の終了
 void Manual::Exit(Actor* p_fighter, Actor* p_camera)
 {
-
+	
 }

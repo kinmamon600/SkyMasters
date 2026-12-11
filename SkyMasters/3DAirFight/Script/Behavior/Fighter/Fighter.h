@@ -58,15 +58,8 @@ private:
 	// 自身を映すカメラ
 	Actor* p_myCamera;
 
-	// レティクル
-	Actor* p_myReticle1;
-	Actor* p_myReticle2;
-
 	// 自身が撃つ弾のパラメータ
 	BulletParameters m_bulletParams;
-	
-	// 死ぬ
-	void Dead();
 };
 
 #endif

@@ -6,6 +6,7 @@
 #include "FighterMotor.h"
 #include "FighterCamera.h"
 #include "FighterController.h"
+#include "ReticleController.h"
 #include "Manual.h"
 #include "Actor/Actor.h"
 #include "Screen/Screen.h"
@@ -64,18 +65,20 @@ Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, BulletParamete
 	
 	new FighterCamera(p_myCamera, owner, camera_params);
 
-	// レティクルのアクター生成
-	p_myReticle1 = new Actor(owner->GetGame());
-	Transform* reticle_tr1 = new Transform(p_myReticle1);
+	// レティクルのアクター生成と設定
+	Actor* reticle1 = new Actor(owner->GetGame());
+	Transform* reticle_tr1 = new Transform(reticle1);
 	reticle_tr1->SetScale(VGet(0.1f, 0.1f, 0.1f));
-	SpriteRenderer* reticleRenderer1 = new SpriteRenderer(p_myReticle1);
-	//reticleRenderer1->SetGrphHandle(reticle_grph);
+	SpriteRenderer* reticleRenderer1 = new SpriteRenderer(reticle1);
+	reticleRenderer1->SetGrphHandle(reticle_grph);
 
-	//p_myReticle2 = new Actor(owner->GetGame());
-	//Transform* reticle_tr2 = new Transform(p_myReticle2);
-	//reticle_tr2->SetScale(VGet(0.05f, 0.05f, 0.05f));
-	//SpriteRenderer* reticleRenderer2 = new SpriteRenderer(p_myReticle2);
-	//reticleRenderer2->SetGrphHandle(reticle_grph);
+	Actor* reticle2 = new Actor(owner->GetGame());
+	Transform* reticle_tr2 = new Transform(reticle2);
+	reticle_tr2->SetScale(VGet(0.05f, 0.05f, 0.05f));
+	SpriteRenderer* reticleRenderer2 = new SpriteRenderer(reticle2);
+	reticleRenderer2->SetGrphHandle(reticle_grph);
+
+	new ReticleController(owner, reticle1, reticle2, p_myCamera);
 
 	// 初期ステートの設定
 	SetState(std::make_unique<Manual>());
