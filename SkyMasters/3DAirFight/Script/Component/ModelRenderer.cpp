@@ -25,9 +25,16 @@ void ModelRenderer::Update()
 	}
 }
 
+// スケールの設定
 void ModelRenderer::SetScale(VECTOR scale)
 {
 	m_modelScale = scale;
+}
+
+// 表示切替
+void ModelRenderer::SetIsVisible(bool isVisible)
+{
+	m_isVisible = isVisible;
 }
 
 // 画像の描画

@@ -32,7 +32,11 @@ public:
     // 更新
     void Update() override;
 
+    // スケールの設定
     void SetScale(VECTOR scale);
+
+    // 表示切替
+    void SetIsVisible(bool isVisible);
 
     // モデルハンドルのセット
     void SetModelHandle(int handle);

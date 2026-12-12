@@ -50,6 +50,9 @@ private:
 	// 死んでいるか
 	bool m_dead = false;
 
+	// 復活座標
+	VECTOR m_revivalPosition = VGet(0.0f, 0.0f, 0.0f);
+
 	// 現在のステート
 	std::unique_ptr<FighterController> p_myState = nullptr;
 
