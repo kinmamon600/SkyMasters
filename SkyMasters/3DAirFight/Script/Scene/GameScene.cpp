@@ -22,6 +22,7 @@
 #include "Component/PhysicsColliderBox.h"
 #include "Component/PhysicsColliderCylinder.h"
 #include "Behavior/Fighter/Fighter.h"
+#include "Behavior/Fighter/FighterAttack.h"
 #include "Behavior/Fighter/FighterParts.h"
 #include "Component/Sound.h"
 
@@ -68,7 +69,8 @@ void GameScene::Initialize()
         mat.m[3][0] = (float)(20 * i);
         mat.m[3][1] = WorldSettings::FloorHeight + 150.0f;
         mat.m[3][2] = 0;
-        Fighter* fighter = new Fighter(p_players[i], i + 1, mat, player_bullet_params, m_reticleImgHandle);
+        Fighter* fighter = new Fighter(p_players[i], i + 1, mat, m_reticleImgHandle);
+        FighterAttack* fighter_atk = new FighterAttack(p_players[i], player_bullet_params);
 
         ModelRenderer* body_mr = new ModelRenderer(p_players[i]);
         body_mr->SetModelHandle(m_resource.model.body);
@@ -81,6 +83,7 @@ void GameScene::Initialize()
         // ウィング・ディフューザーのモデル設定
         BodyData body_data = m_fighterLoader.GetBody(parts_ids.bodyID);
         WingData wing_data = m_fighterLoader.GetWing(parts_ids.wingID);
+        DiffuserData diff_data = m_fighterLoader.GetDiffuser(parts_ids.diffuserID);
         for (unsigned short j = 0; j < body_data.position.size(); ++j)
         {
             Actor* p_wing_obj = new Actor(p_sceneManager->GetGame());
@@ -107,6 +110,11 @@ void GameScene::Initialize()
                 diffuser_mr->AddTextureMask(m_resource.tex.dif);
                 diffuser_mr->AddTextureMask(m_resource.tex.canopy);
                 diffuser_mr->AddTextureMask(m_resource.tex.emi);
+
+                for (unsigned short l = 0; l < diff_data.position.size(); ++l)
+                {
+                    fighter_atk->AddMuzzle(VAdd(diffuser_offset, diff_data.position.at(l)));
+                }
             }
         }
     }

@@ -20,7 +20,7 @@ class Fighter : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, BulletParameters bullet_params, int reticle_grph);
+	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_grph);
 
 	// デストラクタ
 	~Fighter() override {};
@@ -67,9 +67,6 @@ private:
 
 	// 自身を映すカメラ
 	Actor* p_myCamera;
-
-	// 自身が撃つ弾のパラメータ
-	BulletParameters m_bulletParams;
 
 	// 自身のパーツ
 	std::vector<Actor*> p_myParts;

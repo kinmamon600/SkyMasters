@@ -10,6 +10,7 @@
 #include "SpinningDive.h"
 #include "Fighter.h"
 #include "FighterMotor.h"
+#include "FighterAttack.h"
 #include "FighterCamera.h"
 #include "Component/Transform.h"
 #include "Component/Input.h"
@@ -25,6 +26,7 @@ void Manual::Update(Actor* p_fighter, Actor* p_camera)
 {
 	// コンポーネントの取得
 	FighterMotor* motor = p_fighter->GetComponent<FighterMotor>();
+	FighterAttack* attack = p_fighter->GetComponent<FighterAttack>();
 	FighterCamera* camera = p_camera->GetComponent<FighterCamera>();
 	ReticleController* reticle_ctrl = p_fighter->GetComponent<ReticleController>();
 
@@ -72,6 +74,9 @@ void Manual::Update(Actor* p_fighter, Actor* p_camera)
 
 	// レティクル設定
 	reticle_ctrl->DispReticle();
+
+	// 攻撃
+	attack->UpdateAttack();
 }
 
 // 処理の終了

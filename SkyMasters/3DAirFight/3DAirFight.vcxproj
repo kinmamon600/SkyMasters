@@ -144,6 +144,7 @@
     <ClCompile Include="Script\Behavior\Enemy\Cannnon.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\EnemyBase.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\Fighter.cpp" />
+    <ClCompile Include="Script\Behavior\Fighter\FighterAttack.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\FighterCamera.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\FighterMotor.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\FighterParts.cpp" />
@@ -214,6 +215,7 @@
     <ClInclude Include="Script\Behavior\Enemy\Cannon.h" />
     <ClInclude Include="Script\Behavior\Enemy\EnemyBase.h" />
     <ClInclude Include="Script\Behavior\Fighter\Fighter.h" />
+    <ClInclude Include="Script\Behavior\Fighter\FighterAttack.h" />
     <ClInclude Include="Script\Behavior\Fighter\FighterCamera.h" />
     <ClInclude Include="Script\Behavior\Fighter\FighterController.h" />
     <ClInclude Include="Script\Behavior\Fighter\FighterMotor.h" />

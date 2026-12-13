@@ -67,6 +67,7 @@
     <ClCompile Include="Script\Behavior\Fighter\FighterParts.cpp" />
     <ClCompile Include="Script\Behavior\ShowFighter.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\ReticleController.cpp" />
+    <ClCompile Include="Script\Behavior\Fighter\FighterAttack.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -152,5 +153,6 @@
     <ClInclude Include="Script\Behavior\ShowFighter.h" />
     <ClInclude Include="Script\Behavior\TestMover.h" />
     <ClInclude Include="Script\Behavior\Fighter\ReticleController.h" />
+    <ClInclude Include="Script\Behavior\Fighter\FighterAttack.h" />
   </ItemGroup>
 </Project>
