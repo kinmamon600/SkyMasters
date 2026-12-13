@@ -40,6 +40,12 @@ public:
 	// パーツの追加
 	void AddParts(Actor* parts);
 
+	// 復活座標の設定
+	void SetRevivalPosition(VECTOR pos);
+
+	// 復活
+	void Revival();
+
 private:
 	// プレイヤー番号
 	unsigned short m_playerNum = 1;

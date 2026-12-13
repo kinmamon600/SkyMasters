@@ -20,6 +20,9 @@ public:
 	// 更新
 	void Update() override;
 
+	// 初期化(復活時用)
+	void InitMotor();
+
 	// パラメータの取得
 	FighterMoveParameters* GetParameters();
 

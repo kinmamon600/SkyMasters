@@ -84,6 +84,15 @@ Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, BulletParamete
 // 更新
 void Fighter::Update()
 {
+	// 入力の取得(デバッグ用)
+	Input* input = m_owner->GetComponent<Input>();
+
+	// スタートボタン押下で復活(デバッグ用)
+	if (input->GetButtonDown(Input::Button::START))
+	{
+		Revival();
+	}
+
 	// 既に死んでいたら処理終了
 	if (m_dead) { return; }
 
@@ -91,7 +100,6 @@ void Fighter::Update()
 	p_myState->Update(m_owner, p_myCamera);
 
 	// 攻撃処理(仮)
-	Input* input = m_owner->GetComponent<Input>();
 	if (input->GetButtonDown(Input::Button::ZR))
 	{
 		PhysicsCollider* pc = m_owner->GetComponent<PhysicsCollider>();
@@ -187,6 +195,48 @@ void Fighter::SetState(std::unique_ptr<FighterController> state)
 void Fighter::AddParts(Actor* parts)
 {
 	p_myParts.push_back(parts);
+}
+
+// 復活座標の設定
+void Fighter::SetRevivalPosition(VECTOR pos)
+{
+	m_revivalPosition = pos;
+}
+
+// 復活
+void Fighter::Revival()
+{
+	// 死亡状態なら処理続行
+	if (!m_dead) { return; }
+
+	// 座標・回転の設定
+	Transform* tr = m_owner->GetComponent<Transform>();
+	tr->SetPosition(m_revivalPosition);
+	tr->SetRotation(VGet(0.0f, 0.0f, 0.0f));
+
+	// 自身の表示
+	ModelRenderer* fighter_mr = m_owner->GetComponent<ModelRenderer>();
+	fighter_mr->SetIsVisible(true);
+
+	// 自身のパーツの表示
+	for (auto parts : p_myParts)
+	{
+		ModelRenderer* parts_mr = parts->GetComponent<ModelRenderer>();
+		parts_mr->SetIsVisible(true);
+	}
+
+	// 初期ステートの設定
+	SetState(std::make_unique<Manual>());
+
+	// ヒットポイントの設定
+	m_hp = 1000;
+
+	// 自機制御クラスの初期化
+	FighterMotor* motor = m_owner->GetComponent<FighterMotor>();
+	motor->InitMotor();
+
+	// 死亡状態の解除
+	m_dead = false;
 }
 
 // 死亡処理

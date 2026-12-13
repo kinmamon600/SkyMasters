@@ -28,6 +28,19 @@ void FighterMotor::Update()
 	UpdateSpeed();
 }
 
+// 初期化(復活時用)
+void FighterMotor::InitMotor()
+{
+	// 速度設定
+	m_speed = m_moveParams.defaultSpeed;
+	m_targetSpeed = m_moveParams.defaultSpeed;
+
+	// 制御用変数群の初期化
+	m_yawSlopeAngle = 0.0f;
+	m_currentTurnValue = 0.0f;
+	m_pastTurnDot = 0.0f;
+}
+
 // パラメータの取得
 FighterMoveParameters* FighterMotor::GetParameters()
 {
