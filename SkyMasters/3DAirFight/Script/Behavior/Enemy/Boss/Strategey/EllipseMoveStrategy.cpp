@@ -33,3 +33,13 @@ void EllipseMoveStrategy::Terminate()
 {
 
 }
+
+// 軌道上の座標を取得
+VECTOR EllipseMoveStrategy::GetPositionOnPath(float angle)
+{
+	return VGet(
+		m_centerX + m_radius * cosf(angle),
+		m_centerY,
+		m_centerZ + m_radius * sinf(angle)
+	);
+}

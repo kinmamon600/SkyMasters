@@ -19,11 +19,10 @@ public:
 	// ストラテジーの変更を要請
 	void StrategyChangeRequest(StrategyType newStrategy);
 
-private:
-	Boss* p_boss;
-
 	// 現在のストラテジー
 	std::unique_ptr<MoveStrategy> p_currentStrategy = nullptr;
+private:
+	Boss* p_boss;
 
 	// 現在のストラテジータイプ
 	StrategyType m_currentStrategyType = StrategyType::CircleMoveStrategy;

@@ -1,12 +1,11 @@
 #pragma once
 #include"StateBase.h"
 #include"../Strategey/MoveStrategyManager.h"
-#include<memory>
 
 class MoveState : public StateBase
 {
 public:
-	MoveState(){}
+	MoveState(MoveStrategyManager* sm) { p_strategyManager = sm; }
 
 	~MoveState()override{}
 

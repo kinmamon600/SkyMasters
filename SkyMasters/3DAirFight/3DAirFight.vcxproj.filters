@@ -73,6 +73,8 @@
     <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\EllipseMoveStrategy.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\FigureEightMoveStrategy.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\MoveState.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\State\StanState.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\State\WarpState.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -164,5 +166,7 @@
     <ClInclude Include="Script\Behavior\Enemy\Boss\Strategey\CircleMoveStrategy.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\Strategey\EllipseMoveStrategy.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\Strategey\FigureEightMoveStrategy.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\State\StanState.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\State\WarpState.h" />
   </ItemGroup>
 </Project>

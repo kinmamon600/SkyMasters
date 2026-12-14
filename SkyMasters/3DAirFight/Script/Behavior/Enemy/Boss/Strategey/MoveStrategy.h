@@ -30,6 +30,12 @@ public:
 
 	virtual void Terminate() {};
 
+	// 軌道上で指定座標に最も近い位置を取得
+	VECTOR GetClosestPosition(VECTOR targetPosition);
+
+	// 軌道上の座標を取得（派生クラスで実装）
+	virtual VECTOR GetPositionOnPath(float angle) = 0;
+
 	// 速度をセット
 	void SetSpeed(float speed);
 

@@ -21,6 +21,8 @@ public:
 	// 終了
 	void Terminate() override {};
 
+	// 軌道上の座標を取得
+	VECTOR GetPositionOnPath(float angle) override;
 private:
 	// 半径
 	float m_radiusX = m_radius;

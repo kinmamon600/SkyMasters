@@ -1,5 +1,10 @@
 #include"Boss.h"
 
+void Boss::Update()
+{
+
+}
+
 short Boss::GetArmor()
 {
 	return m_armor;
