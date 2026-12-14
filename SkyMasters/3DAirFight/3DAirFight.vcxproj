@@ -160,6 +160,7 @@
     <ClCompile Include="Script\Behavior\ButtonManager\MenuButtonManager.cpp" />
     <ClCompile Include="Script\Behavior\ButtonManager\TitleButtonManager.cpp" />
     <ClCompile Include="Script\Component\Billboard.cpp" />
+    <ClCompile Include="Script\Component\BillboardEffect.cpp" />
     <ClCompile Include="Script\Component\Camera.cpp" />
     <ClCompile Include="Script\Component\Canvas\Button.cpp" />
     <ClCompile Include="Script\Component\Canvas\Canvas.cpp" />
@@ -235,6 +236,7 @@
     <ClInclude Include="Script\Behavior\ButtonManager\MenuButtonManager.h" />
     <ClInclude Include="Script\Behavior\ButtonManager\TitleButtonManager.h" />
     <ClInclude Include="Script\Component\Billboard.h" />
+    <ClInclude Include="Script\Component\BillboardEffect.h" />
     <ClInclude Include="Script\Component\Camera.h" />
     <ClInclude Include="Script\Component\Canvas\Button.h" />
     <ClInclude Include="Script\Component\Canvas\Canvas.h" />

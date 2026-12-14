@@ -5,12 +5,15 @@
 #include "Component.h"
 #include "ComponentUpdateOrder.h"
 
+/// <summary>
+/// ビルボード
+/// </summary>
 class Billboard : public Component
 {
 public:
 	// コンストラクタ
 	Billboard(Actor* owner)
-		:Component(owner, static_cast<int>(ComponentUpdateOrder::Billboard)) {};
+		: Component(owner, static_cast<int>(ComponentUpdateOrder::Billboard)) {}
 
 	// デストラクタ
 	~Billboard(){}
