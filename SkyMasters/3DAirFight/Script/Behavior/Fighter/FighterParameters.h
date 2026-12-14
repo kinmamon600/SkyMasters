@@ -21,6 +21,9 @@ struct FighterMoveParameters
 	float yawSlopeAngleSpeedMax = 100.0f;	// 傾く角速度の最大値
 	float yawSlopeAngleSpeedMin = 50.0f;	// 傾く角速度の最小値
 
+	float spinningDivePitchAngle = 75.0f;	// きりもみ時のピッチ角
+	float spinningDiveRollVelocity = 1.0f;	// きりもみ時のロール速度
+
 	float maxSpeed = 500.0f;				// 最高速度
 	float defaultSpeed = 300.0f;			// 通常速度
 	float minSpeed = 130.0f;				// 最低速度
@@ -36,7 +39,7 @@ struct FighterCameraParameters
 {
 	const float cameraFixationOffset = 60.0f;		// 注視点のオフセット
 	const float cameraDefaultPitchAngle = 3.7f;		// ニュートラル時のカメラ傾き
-	const float cameraDistance = 104.5f;				// 注視点とカメラの間隔
+	const float cameraDistance = 104.5f;			// 注視点とカメラの間隔
 
 	const float cameraCenterAreaX = 40.0f;			// 画面上のカメラ移動範囲X
 	const float cameraCenterAreaY = 20.0f;			// 画面上のカメラ移動範囲Y

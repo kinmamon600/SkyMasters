@@ -46,6 +46,9 @@ public:
 	// •œŠˆ
 	void Revival();
 
+	// €‚ñ‚Å‚¢‚é‚©‚Ìó‘Ôæ“¾
+	bool GetDead() const;
+
 private:
 	// ƒvƒŒƒCƒ„[”Ô†
 	unsigned short m_playerNum = 1;

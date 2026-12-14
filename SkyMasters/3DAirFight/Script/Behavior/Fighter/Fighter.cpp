@@ -203,6 +203,12 @@ void Fighter::Revival()
 	m_dead = false;
 }
 
+// €‚ñ‚Å‚¢‚é‚©‚Ìó‘Ôæ“¾
+bool Fighter::GetDead() const
+{
+	return m_dead;
+}
+
 // €–Sˆ—
 void Fighter::Die()
 {
