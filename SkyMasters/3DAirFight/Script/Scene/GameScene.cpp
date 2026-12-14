@@ -26,6 +26,8 @@
 #include "Behavior/Fighter/FighterParts.h"
 #include "Component/Sound.h"
 
+#include "Component/Billboard.h"
+
 #include "Behavior/BulletParameters.h"
 
 // 読み込み
@@ -48,7 +50,12 @@ bool GameScene::Load()
 // 初期化
 void GameScene::Initialize()
 {
-    printfDx("Ground: %d\n", m_resource.model.ground);
+    // ビルボードテスト
+    //Actor* testAct = new Actor(p_sceneManager->GetGame());
+    //Billboard* bill = new Billboard(testAct);
+    //bill->SetGrphHandle(m_reticleImgHandle);
+    //bill->SetSize(120.0f);
+    //Transform* billTr = new Transform(testAct);
 
     // プレイヤーの生成
     Actor* p_players[4] = {};
