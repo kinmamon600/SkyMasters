@@ -67,7 +67,7 @@ private:
 	VECTOR m_position = VGet(0.0f, 0.0f, 0.0f);
 
 	// ターゲット座標
-	VECTOR m_target = VGet(0.0f, 0.0f, 1.0f);
+	VECTOR m_target = VGet(0.0f, 0.0f, -1.0f);
 
 	// カメラの上方向
 	VECTOR m_up = VGet(0.0f, 1.0f, 0.0f);

@@ -634,7 +634,7 @@ void SDP::DestroyPhysicalObject(unsigned int id)
 	if (id < 0) { return; }
 
 	PfxRigidBodyWorld* rb_world = &physicsGetWorld();
-	if (rb_world->isRemovedRigidBody(id)) return;
+	if (rb_world->isRemovedRigidBody(id)) { return; }
 
 	--g_totalObjectNumber;
 	rb_world->removeRigidBody(id);

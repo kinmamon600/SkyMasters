@@ -36,8 +36,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	//SetGlobalAmbientLight(GetColorF(0.5f, 0.5f, 0.5f, 1.0f));
 	
 	// ゲーム生成
-	Game* game = new Game();
-	game->Initialize();
+	Game game = {};
+	game.Initialize();
 
 	// 描画範囲設定
 	SetCameraNearFar(10.0f, 110000.0f);
@@ -49,21 +49,20 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		DxLib::ClearDrawScreen();
 		
 		// ゲームの更新
-		if (!game->Update())
+		if (!game.Update())
 		{
 			break;
 		}
 
-		ScreenFlip();					// ダブルバッファで画面表示
-		WaitTimer(Screen::OneFrameTime_ms);// 一定時間待つ
+		ScreenFlip();						// ダブルバッファで画面表示
+		WaitTimer(Screen::OneFrameTime_ms);	// 一定時間待つ
 	}
+
+	// ゲームの実行処理終了
+	game.Terminate();
 
 	// 物理世界の後始末
 	SDP::PhysicsRelease();
-
-	// ゲームの実行処理終了
-	game->Terminate();
-	delete game;
 
 	// ＤＸライブラリの後始末
 	DxLib_End();

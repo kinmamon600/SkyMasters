@@ -12,17 +12,14 @@
 #include "../../Component/Sound.h"
 
 // コンストラクタ
-Cannon::Cannon(Actor* owner, int hp, int atk, int bullet)
-	:EnemyBase(owner, hp, atk) 
+Cannon::Cannon(Actor* owner, int hp, BulletParameters bullet_params)
+	:EnemyBase(owner, hp, bullet_params.damage), m_bulletParams(bullet_params)
 {
 	// 検知判定の生成
 	p_detector = new Actor(owner->GetGame());
 	Transform* tr = owner->GetComponent<Transform>();
 	new Detector(p_detector, tr->GetPosition(), m_detectionRadius, ActorLayer::Player,
 		[this](Actor* p_player) { this->DetectPlayer(p_player); }, this);
-
-	// 弾のモデルハンドルの設定
-	m_bulletModelhandle = bullet;
 
 	// 時間設定
 	m_countStartTime = (float)GetNowCount() / 1000.0f;
@@ -94,7 +91,7 @@ void Cannon::Attack(Actor* target)
 		bullet_tr->SetPosition(my_pos);
 
 		ModelRenderer* bullet_renderer = new ModelRenderer(bullet);
-		bullet_renderer->SetModelHandle(m_bulletModelhandle);
+		bullet_renderer->SetModelHandle(m_bulletParams.modelHandle);
 		bullet_renderer->SetScale(VGet(0.1f, 0.1f, 0.1f));
 
 		bullet_renderer->SetDiffuse(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
@@ -103,7 +100,9 @@ void Cannon::Attack(Actor* target)
 		bullet_renderer->SetAmbient(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
 		bullet_renderer->SetSpecularPower(0.0f);
 
-		new Bullet(bullet, shoot_vec, 0.0f);
+		BulletParameters bullet_params = m_bulletParams;
+		bullet_params.velocity = shoot_vec;
+		new Bullet(bullet, bullet_params);
 
 		Sound* se = m_owner->GetComponent<Sound>();
 		se->PlaySE(SE::Fighter_Shot);

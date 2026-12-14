@@ -39,7 +39,7 @@ public:
 	void TurnFixation();
 
 	// ƒJƒƒ‰‚ğ—h‚ç‚·
-	void ToShake(short power = 60, short step = 2);
+	void ToShake(unsigned short power = 60, unsigned short step = 2);
 
 	// –Ú•W‹–ìŠpİ’è
 	void SetTargetFov(float target);

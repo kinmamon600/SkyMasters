@@ -3,9 +3,12 @@
 
 // ライブラリ・ヘッダ
 #include <memory>
+#include <vector>
 
 #include "Behavior/MonoBehavior.h"
 #include "Behavior/Fighter/FighterController.h"
+
+#include "Behavior/BulletParameters.h"
 
 // 前方宣言
 class FighterData;
@@ -17,13 +20,10 @@ class Fighter : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat);
+	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_grph);
 
 	// デストラクタ
-	~Fighter() {}
-
-	// 初期化
-	void Initialize();
+	~Fighter() override {};
 
 	// 更新
 	void Update() override;
@@ -37,6 +37,18 @@ public:
 	// ステートの設定
 	void SetState(std::unique_ptr<FighterController> state);
 
+	// パーツの追加
+	void AddParts(Actor* parts);
+
+	// 復活座標の設定
+	void SetRevivalPosition(VECTOR pos);
+
+	// 復活
+	void Revival();
+
+	// 死んでいるかの状態取得
+	bool GetDead() const;
+
 private:
 	// プレイヤー番号
 	unsigned short m_playerNum = 1;
@@ -47,6 +59,9 @@ private:
 	// 死んでいるか
 	bool m_dead = false;
 
+	// 復活座標
+	VECTOR m_revivalPosition = VGet(0.0f, 0.0f, 0.0f);
+
 	// 現在のステート
 	std::unique_ptr<FighterController> p_myState = nullptr;
 
@@ -56,12 +71,11 @@ private:
 	// 自身を映すカメラ
 	Actor* p_myCamera;
 
-	// レティクル
-	Actor* p_myReticle1;
-	Actor* p_myReticle2;
-	
-	// 死ぬ
-	void Dead();
+	// 自身のパーツ
+	std::vector<Actor*> p_myParts;
+
+	// 死亡処理
+	void Die();
 };
 
 #endif

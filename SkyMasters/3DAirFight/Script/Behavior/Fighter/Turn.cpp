@@ -7,11 +7,13 @@
 #include "Fighter.h"
 #include "FighterMotor.h"
 #include "FighterCamera.h"
+#include "ReticleController.h"
 #include "Component/Transform.h"
 
 // 処理の開始
 void Turn::Enter(Actor* p_fighter, Actor* p_camera)
 {
+	// コンポーネントの取得
 	FighterMotor* motor = p_fighter->GetComponent<FighterMotor>();
 	FighterCamera* camera = p_camera->GetComponent<FighterCamera>();
 
@@ -23,8 +25,13 @@ void Turn::Enter(Actor* p_fighter, Actor* p_camera)
 // 更新
 void Turn::Update(Actor* p_fighter, Actor* p_camera)
 {
+	// コンポーネントの取得
 	FighterMotor* motor = p_fighter->GetComponent<FighterMotor>();
 	FighterCamera* camera = p_camera->GetComponent<FighterCamera>();
+
+	// レティクルを非表示に
+	ReticleController* reticle_ctrl = p_fighter->GetComponent<ReticleController>();
+	reticle_ctrl->HiddenReticle();
 
 	// ステップに合わせて制御
 	switch (m_step)

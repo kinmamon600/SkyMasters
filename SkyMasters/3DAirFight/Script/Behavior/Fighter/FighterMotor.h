@@ -20,11 +20,14 @@ public:
 	// 更新
 	void Update() override;
 
+	// 初期化(復活時用)
+	void InitMotor();
+
 	// パラメータの取得
 	FighterMoveParameters* GetParameters();
 
 	// マニュアル飛行
-	VECTOR ManualFlight();
+	VECTOR ManualFlight(float input_x, float input_y);
 
 	// 機体姿勢をニュートラルに戻す
 	bool ReturnNeutral();
@@ -34,6 +37,9 @@ public:
 
 	// ロール方向にターン
 	bool RollTurn();
+
+	// きりもみ回転
+	void SpinningDive(short spin_direction);
 
 	// 目標速度設定
 	void SetTargetSpeed(float target);

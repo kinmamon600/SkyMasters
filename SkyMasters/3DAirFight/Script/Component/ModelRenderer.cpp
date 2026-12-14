@@ -25,9 +25,16 @@ void ModelRenderer::Update()
 	}
 }
 
+// スケールの設定
 void ModelRenderer::SetScale(VECTOR scale)
 {
 	m_modelScale = scale;
+}
+
+// 表示切替
+void ModelRenderer::SetIsVisible(bool isVisible)
+{
+	m_isVisible = isVisible;
 }
 
 // 画像の描画
@@ -97,6 +104,12 @@ void ModelRenderer::Draw()
 // モデルハンドルのセット
 void ModelRenderer::SetModelHandle(int handle)
 {
+	// 既存のハンドル消去
+	if (m_modelHandle > -1)
+	{
+		MV1DeleteModel(m_modelHandle);
+	}
+	
 	// ハンドル設定
 	m_modelHandle = MV1DuplicateModel(handle);
 	m_textureHandle = MV1GetTextureGraphHandle(m_modelHandle, 0);

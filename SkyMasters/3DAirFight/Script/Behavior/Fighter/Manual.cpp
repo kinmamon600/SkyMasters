@@ -5,10 +5,12 @@
 
 #include "Actor/Actor.h"
 #include "Manual.h"
+#include "ReticleController.h"
 #include "Turn.h"
 #include "SpinningDive.h"
 #include "Fighter.h"
 #include "FighterMotor.h"
+#include "FighterAttack.h"
 #include "FighterCamera.h"
 #include "Component/Transform.h"
 #include "Component/Input.h"
@@ -22,8 +24,11 @@ void Manual::Enter(Actor* p_fighter, Actor* p_camera)
 // 更新
 void Manual::Update(Actor* p_fighter, Actor* p_camera)
 {
+	// コンポーネントの取得
 	FighterMotor* motor = p_fighter->GetComponent<FighterMotor>();
+	FighterAttack* attack = p_fighter->GetComponent<FighterAttack>();
 	FighterCamera* camera = p_camera->GetComponent<FighterCamera>();
+	ReticleController* reticle_ctrl = p_fighter->GetComponent<ReticleController>();
 
 	// 入力の取得
 	Input* input = p_fighter->GetComponent<Input>();
@@ -37,6 +42,7 @@ void Manual::Update(Actor* p_fighter, Actor* p_camera)
 		// オートマチック制御
 		Fighter* fighter = p_fighter->GetComponent<Fighter>();
 		fighter->SetState(std::make_unique<Turn>());
+		//fighter->SetState(std::make_unique<SpinningDive>());
 	}
 	else if (input->GetButton(Input::Button::R))
 	{
@@ -64,12 +70,18 @@ void Manual::Update(Actor* p_fighter, Actor* p_camera)
 	}
 
 	// マニュアル飛行
-	VECTOR value = motor->ManualFlight();
+	VECTOR value = motor->ManualFlight((float)(input->GetAnalog(Input::LX)), (float)(input->GetAnalog(Input::LY)));
 	camera->Manual(value.x, value.y);
+
+	// レティクル設定
+	reticle_ctrl->DispReticle();
+
+	// 攻撃
+	attack->UpdateAttack();
 }
 
 // 処理の終了
 void Manual::Exit(Actor* p_fighter, Actor* p_camera)
 {
-
+	
 }
