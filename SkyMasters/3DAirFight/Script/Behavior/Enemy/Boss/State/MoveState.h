@@ -5,7 +5,8 @@
 class MoveState : public StateBase
 {
 public:
-	MoveState(MoveStrategyManager* sm) { p_strategyManager = sm; }
+	MoveState(StateManager* state,MoveStrategyManager* strategy) 
+		:StateBase(state){ p_strategyManager = strategy; }
 
 	~MoveState()override{}
 

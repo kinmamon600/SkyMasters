@@ -4,7 +4,7 @@
 class StanState : public StateBase
 {
 public:
-	StanState(){}
+	StanState(StateManager* state):StateBase(state){}
 
 	~StanState()override{}
 

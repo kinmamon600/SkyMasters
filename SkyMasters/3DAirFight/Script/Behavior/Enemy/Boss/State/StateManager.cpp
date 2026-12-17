@@ -1,5 +1,7 @@
 #include"StateManager.h"
 #include"MoveState.h"
+#include"WarpState.h"
+#include"StanState.h"
 
 StateManager::StateManager(Boss* boss) :p_boss(boss)
 {
@@ -33,8 +35,12 @@ void StateManager::ChangeState(StateType newState)
 		p_currentState = std::make_unique<MoveState>(this);
 		break;
 	case StateType::Warp:
+		p_currentState = std::make_unique<WarpState>(this);
 		break;
 	case StateType::Stan:
+		p_currentState = std::make_unique<StanState>(this);
+		break;
+	case StateType::StanWarp:
 		break;
 	case StateType::Dead:
 		break;

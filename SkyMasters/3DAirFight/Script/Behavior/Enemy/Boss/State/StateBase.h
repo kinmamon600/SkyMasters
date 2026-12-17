@@ -4,10 +4,11 @@ class StateManager;
 
 enum class StateType
 {
-	Move,
-	Warp,
-	Stan,
-	Dead,
+	Move,	  // 移動
+	Warp,	  // ワープ
+	Stan,	  // スタン
+	StanWarp, // 初期値にワープ
+	Dead,	  // 死亡
 };
 
 /// <summary>
@@ -16,7 +17,7 @@ enum class StateType
 class StateBase
 {
 public:
-	StateBase(){}
+	StateBase(StateManager* state) { p_stateManager = state; }
 
 	virtual ~StateBase(){}
 
@@ -28,6 +29,7 @@ public:
 
 	// 終了
 	virtual void Terminate() = 0;
-
 protected:
+	// ステート管理クラス
+	StateManager* p_stateManager;
 };

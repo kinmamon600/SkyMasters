@@ -145,6 +145,7 @@
     <ClCompile Include="Script\Behavior\Enemy\Boss\Boss.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\MoveState.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\StanState.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\State\StanWarpState.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\StateManager.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\WarpState.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\CircleMoveStrategy.cpp" />
@@ -228,6 +229,7 @@
     <ClInclude Include="Script\Behavior\Enemy\Boss\Boss.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\State\MoveState.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\State\StanState.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\State\StanWarpState.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\State\StateBase.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\StateDef.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\StateDefine.h" />

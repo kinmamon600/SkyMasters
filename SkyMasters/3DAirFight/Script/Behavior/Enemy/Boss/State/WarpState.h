@@ -1,11 +1,13 @@
 #pragma once
 #include"StateBase.h"
 #include"../Strategey/MoveStrategyManager.h"
+#include"StateManager.h"
+#include"Actor/Actor.h"
 
 class WarpState : public StateBase
 {
 public:
-	WarpState(){}
+	WarpState(StateManager* state) :StateBase(state){ p_fighter = p_strategyManager->GetBoss()->p_fighter; }
 
 	~WarpState(){}
 
@@ -18,6 +20,13 @@ public:
 	// 終了
 	void Terminate()override {}
 private:
+	// ステート管理クラス
+	StateManager* p_stateManager;
+
 	// ストラテジー管理クラス
 	MoveStrategyManager* p_strategyManager;
+
+	std::vector<Actor*> p_fighter;
+
+	VECTOR m_warpPoint;
 };

@@ -16,14 +16,14 @@ public:
 
 	void Update();
 
-	// ゲームの取得
+	// ボスの取得
 	Boss* GetBoss() const;
 
 	// ステートの変更を要請
 	void StateChangeRequest(StateType newState);
 
 private:
-	// ゲーム
+	// ボス
 	Boss* p_boss;
 
 	// 現在のステート
