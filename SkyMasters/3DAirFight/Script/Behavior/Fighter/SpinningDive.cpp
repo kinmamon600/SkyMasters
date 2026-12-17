@@ -16,10 +16,6 @@ void SpinningDive::Enter(Actor* p_fighter, Actor* p_camera)
 	// 速度を最低に
 	FighterMotor* motor = p_fighter->GetComponent<FighterMotor>();
 	motor->SetTargetSpeedMin();
-
-	// レティクル非表示
-	ReticleController* reticle_ctrl = p_fighter->GetComponent<ReticleController>();
-	reticle_ctrl->HiddenReticle();
 }
 
 // 更新
@@ -46,9 +42,13 @@ void SpinningDive::Update(Actor* p_fighter, Actor* p_camera)
 		fighter->SetState(std::make_unique<Manual>());
 	}
 
-	// マニュアル飛行関数を流用してきりもみ回転
+	// きりもみ回転
 	motor->SpinningDive(1);
-	//camera->Manual(value.x, value.y);
+	camera->SpinningDive();
+
+	// レティクル非表示
+	ReticleController* reticle_ctrl = p_fighter->GetComponent<ReticleController>();
+	reticle_ctrl->HiddenReticle();
 }
 
 // 処理の終了

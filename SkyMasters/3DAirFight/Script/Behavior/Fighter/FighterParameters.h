@@ -21,8 +21,9 @@ struct FighterMoveParameters
 	float yawSlopeAngleSpeedMax = 100.0f;	// 傾く角速度の最大値
 	float yawSlopeAngleSpeedMin = 50.0f;	// 傾く角速度の最小値
 
-	float spinningDivePitchAngle = 75.0f;	// きりもみ時のピッチ角
-	float spinningDiveRollVelocity = 1.0f;	// きりもみ時のロール速度
+	float spinningDiveRollAngle = 70.0f;	// きりもみ時のロール角
+	float spinningDiveRollVelocity = 4.0f;	// きりもみ時のロール速度
+	float spinningDivePitchVelocity = 3.0f;	// きりもみ時のピッチ速度
 
 	float maxSpeed = 500.0f;				// 最高速度
 	float defaultSpeed = 300.0f;			// 通常速度

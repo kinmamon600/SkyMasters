@@ -41,8 +41,8 @@ void Manual::Update(Actor* p_fighter, Actor* p_camera)
 
 		// オートマチック制御
 		Fighter* fighter = p_fighter->GetComponent<Fighter>();
-		fighter->SetState(std::make_unique<Turn>());
-		//fighter->SetState(std::make_unique<SpinningDive>());
+		//fighter->SetState(std::make_unique<Turn>());
+		fighter->SetState(std::make_unique<SpinningDive>());
 	}
 	else if (input->GetButton(Input::Button::R))
 	{

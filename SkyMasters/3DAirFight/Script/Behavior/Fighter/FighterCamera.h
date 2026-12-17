@@ -38,6 +38,9 @@ public:
 	// ターン時の注視点制御
 	void TurnFixation();
 
+	// きりもみ時のカメラ
+	void SpinningDive();
+
 	// カメラを揺らす
 	void ToShake(unsigned short power = 60, unsigned short step = 2);
 

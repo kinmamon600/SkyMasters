@@ -263,6 +263,23 @@ void FighterCamera::TurnFixation()
 	camera->SetDispCenter(x, y);
 }
 
+// きりもみ時のカメラ
+void FighterCamera::SpinningDive()
+{
+	// カメラコンポーネントと座標の取得
+	Camera* camera = m_owner->GetComponent<Camera>();
+	VECTOR camera_pos = camera->GetPosition();
+
+	// 自機のコンポーネントの取得
+	Transform* fighter_tr = p_myFighter->GetComponent<Transform>();
+
+	// 自機の座標の取得
+	VECTOR fighter_pos = fighter_tr->GetPosition();
+
+	camera->SetPosition(VGet(camera_pos.x, fighter_pos.y, camera_pos.z));
+	camera->SetTarget(fighter_pos);
+}
+
 // カメラを揺らす
 void FighterCamera::ToShake(unsigned short power, unsigned short step)
 {

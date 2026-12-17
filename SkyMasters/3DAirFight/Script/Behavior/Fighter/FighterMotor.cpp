@@ -401,26 +401,33 @@ void FighterMotor::SpinningDive(short spin_direction)
 
 	// 自機の向きの取得
 	VECTOR forward = pcs->GetDirection(VGet(0.0f, 0.0f, -1.0f));
+	VECTOR right = pcs->GetDirection(VGet(1.0f, 0.0f, 0.0f));
 
 	// 速度設定
-	VECTOR linear_velocity = VScale(forward, m_speed);
+	//VECTOR linear_velocity = VScale(forward, m_speed);
+	VECTOR linear_velocity = VGet(0, 0, 0);
 
-	// 角速度設定 & ヨー時の傾き設定
-	// プレイヤー操作時で無ければ0
-	float pitch = 0.0f;
-	float yaw = 0.0f;
+	//float roll = m_moveParams.spinningDiveRollVelocity;
+	float current_rollangle = 0.0f;
 
-	float current_yawslopeangle = 0.0f;
-	float target_yawslopeangle = 0.0f;
-
-	// ピッチの角速度設定
-	float pitch_dot = VDot(VGet(0.0f, 1.0f, 0.0f), forward);
-	float pitch_target = (1.0f - std::abs(pitch_dot)) * -(m_moveParams.spinningDivePitchAngle / 180.0f * DX_PI);
-	pitch = (pitch_dot - pitch_target) * (90.0f / m_moveParams.spinningDivePitchAngle) * m_moveParams.pitchAngularVelocity;
+	if (m_moveParams.spinningDiveRollAngle > m_yawSlopeAngle)
+	{
+		float spd = ((m_moveParams.spinningDiveRollAngle - m_yawSlopeAngle) / (m_moveParams.spinningDiveRollAngle * 2.0f)) * m_moveParams.spinningDiveRollVelocity;
+		current_rollangle = m_yawSlopeAngle + spd / Screen::FPS;
+		if (current_rollangle > m_moveParams.spinningDiveRollAngle) { current_rollangle = m_moveParams.spinningDiveRollAngle; }
+	}
+	else if (m_moveParams.spinningDiveRollAngle < m_yawSlopeAngle)
+	{
+		float spd = ((m_yawSlopeAngle - m_moveParams.spinningDiveRollAngle) / (m_moveParams.spinningDiveRollAngle * 2.0f)) * m_moveParams.spinningDiveRollVelocity;
+		current_rollangle = m_yawSlopeAngle - spd / Screen::FPS;
+		if (current_rollangle < m_moveParams.spinningDiveRollAngle) { current_rollangle = m_moveParams.spinningDiveRollAngle; }
+	}
+	else
+	{
+		current_rollangle = m_moveParams.spinningDiveRollAngle;
+	}
 
 	// 機体の軸方向設定
-	float yawslopeangle_changeamount = current_yawslopeangle - m_yawSlopeAngle;
-
 	VECTOR axis_z = VScale(forward, -1.0f);
 	VECTOR direction = pcs->GetDirection(VGet(1.0f, 0.0f, 0.0f));
 
@@ -430,15 +437,25 @@ void FighterMotor::SpinningDive(short spin_direction)
 
 	VECTOR axis_x = VAdd(VScale(direction, c), VScale(VCross(axis_z, direction), s));
 
+	direction = pcs->GetDirection(VGet(0.0f, 1.0f, 0.0f));
+	VECTOR axis_y = VGet(0.0f, 1.0f, 0.0f);
+
 	// 角速度設定
-	VECTOR angularvelocity = VGet(axis_x.x * pitch + axis_z.x * yawslopeangle_changeamount,
-		axis_x.y * pitch + axis_z.y * yawslopeangle_changeamount,
-		axis_x.z * pitch + axis_z.z * yawslopeangle_changeamount);
-	m_yawSlopeAngle = current_yawslopeangle;
+	VECTOR control_angularvelocity = VGet(axis_x.x * 0.0f + axis_z.x * m_moveParams.spinningDiveRollVelocity,
+		axis_x.y * 0.0f + axis_z.y * m_moveParams.spinningDiveRollVelocity,
+		axis_x.z * 0.0f + axis_z.z * m_moveParams.spinningDiveRollVelocity);
+
+	float yawslopeangle_changeamount = current_rollangle - m_yawSlopeAngle;
+	VECTOR yawslope_angularvelocity = VGet(axis_z.x * yawslopeangle_changeamount,
+		axis_z.y * yawslopeangle_changeamount,
+		axis_z.z * yawslopeangle_changeamount);
+	m_yawSlopeAngle = current_rollangle;
+
+	VECTOR angular_velocity = VAdd(control_angularvelocity, yawslope_angularvelocity);
 
 	// 速度設定
 	pcs->SetLinerVelocity(linear_velocity);
-	pcs->SetAngularVelocity(angularvelocity);
+	pcs->SetAngularVelocity(angular_velocity);
 }
 
 // 目標速度設定
@@ -451,21 +468,18 @@ void FighterMotor::SetTargetSpeed(float target)
 void FighterMotor::SetTargetSpeedDefault()
 {
 	m_targetSpeed = m_moveParams.defaultSpeed;
-	//printfDx("ターゲット速度 : デフォルト\n");
 }
 
 // 目標速度を最高速度に設定
 void FighterMotor::SetTargetSpeedMax()
 {
 	m_targetSpeed = m_moveParams.maxSpeed;
-	//printfDx("ターゲット速度 : 最高\n");
 }
 
 // 目標速度を最低速度に設定
 void FighterMotor::SetTargetSpeedMin()
 {
 	m_targetSpeed = m_moveParams.minSpeed;
-	//printfDx("ターゲット速度 : 最低\n");
 }
 
 // 速度の取得
