@@ -14,19 +14,23 @@ ModelManager::ModelManager(Game* game)
 GameSceneModel ModelManager::LoadGame() 
 {
     GameSceneModel model;
-    FighterPartsID fpID = p_gameManager->GetFighterPartsID();
 
-    // ボディ
-    std::string bodyModel = "../3DModel/BodyParts" + std::to_string(fpID.bodyID) + ".mv1";
-    model.body = MV1LoadModel(bodyModel.c_str());
+    for (unsigned short i = 0; i < p_gameManager->GetPlayerNum(); ++i)
+    {
+        FighterPartsID fpID = p_gameManager->GetFighterPartsID(i);
 
-    // 翼
-    std::string wingModel = "../3DModel/WingParts" + std::to_string(fpID.wingID) + ".mv1";
-    model.wing = MV1LoadModel(wingModel.c_str());
+        // ボディ
+        std::string bodyModel = "../3DModel/BodyParts" + std::to_string(fpID.bodyID) + ".mv1";
+        model.body[i] = MV1LoadModel(bodyModel.c_str());
 
-    // ディフューザー
-    std::string diffuserModel = "../3DModel/DiffuserParts" + std::to_string(fpID.diffuserID) + ".mv1";
-    model.diff = MV1LoadModel(diffuserModel.c_str());
+        // 翼
+        std::string wingModel = "../3DModel/WingParts" + std::to_string(fpID.wingID) + ".mv1";
+        model.wing[i] = MV1LoadModel(wingModel.c_str());
+
+        // ディフューザー
+        std::string diffuserModel = "../3DModel/DiffuserParts" + std::to_string(fpID.diffuserID) + ".mv1";
+        model.diff[i] = MV1LoadModel(diffuserModel.c_str());
+    }
 
     // スカイボックス
     model.skybox = MV1LoadModel("../3DModel/SkyBox/SkyBox.mv1");
