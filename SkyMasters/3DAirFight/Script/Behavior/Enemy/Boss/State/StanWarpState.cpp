@@ -1,5 +1,6 @@
 #include"StanWarpState.h"
 #include"Component/Transform.h"
+#include"../Boss.h"
 
 void StanWarpState::Initialize()
 {

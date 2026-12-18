@@ -2,7 +2,8 @@
 #include<memory>
 
 #include"MoveStrategy.h"
-#include"../Boss.h"
+
+class Boss;
 
 class MoveStrategyManager
 {

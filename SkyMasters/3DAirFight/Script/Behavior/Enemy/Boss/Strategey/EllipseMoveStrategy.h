@@ -12,13 +12,13 @@ public:
 	~EllipseMoveStrategy()override {}
 
 	 // 初期化
-	 void Initialize() override {};
+	 void Initialize() override;
 
 	 // 更新
-	 void Execute() override {};
+	 void Execute() override;
 
 	 // 終了
-	 void Terminate() override {};
+	 void Terminate() override;
 
 	 // 軌道上の座標を取得
 	 VECTOR GetPositionOnPath(float angle) override;

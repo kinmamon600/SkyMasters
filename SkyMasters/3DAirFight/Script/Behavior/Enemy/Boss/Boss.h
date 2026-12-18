@@ -7,10 +7,8 @@
 class Boss : public EnemyBase
 {
 public:
-	Boss(Actor* owner,int hp,int atk,std::vector<Actor*> fighter):EnemyBase(owner, hp, atk) 
+	Boss(Actor* owner,int hp,int atk,std::vector<Actor*> fighter):EnemyBase(owner, hp, atk), p_fighter(fighter)
 	{
-		p_fighter = fighter;
-
 		m_previousTime = std::chrono::steady_clock::now();
 	}
 
@@ -23,19 +21,28 @@ public:
 	// コライダーがアタッチされている時、接触時に呼ばれる
 	void IsContact(Actor* other) override;
 
-	short GetArmor();
-	void SetArmor(short num);
+	// HPを減らす
+	void HitHp(short num);
 
-	// 確率でステート変更
-	StateType Lottery(short pro, StateType type);
+	short GetArmor();
+	void SetArmor();
+
+	// 被ダメ可能フラグ切り替え
+	void CanDamage(bool flag);
+
+	// ステート管理クラスのゲッター
+	StateManager* GetStateManager();
+
+	// ストラテジー管理クラスのゲッター
+	MoveStrategyManager* GetStrategyManager();
 
 	std::vector<Actor*> p_fighter;
 private:
 	// アーマーの数
 	short m_armor = 3;
 
-	// ワープフラグ
-	bool m_canWarp = true;
+	// 被ダメ可能フラグ
+	bool m_canDamage = false;
 
 	// ステート管理クラス
 	StateManager* p_stateManager;

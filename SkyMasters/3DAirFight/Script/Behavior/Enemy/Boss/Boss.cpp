@@ -1,30 +1,42 @@
 #include"Boss.h"
+#include"../../Bullet.h"
 
 void Boss::Update()
 {
 	auto currentTime = std::chrono::high_resolution_clock::now();
-	float m_deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - m_previousTime).count();
+	m_deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - m_previousTime).count();
 	m_previousTime = currentTime;
 
-	Lottery(60, StateType::Warp);
-	Lottery(90, StateType::Warp);
-	Lottery(120, StateType::Warp);
-	Lottery(150, StateType::Warp);
 
 	p_stateManager->Update();
 }
 
-// 確率でステート変更
-StateType Boss::Lottery(short pro, StateType type)
+// コライダーがアタッチされている時、接触時に呼ばれる
+void Boss::IsContact(Actor* other)
 {
-	if (m_deltaTime == pro && m_canWarp)
+	if (other->GetLayer() == ActorLayer::PlayerBullet)
 	{
-		if (GetRand(100) < 25)
+		if (m_canDamage)
 		{
-			p_stateManager->StateChangeRequest(type);
-			m_canWarp = false;
+			// 敵弾に当たったらダメージ
+			Bullet* bullet = other->GetComponent<Bullet>();
+			if (bullet == nullptr) { return; }
+
+			m_hp -= bullet->GetDamage();
+
+			// ヒットポイントが0になったら死亡処理
+			if (m_hp < 1)
+			{
+				p_stateManager->StateChangeRequest(StateType::Dead);
+			}
 		}
 	}
+}
+
+// HPを減らす
+void Boss::HitHp(short num)
+{
+	m_hp -= num;
 }
 
 short Boss::GetArmor()
@@ -32,7 +44,25 @@ short Boss::GetArmor()
 	return m_armor;
 }
 
-void Boss::SetArmor(short num)
+void Boss::SetArmor()
 {
-	m_armor = num;
+	m_armor -= m_armor;
+}
+
+// 被ダメ可能フラグ切り替え
+void Boss::CanDamage(bool flag)
+{
+	m_canDamage = flag;
+}
+
+// ステート管理クラスのゲッター
+StateManager* Boss::GetStateManager()
+{
+	return p_stateManager;
+}
+
+// ストラテジー管理クラスのゲッター
+MoveStrategyManager* Boss::GetStrategyManager()
+{
+	return p_strategyManager;
 }

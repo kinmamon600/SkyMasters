@@ -1,8 +1,9 @@
 #pragma once
 #include"DxLib.h"
 #include <chrono>
-#include"../../../../World/WorldSettings.h"
-#include"../Boss.h"
+#include"World/WorldSettings.h"
+
+class Boss;
 
 enum class StrategyType
 {

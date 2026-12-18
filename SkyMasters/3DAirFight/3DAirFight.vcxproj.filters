@@ -65,7 +65,6 @@
     <ClCompile Include="Script\Component\Canvas\Canvas.cpp" />
     <ClCompile Include="Script\Component\Canvas\Image.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Boss.cpp" />
-    <ClCompile Include="Script\Behavior\Enemy\Boss\a.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\StateManager.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\MoveStrategyManager.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Strategey\MoveStrategy.cpp" />

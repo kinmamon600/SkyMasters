@@ -1,5 +1,12 @@
 #include"WarpState.h"
 #include"Component/Transform.h"
+#include"../Boss.h"
+
+
+WarpState::WarpState(StateManager* state) :StateBase(state) 
+{ 
+	p_fighter = p_strategyManager->GetBoss()->p_fighter; 
+}
 
 void WarpState::Initialize()
 {

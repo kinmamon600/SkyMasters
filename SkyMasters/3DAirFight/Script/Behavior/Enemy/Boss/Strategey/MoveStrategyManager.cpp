@@ -2,10 +2,11 @@
 #include"CircleMoveStrategy.h"
 #include"EllipseMoveStrategy.h"
 #include"FigureEightMoveStrategy.h"
+#include"../Boss.h"
 
 MoveStrategyManager::MoveStrategyManager(Boss* boss) : p_boss(boss) 
 {
-	p_currentStrategy = std::make_unique<CircleMoveStrategy>();
+	p_currentStrategy = std::make_unique<CircleMoveStrategy>(p_boss);
 	p_currentStrategy->Initialize();
 }
 
@@ -37,13 +38,13 @@ void MoveStrategyManager::ChangeStrategy(StrategyType newStrategy)
 	switch (newStrategy)
 	{
 	case StrategyType::CircleMoveStrategy:
-		p_currentStrategy = std::make_unique<CircleMoveStrategy>();
+		p_currentStrategy = std::make_unique<CircleMoveStrategy>(p_boss);
 		break;
 	case StrategyType::EllipseMoveStrategy:
-		p_currentStrategy = std::make_unique<EllipseMoveStrategy>();
+		p_currentStrategy = std::make_unique<EllipseMoveStrategy>(p_boss);
 		break;
 	case StrategyType::FigureEightMoveStrategy:
-		p_currentStrategy = std::make_unique<FigureEightMoveStrategy>();
+		p_currentStrategy = std::make_unique<FigureEightMoveStrategy>(p_boss);
 		break;
 	}
 

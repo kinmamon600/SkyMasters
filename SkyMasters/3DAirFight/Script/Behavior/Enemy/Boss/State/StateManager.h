@@ -1,6 +1,7 @@
 #pragma once
 #include"StateBase.h"
-#include"../Boss.h"
+
+class Boss;
 
 #include <memory>
 

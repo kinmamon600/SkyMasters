@@ -1,5 +1,6 @@
 #include"EllipseMoveStrategy.h"
-#include"../../../../Component/Transform.h"
+#include"Component/Transform.h"
+#include"../Boss.h"
 #include<cmath>
 
 
@@ -23,9 +24,17 @@ void EllipseMoveStrategy::Execute()
 	float x = m_centerX + m_radiusX * cosf(m_angle);
 	float z = m_centerZ + m_radiusZ * sinf(m_angle);
 
-	// ボスの座標を更新
+	// 進行方向を計算
+	float dirX = -sinf(m_angle) * static_cast<float>(m_direction);
+	float dirZ = cosf(m_angle) * static_cast<float>(m_direction);
+
+	// 進行方向からY軸の回転角を計算
+	float rotationY = atan2f(dirX, dirZ);
+
+	// ボスのTransformを更新
 	Transform* tr = p_boss->GetOwner()->GetComponent<Transform>();
-	tr->SetPosition(VGet(x, m_centerY, z));
+	tr->SetPosition(VGet(x, m_centerY, z));			   // 座標
+	tr->SetRotation(VGet(0.0f, rotationY, 0.0f));      // 回転
 }
 
 // 終了

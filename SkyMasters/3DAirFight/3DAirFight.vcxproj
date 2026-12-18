@@ -141,7 +141,7 @@
     <ClCompile Include="Script\Actor\Actor.cpp" />
     <ClCompile Include="Script\Behavior\Bullet.cpp" />
     <ClCompile Include="Script\Behavior\Detector.cpp" />
-    <ClCompile Include="Script\Behavior\Enemy\Boss\a.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\Armor.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Boss.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\MoveState.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\StanState.cpp" />
@@ -226,6 +226,7 @@
     <ClInclude Include="Script\Behavior\Bullet.h" />
     <ClInclude Include="Script\Behavior\BulletParameters.h" />
     <ClInclude Include="Script\Behavior\Detector.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\Armor.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\Boss.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\State\MoveState.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\State\StanState.h" />
