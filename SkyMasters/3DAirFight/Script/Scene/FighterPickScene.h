@@ -34,7 +34,7 @@ public:
     SceneType Terminate() override;
 
 private:
-    std::unique_ptr<Actor> m_buttonManagerObject;    // ボタンマネージャー
+    std::unique_ptr<Actor> m_buttonManagerObject[4];    // ボタンマネージャー
 
     // 各パーツの画像ハンドル
     std::vector<int> m_bodyImgHandles;

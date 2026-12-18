@@ -66,10 +66,10 @@ void GameScene::Initialize()
     player_bullet_params.acceleration = 200.0f;
     player_bullet_params.maxSpeed = 1100.0f;
 
-    for (unsigned short i = 0; i < 4; ++i)
+    for (unsigned short i = 0; i < p_gameManager->GetPlayerNum(); ++i)
     {
         // ƒp[ƒc‚ÌID‚ÌŽæ“¾
-        FighterPartsID parts_ids = p_gameManager->GetFighterPartsID();
+        FighterPartsID parts_ids = p_gameManager->GetFighterPartsID(i);
 
         p_players[i] = new Actor(p_sceneManager->GetGame());
         MATRIX mat = MGetIdent();
@@ -80,7 +80,7 @@ void GameScene::Initialize()
         FighterAttack* fighter_atk = new FighterAttack(p_players[i], player_bullet_params);
 
         ModelRenderer* body_mr = new ModelRenderer(p_players[i]);
-        body_mr->SetModelHandle(m_resource.model.body);
+        body_mr->SetModelHandle(m_resource.model.body[i]);
         body_mr->AddTextureMask(m_resource.tex.dif);
         body_mr->AddTextureMask(m_resource.tex.canopy);
         body_mr->AddTextureMask(m_resource.tex.emi);
@@ -98,7 +98,7 @@ void GameScene::Initialize()
             new Transform(p_wing_obj);
             FighterParts* p_wing_parts = new FighterParts(p_wing_obj, body_tr, VGet(body_data.position.at(j).x, body_data.position.at(j).y, -body_data.position.at(j).z), body_data.rotation.at(j));
             ModelRenderer* wing_mr = new ModelRenderer(p_wing_obj);
-            wing_mr->SetModelHandle(m_resource.model.wing);
+            wing_mr->SetModelHandle(m_resource.model.wing[i]);
             wing_mr->AddTextureMask(m_resource.tex.dif);
             wing_mr->AddTextureMask(m_resource.tex.canopy);
             wing_mr->AddTextureMask(m_resource.tex.emi);
@@ -113,7 +113,7 @@ void GameScene::Initialize()
                     VGet(diffuser_offset.x, diffuser_offset.y, -diffuser_offset.z), 
                     VAdd(body_data.rotation.at(j), wing_data.rotation.at(k)));
                 ModelRenderer* diffuser_mr = new ModelRenderer(p_diff_obj);
-                diffuser_mr->SetModelHandle(m_resource.model.diff);
+                diffuser_mr->SetModelHandle(m_resource.model.diff[i]);
                 diffuser_mr->AddTextureMask(m_resource.tex.dif);
                 diffuser_mr->AddTextureMask(m_resource.tex.canopy);
                 diffuser_mr->AddTextureMask(m_resource.tex.emi);

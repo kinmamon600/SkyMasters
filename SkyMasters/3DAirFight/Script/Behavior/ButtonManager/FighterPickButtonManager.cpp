@@ -130,20 +130,22 @@ void FighterPickButtonManager::Update()
 		pickParts = (pickParts + partsNum) % partsNum;
 	}
 
-	switch (pickParts)
-	{
-	case Body:
-		tr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 6, 0.0f));
-		break;
-	case Wing:
-		tr->SetPosition(VGet((Screen::Width / 4) * 2, Screen::Height / 6, 0.0f));
-		break;
-	case Diffuser:
-		tr->SetPosition(VGet((Screen::Width / 4) * 3, Screen::Height / 6, 0.0f));
-		break;
-	default:
-		break;
-	}
+	tr->SetPosition(VGet(m_partsPosX[pickParts], m_partsPosY, 0.0f));
+
+	//switch (pickParts)
+	//{
+	//case Body:
+	//	tr->SetPosition(VGet(Screen::Width / 4, m_partsPosY, 0.0f));
+	//	break;
+	//case Wing:
+	//	tr->SetPosition(VGet((Screen::Width / 4) * 2, m_partsPosY, 0.0f));
+	//	break;
+	//case Diffuser:
+	//	tr->SetPosition(VGet((Screen::Width / 4) * 3, m_partsPosY, 0.0f));
+	//	break;
+	//default:
+	//	break;
+	//}
 }
 
 // 選んだ機体だけ表示
@@ -219,4 +221,13 @@ short FighterPickButtonManager::GetWingID()
 short FighterPickButtonManager::GetDiffuserID()
 {
 	return diffuserID;
+}
+
+// 各パーツの座標を設定する
+void FighterPickButtonManager::SetPartsPositions(unsigned short x1, unsigned short x2, unsigned short x3, unsigned short y)
+{
+	m_partsPosX[0] = x1;
+	m_partsPosX[1] = x2;
+	m_partsPosX[2] = x3;
+	m_partsPosY = y;
 }
