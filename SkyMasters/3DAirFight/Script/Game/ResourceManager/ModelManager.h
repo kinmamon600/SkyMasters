@@ -7,14 +7,14 @@
 
 struct GameSceneModel
 {
-	int body;					 // ボディのハンドル
-	int wing;					 // 翼のハンドル
-	int diff;					 // ディフューザーのハンドル
-	int skybox;					 // スカイボックスのハンドル
-	int ground;					 // 地面のハンドル
-	int beam;					 // ビームのハンドル
-	int enemyBullet;			 // 敵の弾のハンドル
-	std::vector<int> enemy;		 // 敵のハンドル
+	int body[4];				// ボディのハンドル
+	int wing[4];				// 翼のハンドル
+	int diff[4];				// ディフューザーのハンドル
+	int skybox;					// スカイボックスのハンドル
+	int ground;					// 地面のハンドル
+	int beam;					// ビームのハンドル
+	int enemyBullet;			// 敵の弾のハンドル
+	std::vector<int> enemy;		// 敵のハンドル
 };
 
 class ModelManager

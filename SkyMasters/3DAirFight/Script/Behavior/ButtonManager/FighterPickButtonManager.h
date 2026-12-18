@@ -39,6 +39,9 @@ public:
 	// diffuserIDを取得する
 	short GetDiffuserID();
 
+	// 各パーツの座標を設定する
+	void SetPartsPositions(unsigned short x1, unsigned short x2, unsigned short x3, unsigned short y);
+
 private:
 	// body.wing.diffの３つ
 	const short partsNum = 3;
@@ -51,6 +54,10 @@ private:
 	const std::vector<int> m_bodyHandles;
 	const std::vector<int> m_wingHandles;
 	const std::vector<int> m_diffuserHandles;
+
+	// 各パーツの画像の座標
+	unsigned short m_partsPosX[3] = {};
+	unsigned short m_partsPosY = 0.0f;
 
 	int bodyID = 0;
 	int wingID = 0;

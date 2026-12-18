@@ -1,13 +1,14 @@
 #include "GameManager.h"
 
-void GameManager::SetFighterPartsID(const FighterPartsID& id)
+// 選んだ機体のIDをセット
+void GameManager::SetFighterPartsID(unsigned short num, const FighterPartsID& id)
 {
-    m_fighterPartsID = id;
+    m_fighterPartsID[num] = id;
 }
 
-FighterPartsID GameManager::GetFighterPartsID() const
+FighterPartsID GameManager::GetFighterPartsID(unsigned short num) const
 {
-    return m_fighterPartsID;
+    return m_fighterPartsID[num];
 }
 
 void GameManager::SetPlayerNum(short num)

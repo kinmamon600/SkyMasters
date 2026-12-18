@@ -10,10 +10,10 @@ public:
 	~GameManager() {}
 
 	// 選んだ機体のIDをセット
-	void SetFighterPartsID(const FighterPartsID& id);
+	void SetFighterPartsID(unsigned short num, const FighterPartsID& id);
 
 	// 選んだ機体のIDをゲット
-	FighterPartsID GetFighterPartsID()const;
+	FighterPartsID GetFighterPartsID(unsigned short num) const;
 
 	// プレイヤーの人数を渡す
 	void SetPlayerNum(short num);
@@ -22,7 +22,7 @@ public:
 	int GetPlayerNum();
 
 private:
-	FighterPartsID m_fighterPartsID;
+	FighterPartsID m_fighterPartsID[4];
 	FighterData m_bodyData;
 	FighterData m_wingData;
 	FighterData m_diffData;

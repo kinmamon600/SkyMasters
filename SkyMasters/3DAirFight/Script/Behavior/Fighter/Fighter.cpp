@@ -8,6 +8,8 @@
 #include "FighterController.h"
 #include "ReticleController.h"
 #include "Manual.h"
+#include "Game/Game.h"
+#include "Game/GameManager.h"
 #include "Actor/Actor.h"
 #include "Screen/Screen.h"
 #include "Component/Transform.h"
@@ -30,15 +32,43 @@ Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_gr
 	FighterMoveParameters move_params = {};
 	FighterCameraParameters camera_params = {};
 
-	// 自身が使用する画面範囲の設定
-	camera_params.dispAreaMin.x = ((m_playerNum - 1) % 2) * Screen::Width / 2;
-	camera_params.dispAreaMax.x = camera_params.dispAreaMin.x + Screen::Width / 2;
+	// 全体プレイヤー人数に合わせて描画領域設定
+	switch (m_owner->GetGame()->GetGameManager()->GetPlayerNum())
+	{
+	case 1:
+		camera_params.dispAreaMin.x = 0.0f;
+		camera_params.dispAreaMax.x = Screen::Width;
 
-	camera_params.dispAreaMin.y = ((m_playerNum - 1) / 2) * Screen::Height / 2;
-	camera_params.dispAreaMax.y = camera_params.dispAreaMin.y + Screen::Height / 2;
+		camera_params.dispAreaMin.y = 0.0f;
+		camera_params.dispAreaMax.y = Screen::Height;
 
-	camera_params.dispCenter.x = camera_params.dispAreaMin.x + Screen::Width / 4;
-	camera_params.dispCenter.y = camera_params.dispAreaMin.y + Screen::Height / 4;
+		camera_params.dispCenter.x = Screen::Width / 2;
+		camera_params.dispCenter.y = Screen::Height / 2;
+		break;
+	case 2:
+		camera_params.dispAreaMin.x = (pl_num - 1) * Screen::Width / 2;
+		camera_params.dispAreaMax.x = camera_params.dispAreaMin.x + Screen::Width / 2;
+
+		camera_params.dispAreaMin.y = 0.0f;
+		camera_params.dispAreaMax.y = Screen::Height;
+
+		camera_params.dispCenter.x = camera_params.dispAreaMin.x + Screen::Width / 4;
+		camera_params.dispCenter.y = Screen::Height / 2;
+		break;
+	case 3:
+	case 4:
+		camera_params.dispAreaMin.x = ((pl_num - 1) % 2) * Screen::Width / 2;
+		camera_params.dispAreaMax.x = camera_params.dispAreaMin.x + Screen::Width / 2;
+
+		camera_params.dispAreaMin.y = ((pl_num - 1) / 2) * Screen::Height / 2;
+		camera_params.dispAreaMax.y = camera_params.dispAreaMin.y + Screen::Height / 2;
+
+		camera_params.dispCenter.x = camera_params.dispAreaMin.x + Screen::Width / 4;
+		camera_params.dispCenter.y = camera_params.dispAreaMin.y + Screen::Height / 4;
+		break;
+	default:
+		break;
+	}
 
 	// コンポーネントのアタッチ
 	Transform* tr = new Transform(owner);

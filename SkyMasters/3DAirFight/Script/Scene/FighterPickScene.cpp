@@ -112,67 +112,123 @@ void FighterPickScene::Initialize()
     std::vector<Actor*>wingObject{ dataNum };
     std::vector<Actor*>diffuserObject{ dataNum };
 
-    // 機体のActorとCompの生成・ハンドルの設定
-    for (short i = 0; i < dataNum; i++)
+    // プレイヤーの数だけ表示設定
+    for (unsigned short i = 0; i < p_gameManager->GetPlayerNum(); ++i)
     {
-        bodyObject[i] = new Actor(p_sceneManager->GetGame());
-        
-        new Image(bodyObject[i],canvas);
-        //UIRenderer* bodyUI = new UIRenderer(bodyObject[i]);
-        //bodyUI->SetGrphHandle(m_bodyHandles[i]);
-        Transform* bodyTr = new Transform(bodyObject[i]);
-        bodyTr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 6, 0.0f));
+        // 機体モデルの座標設定
+        VECTOR model_pos = VGet(100.0f * (float)i, 0.0f, 0.0f);
+
+        // 芥一の生成
+        m_buttonManagerObject[i] = std::make_unique<Actor>(p_sceneManager->GetGame());
+
+        // カメラ
+        Actor* cameraAct = new Actor(p_sceneManager->GetGame());
+        Camera* camera = new Camera(cameraAct);
+        camera->SetPosition(VGet(100.0f * (float)i, 10.0f, 18.0f));
+        camera->SetTarget(model_pos);
+
+        // 自身が使用する画面範囲の設定
+        float cam_minX = 0.0f;
+        float cam_maxX = 0.0f;
+        float cam_minY = 0.0f;
+        float cam_maxY = 0.0f;
+        float cam_centerX = 0.0f;
+        float cam_centerY = 0.0f;
+
+        switch (p_gameManager->GetPlayerNum())
+        {
+        case 1:
+            cam_minX = 0.0f;
+            cam_maxX = Screen::Width;
+
+            cam_minY = 0.0f;
+            cam_maxY = Screen::Height;
+
+            cam_centerX = Screen::Width / 2;
+            cam_centerY = Screen::Height / 2;
+            break;
+        case 2:
+            cam_minX = i * Screen::Width / 2;
+            cam_maxX = cam_minX + Screen::Width / 2;
+
+            cam_minY = 0.0f;
+            cam_maxY = Screen::Height;
+
+            cam_centerX = cam_minX + Screen::Width / 4;
+            cam_centerY = Screen::Height / 2;
+            break;
+        case 3:
+        case 4:
+            cam_minX = (i % 2) * Screen::Width / 2;
+            cam_maxX = cam_minX + Screen::Width / 2;
+
+            cam_minY = (i / 2) * Screen::Height / 2;
+            cam_maxY = cam_minY + Screen::Height / 2;
+
+            cam_centerX = cam_minX + Screen::Width / 4;
+            cam_centerY = cam_minY + Screen::Height / 4;
+            break;
+        default:
+            break;
+        }
+
+        camera->SetDispArea(cam_minX, cam_minY, cam_maxX, cam_maxY);
+        camera->SetDispCenter(cam_centerX, cam_centerY);
+
+        // 画像生成位置の設定
+        float partsOffsetX = (cam_centerX - cam_minX) / 2;
+        float partsPosY = cam_centerY - (cam_centerY - cam_minY) / 2;
+
+        // 機体のActorとCompの生成・ハンドルの設定
+        for (unsigned short j = 0; j < dataNum; j++)
+        {
+            bodyObject[j] = new Actor(p_sceneManager->GetGame());
+
+            new Image(bodyObject[j], canvas);
+            Transform* bodyTr = new Transform(bodyObject[j]);
+            bodyTr->SetPosition(VGet(cam_centerX - partsOffsetX, partsPosY, 0.0f));
+        }
+
+        // 翼のActorとCompの生成・ハンドルの設定
+        for (unsigned short j = 0; j < dataNum; j++)
+        {
+            wingObject[j] = new Actor(p_sceneManager->GetGame());
+
+            new Image(wingObject[j], canvas);
+            Transform* wingTr = new Transform(wingObject[j]);
+            wingTr->SetPosition(VGet(cam_centerX, partsPosY, 0.0f));
+        }
+
+        // ディフューザーのActorとCompの生成・ハンドルの設定
+        for (unsigned short j = 0; j < dataNum; j++)
+        {
+            diffuserObject[j] = new Actor(p_sceneManager->GetGame());
+
+            new Image(diffuserObject[j], canvas);
+            Transform* diffTr = new Transform(diffuserObject[j]);
+            diffTr->SetPosition(VGet(cam_centerX + partsOffsetX, partsPosY, 0.0f));
+        }
+
+        // ボタンマネージャー
+        Input* inComp = new Input(m_buttonManagerObject[i].get());
+        inComp->SetPlayerNum(static_cast<Input::PlayerNum>(i));
+        FighterPickButtonManager* buttonManager = new FighterPickButtonManager(m_buttonManagerObject[i].get(), m_bodyImgHandles, m_wingImgHandles, m_diffuserImgHandles, bodyObject, wingObject, diffuserObject, m_loader, this);
+        buttonManager->SetPartsPositions(cam_centerX - partsOffsetX, cam_centerX, cam_centerX + partsOffsetX, partsPosY);
+        Image* UIComp = new Image(m_buttonManagerObject[i].get(), canvas);
+        UIComp->SetGrphHandle(pickUI);
+        Transform* buttonTr = new Transform(m_buttonManagerObject[i].get());
+        buttonTr->SetPosition(VGet(cam_centerX - partsOffsetX, partsPosY, 0.0f));
+        buttonTr->SetScale(VGet(0.5f, 0.5f, 0.0f));
+        new Sound(m_buttonManagerObject[i].get());
+
+        // 機体表示
+        Actor* showFighter = new Actor(p_sceneManager->GetGame());
+        new ShowFighter(showFighter, buttonManager, &m_loader,
+            &m_bodyModelHandles, &m_wingModelHandles, &m_diffuserModelHandles,
+            m_difTxMask, m_canopyTxMask, m_emiTxMask);
+        Transform* showFighterTr = showFighter->GetComponent<Transform>();
+        showFighterTr->SetPosition(model_pos);
     }
-
-    // 翼のActorとCompの生成・ハンドルの設定
-    for (short i = 0; i < dataNum; i++)
-    {
-        wingObject[i] = new Actor(p_sceneManager->GetGame());
-        
-        new Image(wingObject[i],canvas);
-        //UIRenderer* wingUI = new UIRenderer(wingObject[i]);
-        //wingUI->SetGrphHandle(m_wingHandles[i]);
-        Transform* wingTr = new Transform(wingObject[i]);
-        wingTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 6, 0.0f));
-    }
-
-    // ディフューザーのActorとCompの生成・ハンドルの設定
-    for (short i = 0; i < dataNum; i++)
-    {
-        diffuserObject[i] = new Actor(p_sceneManager->GetGame());
-        
-        new Image(diffuserObject[i],canvas);
-        //UIRenderer* diffUI = new UIRenderer(diffuserObject[i]);
-        //diffUI->SetGrphHandle(m_diffuserHandles[i]);
-        Transform* diffTr = new Transform(diffuserObject[i]);
-        diffTr->SetPosition(VGet((Screen::Width / 4) * 3, Screen::Height / 6, 0.0f));
-    }
-
-    // 芥一の生成
-    m_buttonManagerObject = std::make_unique<Actor>(p_sceneManager->GetGame());
-
-    // カメラ 
-    Actor* cameraAct = new Actor(p_sceneManager->GetGame());
-    Camera* camera = new Camera(cameraAct);
-    camera->SetPosition(VGet(0.0f, 10.0f, 18.0f));
-    camera->SetDispCenter(Screen::Width / 2, Screen::Height * 3 / 5);
-
-    // ボタンマネージャー
-    new Input(m_buttonManagerObject.get());
-    FighterPickButtonManager* buttonManager = new FighterPickButtonManager(m_buttonManagerObject.get(),m_bodyImgHandles, m_wingImgHandles, m_diffuserImgHandles,bodyObject, wingObject, diffuserObject,m_loader, this);
-    Image* UIComp = new Image(m_buttonManagerObject.get(),canvas);
-    UIComp->SetGrphHandle(pickUI);
-    Transform* buttonTr = new Transform(m_buttonManagerObject.get());
-    buttonTr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 6, 0.0f));
-    buttonTr->SetScale(VGet(0.5f, 0.5f, 0.0f));
-    new Sound(m_buttonManagerObject.get());
-    
-    // 機体表示
-    Actor* showFighter = new Actor(p_sceneManager->GetGame());
-    new ShowFighter(showFighter, buttonManager, &m_loader,
-        &m_bodyModelHandles, &m_wingModelHandles, &m_diffuserModelHandles,
-        m_difTxMask, m_canopyTxMask, m_emiTxMask);
-    Transform* showFighterTr = new Transform(showFighter);
 
     // 背景
     Actor* back = new Actor(p_sceneManager->GetGame());
@@ -194,15 +250,17 @@ void FighterPickScene::Execute()
 // 終了
 SceneType FighterPickScene::Terminate()
 {
-    FighterPartsID id;
-
     // 選んだIDをゲームマネージャーに渡す
-    FighterPickButtonManager* fpbm = m_buttonManagerObject->GetComponent<FighterPickButtonManager>();
-    id.bodyID = fpbm->GetBodyID();
-    id.wingID = fpbm->GetWingID();
-    id.diffuserID = fpbm->GetDiffuserID();
+    for (unsigned short i = 0; i < p_gameManager->GetPlayerNum(); ++i)
+    {
+        FighterPartsID id;
+        FighterPickButtonManager* fpbm = m_buttonManagerObject[i]->GetComponent<FighterPickButtonManager>();
+        id.bodyID = fpbm->GetBodyID();
+        id.wingID = fpbm->GetWingID();
+        id.diffuserID = fpbm->GetDiffuserID();
 
-    p_gameManager->SetFighterPartsID(id);
+        p_gameManager->SetFighterPartsID(i, id);
+    }
 
     return SceneType::GameScene;
 }
