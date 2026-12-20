@@ -28,23 +28,70 @@ void SpinningDive::Update(Actor* p_fighter, Actor* p_camera)
 	// 入力の取得
 	Input* input = p_fighter->GetComponent<Input>();
 
-	// エリア判定
-	Transform* fighter_tr = p_fighter->GetComponent<Transform>();
-	VECTOR pos = fighter_tr->GetPosition();
-
-	// エリア判定
-	float area_height10 = WorldSettings::WorldLength * 0.2f;
-
-	// 地面付近
-	if (pos.y < WorldSettings::FloorHeight + area_height10)
+	// ステップに合わせて処理分岐
+	switch (m_step)
 	{
-		Fighter* fighter = p_fighter->GetComponent<Fighter>();
-		fighter->SetState(std::make_unique<Manual>());
-	}
+	case SpinningDiveStep::SetUp:
+	{
+		bool neutral = motor->ReturnNeutral();
+		if (neutral && (motor->GetSpeed() <= motor->GetParameters()->minSpeed))
+		{
+			// ロールによる傾きに遷移
+			m_step = SpinningDiveStep::ToLean;
+			motor->SpinningDiveToLean(1);
+		}
 
-	// きりもみ回転
-	motor->SpinningDive(1);
-	camera->SpinningDive();
+		// カメラ設定
+		camera->TurnSetUp();
+	}
+		break;
+
+	case SpinningDiveStep::ToLean:
+		if (!motor->SpinningDiveToLean(1))
+		{
+			// スピンに遷移
+			m_step = SpinningDiveStep::Spin;
+		}
+		camera->SpinningDive();
+		break;
+
+	case SpinningDiveStep::Spin:
+	{
+		motor->PitchDownSpin();
+
+		// エリア判定
+		Transform* fighter_tr = p_fighter->GetComponent<Transform>();
+		VECTOR pos = fighter_tr->GetPosition();
+
+		// エリア判定
+		float area_height10 = WorldSettings::WorldLength * 0.2f;
+
+		// 地面付近
+		if (pos.y < WorldSettings::FloorHeight + area_height10)
+		{
+			m_step = SpinningDiveStep::Adjust;
+		}
+
+		camera->SpinningDive();
+	}
+		break;
+
+	case SpinningDiveStep::Adjust:
+		
+		if (motor->ReturnNeutral())
+		{
+			// マニュアルに遷移
+			Fighter* fighter = p_fighter->GetComponent<Fighter>();
+			fighter->SetState(std::make_unique<Manual>());
+		}
+
+		// カメラ設定
+		camera->TurnSetUp();
+		break;
+
+	default:
+		break;
+	}
 
 	// レティクル非表示
 	ReticleController* reticle_ctrl = p_fighter->GetComponent<ReticleController>();

@@ -9,28 +9,29 @@
 /// </summary>
 struct FighterMoveParameters
 {
-	float pitchAngularVelocity = 1.2f;		// ピッチ角速度
-	float pitchAngleMax = 25.0f;			// 最大ピッチ角
+	float pitchAngularVelocity = 1.2f;			// ピッチ角速度
+	float pitchAngleMax = 25.0f;				// 最大ピッチ角
 
-	float yawAngularVelocity = 0.7f;		// ヨー角速度
-	float yawSlopeAngleMax = 60.0f;			// ヨーの時どのくらい傾くか
+	float yawAngularVelocity = 0.7f;			// ヨー角速度
+	float yawSlopeAngleMax = 60.0f;				// ヨーの時どのくらい傾くか
 
-	float rollAngularVelocityMax = 8.0f;	// 最大ロール角速度(ターン用)
-	float rollAngularVelocityMin = 0.25f;	// 最小ロール角速度(ターン用)
+	float rollAngularVelocityMax = 8.0f;		// 最大ロール角速度(ターン用)
+	float rollAngularVelocityMin = 0.25f;		// 最小ロール角速度(ターン用)
 
-	float yawSlopeAngleSpeedMax = 100.0f;	// 傾く角速度の最大値
-	float yawSlopeAngleSpeedMin = 50.0f;	// 傾く角速度の最小値
+	float yawSlopeAngleSpeedMax = 100.0f;		// 傾く角速度の最大値
+	float yawSlopeAngleSpeedMin = 50.0f;		// 傾く角速度の最小値
 
-	float spinningDiveRollAngle = 70.0f;	// きりもみ時のロール角
-	float spinningDiveRollVelocity = 4.0f;	// きりもみ時のロール速度
-	float spinningDivePitchVelocity = 3.0f;	// きりもみ時のピッチ速度
+	float spinningDiveRollAngle = 30.0f;		// きりもみ時のロール角
+	float spinningDiveRollVelocity = 300.0f;	// きりもみ時のロール速度
+	float spinningDivePitchVelocity = 400.0f;	// きりもみ時のピッチ速度
+	float spinningDiveDescentSpeed = 90.0f;		// きりもみ時の降下速度
 
-	float maxSpeed = 500.0f;				// 最高速度
-	float defaultSpeed = 300.0f;			// 通常速度
-	float minSpeed = 130.0f;				// 最低速度
+	float maxSpeed = 500.0f;					// 最高速度
+	float defaultSpeed = 300.0f;				// 通常速度
+	float minSpeed = 130.0f;					// 最低速度
 
-	float acceleration = 500.0f;			// 加速度
-	float deceleration = 500.0f;			// 減速度
+	float acceleration = 500.0f;				// 加速度
+	float deceleration = 500.0f;				// 減速度
 };
 
 /// <summary>

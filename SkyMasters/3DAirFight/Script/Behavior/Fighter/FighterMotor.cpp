@@ -393,10 +393,48 @@ bool FighterMotor::RollTurn()
 	return true;
 }
 
-// きりもみ回転
-void FighterMotor::SpinningDive(short spin_direction)
+// きりもみ回転の角度まで傾く
+bool FighterMotor::SpinningDiveToLean(short spin_direction)
 {
 	// 物理コライダーの取得
+	PhysicsCollider* pcs = m_owner->GetComponent<PhysicsCollider>();
+
+	// 自機の向きの取得
+	VECTOR right = pcs->GetDirection(VGet(1.0f, 0.0f, 0.0f));
+
+	float roll_dot = VDot(VGet(0.0f, 1.0f, 0.0f), right);
+	float target_dot = std::cos(m_moveParams.spinningDiveRollAngle * DX_PI / 180.0f);
+
+	// 指定された角度まで傾いていたら処理終了
+	if (((target_dot - std::abs(roll_dot)) / target_dot) <= 0.0f)
+	{
+		//pcs->SetLinerVelocity(VGet(0.0f, 0.0f, 0.0f));
+		//pcs->SetAngularVelocity(VGet(0.0f, 0.0f, 0.0f));
+		return false;
+	}
+
+	VECTOR forward = pcs->GetDirection(VGet(0.0f, 0.0f, -1.0f));
+
+	// 機体の軸方向設定
+	VECTOR axis_z = VScale(forward, -1.0f);
+	
+	//float roll = (m_moveParams.spinningDiveRollVelocity / Screen::FPS) * ((target_dot - std::abs(roll_dot)) / target_dot);
+	float roll = m_moveParams.spinningDiveRollVelocity / Screen::FPS;
+
+	VECTOR angular_velocity = VGet(axis_z.x * roll, axis_z.y * roll, axis_z.z * roll);
+
+	// 速度設定
+	pcs->SetLinerVelocity(VScale(forward, m_speed));
+	pcs->SetAngularVelocity(angular_velocity);
+
+	return true;
+}
+
+// ピッチ方向にスピン
+void FighterMotor::PitchDownSpin()
+{
+	// 物理コライダーの取得
+	Transform* tr = m_owner->GetComponent<Transform>();
 	PhysicsCollider* pcs = m_owner->GetComponent<PhysicsCollider>();
 
 	// 自機の向きの取得
@@ -404,57 +442,12 @@ void FighterMotor::SpinningDive(short spin_direction)
 	VECTOR right = pcs->GetDirection(VGet(1.0f, 0.0f, 0.0f));
 
 	// 速度設定
-	//VECTOR linear_velocity = VScale(forward, m_speed);
-	VECTOR linear_velocity = VGet(0, 0, 0);
+	float pitch = -m_moveParams.spinningDivePitchVelocity / Screen::FPS;
 
-	//float roll = m_moveParams.spinningDiveRollVelocity;
-	float current_rollangle = 0.0f;
+	VECTOR liner_velocity = VAdd(VScale(forward, m_speed), VGet(0.0f, -m_moveParams.spinningDiveDescentSpeed, 0.0f));
+	VECTOR angular_velocity = VGet(right.x * pitch, right.y * pitch, right.z * pitch);
 
-	if (m_moveParams.spinningDiveRollAngle > m_yawSlopeAngle)
-	{
-		float spd = ((m_moveParams.spinningDiveRollAngle - m_yawSlopeAngle) / (m_moveParams.spinningDiveRollAngle * 2.0f)) * m_moveParams.spinningDiveRollVelocity;
-		current_rollangle = m_yawSlopeAngle + spd / Screen::FPS;
-		if (current_rollangle > m_moveParams.spinningDiveRollAngle) { current_rollangle = m_moveParams.spinningDiveRollAngle; }
-	}
-	else if (m_moveParams.spinningDiveRollAngle < m_yawSlopeAngle)
-	{
-		float spd = ((m_yawSlopeAngle - m_moveParams.spinningDiveRollAngle) / (m_moveParams.spinningDiveRollAngle * 2.0f)) * m_moveParams.spinningDiveRollVelocity;
-		current_rollangle = m_yawSlopeAngle - spd / Screen::FPS;
-		if (current_rollangle < m_moveParams.spinningDiveRollAngle) { current_rollangle = m_moveParams.spinningDiveRollAngle; }
-	}
-	else
-	{
-		current_rollangle = m_moveParams.spinningDiveRollAngle;
-	}
-
-	// 機体の軸方向設定
-	VECTOR axis_z = VScale(forward, -1.0f);
-	VECTOR direction = pcs->GetDirection(VGet(1.0f, 0.0f, 0.0f));
-
-	float rad = m_yawSlopeAngle * DX_PI_F / 180.0f;
-	float c = std::cos(rad);
-	float s = std::sin(rad);
-
-	VECTOR axis_x = VAdd(VScale(direction, c), VScale(VCross(axis_z, direction), s));
-
-	direction = pcs->GetDirection(VGet(0.0f, 1.0f, 0.0f));
-	VECTOR axis_y = VGet(0.0f, 1.0f, 0.0f);
-
-	// 角速度設定
-	VECTOR control_angularvelocity = VGet(axis_x.x * 0.0f + axis_z.x * m_moveParams.spinningDiveRollVelocity,
-		axis_x.y * 0.0f + axis_z.y * m_moveParams.spinningDiveRollVelocity,
-		axis_x.z * 0.0f + axis_z.z * m_moveParams.spinningDiveRollVelocity);
-
-	float yawslopeangle_changeamount = current_rollangle - m_yawSlopeAngle;
-	VECTOR yawslope_angularvelocity = VGet(axis_z.x * yawslopeangle_changeamount,
-		axis_z.y * yawslopeangle_changeamount,
-		axis_z.z * yawslopeangle_changeamount);
-	m_yawSlopeAngle = current_rollangle;
-
-	VECTOR angular_velocity = VAdd(control_angularvelocity, yawslope_angularvelocity);
-
-	// 速度設定
-	pcs->SetLinerVelocity(linear_velocity);
+	pcs->SetLinerVelocity(liner_velocity);
 	pcs->SetAngularVelocity(angular_velocity);
 }
 
