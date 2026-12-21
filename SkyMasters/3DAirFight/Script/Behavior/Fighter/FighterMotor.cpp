@@ -451,6 +451,66 @@ void FighterMotor::PitchDownSpin()
 	pcs->SetAngularVelocity(angular_velocity);
 }
 
+// きりもみ終了後の姿勢を整える
+bool FighterMotor::SpinningDiveAdjust(short spin_direction)
+{
+	// 物理コライダーの取得
+	PhysicsCollider* pcs = m_owner->GetComponent<PhysicsCollider>();
+
+	// 自機の向きの取得
+	VECTOR forward = pcs->GetDirection(VGet(0.0f, 0.0f, -1.0f));
+	VECTOR right = pcs->GetDirection(VGet(1.0f, 0.0f, 0.0f));
+
+	//VECTOR reference_right = VNorm(VCross(forward, VGet(0.0f, 1.0f, 0.0f)));
+	//float dot = VDot(right, reference_right);
+
+	float roll_dot = VDot(VGet(0.0f, 1.0f, 0.0f), right);
+	float target_dot = 1.0f;
+	//printfDx("%f\n", roll_dot);
+
+	// 指定された角度まで傾いていたら処理終了
+	if (roll_dot >= 0.0f)
+	{
+		pcs->SetLinerVelocity(VGet(0.0f, 0.0f, 0.0f));
+		pcs->SetAngularVelocity(VGet(0.0f, 0.0f, 0.0f));
+	
+		m_yawSlopeAngle = 0.0f;
+		Transform* tr = m_owner->GetComponent<Transform>();
+		VECTOR rote = tr->GetRotation();
+		tr->SetRotation(CutPitchRoll(rote));
+	
+		return false;
+	}
+
+	// 機体の軸方向設定
+	VECTOR axis_z = VScale(forward, -1.0f);
+
+	//float roll = (m_moveParams.spinningDiveRollVelocity / Screen::FPS) * ((target_dot - std::abs(roll_dot)) / target_dot);
+	float roll = -m_moveParams.spinningDiveRollVelocity / Screen::FPS;
+
+	VECTOR angular_velocity = VGet(axis_z.x * roll, axis_z.y * roll, axis_z.z * roll);
+
+	// 速度設定
+	pcs->SetLinerVelocity(VScale(forward, m_speed));
+	pcs->SetAngularVelocity(angular_velocity);
+
+	// ピッチ・ヨー方向がニュートラルなら処理終了
+	//if (dot <= m_pastTurnDot)
+	//{
+	//	pcs->SetAngularVelocity(VGet(0.0f, 0.0f, 0.0f));
+	//
+	//	m_yawSlopeAngle = 0.0f;
+	//	Transform* tr = m_owner->GetComponent<Transform>();
+	//	VECTOR rote = tr->GetRotation();
+	//	tr->SetRotation(CutPitchRoll(rote));
+	//
+	//	return false;
+	//}
+	//m_pastTurnDot = dot;
+
+	return true;
+}
+
 // 目標速度設定
 void FighterMotor::SetTargetSpeed(float target)
 {

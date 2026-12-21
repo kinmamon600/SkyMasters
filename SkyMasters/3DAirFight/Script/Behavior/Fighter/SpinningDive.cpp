@@ -69,6 +69,8 @@ void SpinningDive::Update(Actor* p_fighter, Actor* p_camera)
 		// 地面付近
 		if (pos.y < WorldSettings::FloorHeight + area_height10)
 		{
+			motor->SetTargetSpeedDefault();
+			motor->SetPastTurnDot(2.0f);
 			m_step = SpinningDiveStep::Adjust;
 		}
 
@@ -78,7 +80,7 @@ void SpinningDive::Update(Actor* p_fighter, Actor* p_camera)
 
 	case SpinningDiveStep::Adjust:
 		
-		if (motor->ReturnNeutral())
+		if (!motor->SpinningDiveAdjust(1))
 		{
 			// マニュアルに遷移
 			Fighter* fighter = p_fighter->GetComponent<Fighter>();
