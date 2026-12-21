@@ -280,6 +280,42 @@ void FighterCamera::SpinningDive()
 	camera->SetTarget(fighter_pos);
 }
 
+// 指定位置まで移動するカメラ
+bool FighterCamera::ChaseCamera()
+{
+	// コンポーネントの取得
+	Camera* my_camera = m_owner->GetComponent<Camera>();
+
+	Transform* fighter_tr = p_myFighter->GetComponent<Transform>();
+	PhysicsCollider* fighter_pc = p_myFighter->GetComponent<PhysicsCollider>();
+
+	// 自機の座標と向きの取得
+	VECTOR fighter_pos = fighter_tr->GetPosition();
+	VECTOR fighter_forward = fighter_pc->GetDirection(VGet(0.0f, 0.0f, -1.0f));
+
+	// 注視点の設定
+	VECTOR fixation_pos = VNorm(VGet(fighter_forward.x, 0, fighter_forward.z));
+	fixation_pos = VAdd(VScale(fixation_pos, m_cameraParams.cameraFixationOffset), fighter_pos);
+	my_camera->SetTarget(fixation_pos);
+
+	// カメラ座標の設定
+	VECTOR camera_pos = VNorm(VGet(-fighter_forward.x, 0, -fighter_forward.z));
+
+	// カメラをロドリゲスの回転公式で自機正面が見えるよう位置調整
+	VECTOR axis = fighter_pc->GetDirection(VGet(1.0f, 0.0f, 0.0f));
+
+	float pitch_angle = 0.0f;
+
+	float rad = -m_cameraParams.cameraDefaultPitchAngle ;
+	float c = std::cos(rad);
+	float s = std::sin(rad);
+	camera_pos = VAdd(VScale(camera_pos, c), VScale(VCross(axis, camera_pos), s));
+
+	my_camera->SetPosition(camera_pos);
+
+	SetMyDispCenter((int)((x_value)*m_cameraParams.cameraCenterAreaX), (int)((y_value)*m_cameraParams.cameraCenterAreaY));
+}
+
 // カメラを揺らす
 void FighterCamera::ToShake(unsigned short power, unsigned short step)
 {
