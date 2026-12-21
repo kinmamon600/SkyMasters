@@ -7,6 +7,7 @@ enum class SceneType
     MenuScene,
     FighterPickScene,
     GameScene,
+    BossScene,
     Exit,
 };
 

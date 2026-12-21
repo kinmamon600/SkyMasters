@@ -51,10 +51,10 @@ protected:
 	Boss* p_boss;
 
 	// 速度
-	float m_speed = 1;
+	float m_speed = 1.0f;
 
 	// 角度
-	float m_angle = 0;
+	float m_angle = 0.0f;
 
 	// 半径
 	float m_radius = 3000.0f;

@@ -10,6 +10,12 @@ struct GameSceneResource
 	GameSceneTexture tex;
 };
 
+struct BossSceneResource
+{
+	BossSceneModel model;
+	BossSceneTexture tex;
+};
+
 class ResourceManager
 {
 public:
@@ -19,6 +25,9 @@ public:
 
 	// ゲームシーンのリソース読み込み
 	GameSceneResource GetGameSceneResource();
+
+	// ボスシーンのリソース読み込み
+	BossSceneResource GetBossSceneResource();
 private:
 	Game* p_game;
 

@@ -74,7 +74,11 @@ private:
 	// ロードアニメーションの管理
 	int m_loadingAngle = 0;
 
+	// ロード中か確認
 	bool m_loadCheck = true;
+
+	// ロードが成功したか
+	bool m_check = false;
 };
 
 #endif

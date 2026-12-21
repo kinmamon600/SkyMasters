@@ -34,12 +34,12 @@
 bool GameScene::Load()
 {
     // CSV読み込み
-    if (!m_enemyLoader.TransformLoad()) return false;
+    if (!m_enemyLoader.TransformLoad(Scene::GameScene)) return false;
     if (!m_fighterLoader.LoadBody()) return false;
     if (!m_fighterLoader.LoadWing()) return false;
     if (!m_fighterLoader.LoadDiffuser()) return false;
 
-    // 各画像の読み込み
+    // 画像の読み込み
     m_reticleImgHandle = LoadGraph("../Sprites/Reticle.png");
 
     m_resource = p_resourceManager->GetGameSceneResource();
@@ -58,7 +58,7 @@ void GameScene::Initialize()
     //Transform* billTr = new Transform(testAct);
 
     // プレイヤーの生成
-    Actor* p_players[4] = {};
+    std::vector<Actor*> p_players(p_gameManager->GetPlayerNum());
 
     BulletParameters player_bullet_params = {};
     player_bullet_params.damage = 25;
@@ -190,7 +190,7 @@ void GameScene::Initialize()
         // 敵の種類ごとに処理を分ける
         switch (m_enemyLoader.m_enemyTransform[i].enemyID)
         {
-        case 0:
+        case 0:  // Tower
         {
             PhysicsCollider* pc = new PhysicsColliderCylinder(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 300, 25, PhysicsCollider::Fixed, 1);
             pc->SetColliderRotate(VGet(0.0f, 0.0f, 90.0f));
@@ -198,7 +198,7 @@ void GameScene::Initialize()
         }
             break;
 
-        case 1:
+        case 1:  // Connon
         {
             enemyModel->SetScale(VGet(0.1f, 0.1f, 0.1f));
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);

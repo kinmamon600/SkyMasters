@@ -81,6 +81,8 @@
     <ClCompile Include="Script\Component\Billboard.cpp" />
     <ClCompile Include="Script\Component\BillboardEffect.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\StanWarpState.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\Armor.cpp" />
+    <ClCompile Include="Script\Scene\BossScene.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -183,5 +185,7 @@
     <ClInclude Include="Script\Component\Billboard.h" />
     <ClInclude Include="Script\Component\BillboardEffect.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\State\StanWarpState.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\Armor.h" />
+    <ClInclude Include="Script\Scene\BossScene.h" />
   </ItemGroup>
 </Project>

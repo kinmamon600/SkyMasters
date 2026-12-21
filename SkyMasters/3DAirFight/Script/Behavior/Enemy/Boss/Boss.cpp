@@ -1,6 +1,15 @@
 #include"Boss.h"
 #include"../../Bullet.h"
 
+Boss::Boss(Actor* owner, int hp, int atk, std::vector<Actor*> fighter) 
+	:EnemyBase(owner, hp, atk), p_fighter(fighter)
+{
+	m_previousTime = std::chrono::steady_clock::now();
+
+	p_strategyManager = new MoveStrategyManager(this);
+	p_stateManager = new StateManager(this);
+}
+
 void Boss::Update()
 {
 	auto currentTime = std::chrono::high_resolution_clock::now();

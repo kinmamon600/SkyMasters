@@ -14,7 +14,7 @@ void CircleMoveStrategy::Initialize()
 void CircleMoveStrategy::Execute()
 {
 	auto currentTime = std::chrono::high_resolution_clock::now();
-	float deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - m_previousTime).count();
+	float deltaTime = std::chrono::duration<float>(currentTime - m_previousTime).count();
 	m_previousTime = currentTime;
 
 	// 角度の更新
@@ -30,6 +30,9 @@ void CircleMoveStrategy::Execute()
 
 	// 進行方向からY軸の回転角を計算
 	float rotationY = atan2f(dirX, dirZ);
+
+	// ラジアンから度数法に変換
+	rotationY = rotationY * 180.0f / DX_PI;
 
 	// ボスのTransformを更新
 	Transform* tr = p_boss->GetOwner()->GetComponent<Transform>();

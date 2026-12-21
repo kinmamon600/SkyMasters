@@ -3,16 +3,20 @@
 #include"EnemyData.h"
 #include<vector>
 
+enum class Scene
+{
+	GameScene,
+	BossScene,
+};
+
 class EnemyLoader : public CSVLoader
 {
 public:
 	EnemyLoader() {};
 
-	bool Load(LoadType type);// override;  //İŒv‚Æ‚µ‚Ä‚æ‚­‚È‚¢‚Ì‚Å¡Œãˆø”‚Íg‚í‚È‚¢‚æ‚¤‚É‚µ‚Ü‚·
-
 	bool StatusLoad();
 
-	bool TransformLoad();
+	bool TransformLoad(Scene type);
 
 	int GetTypeCount();
 	int GetInstanceCount();

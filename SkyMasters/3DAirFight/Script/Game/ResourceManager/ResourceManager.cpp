@@ -16,3 +16,14 @@ GameSceneResource ResourceManager::GetGameSceneResource()
 
 	return resource;
 }
+
+// ボスシーンのリソース読み込み
+BossSceneResource ResourceManager::GetBossSceneResource()
+{
+	BossSceneResource resource;
+
+	resource.model = m_modelMG->LoadBoss();
+	resource.tex = m_texMG->LoadBoss();
+
+	return resource;
+}

@@ -7,10 +7,7 @@
 class Boss : public EnemyBase
 {
 public:
-	Boss(Actor* owner,int hp,int atk,std::vector<Actor*> fighter):EnemyBase(owner, hp, atk), p_fighter(fighter)
-	{
-		m_previousTime = std::chrono::steady_clock::now();
-	}
+	Boss(Actor* owner, int hp, int atk, std::vector<Actor*> fighter);
 
 	// デストラクタ
 	~Boss()override{}

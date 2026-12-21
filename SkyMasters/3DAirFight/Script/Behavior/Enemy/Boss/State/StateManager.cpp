@@ -7,6 +7,7 @@
 
 StateManager::StateManager(Boss* boss) :p_boss(boss)
 {
+	p_currentState = std::make_unique<MoveState>(this, p_boss->GetStrategyManager());
 	p_currentState->Initialize();
 }
 

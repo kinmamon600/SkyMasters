@@ -262,5 +262,5 @@ SceneType FighterPickScene::Terminate()
         p_gameManager->SetFighterPartsID(i, id);
     }
 
-    return SceneType::GameScene;
+    return SceneType::BossScene;
 }

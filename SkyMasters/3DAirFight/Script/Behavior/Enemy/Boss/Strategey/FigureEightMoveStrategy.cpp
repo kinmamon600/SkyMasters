@@ -14,7 +14,7 @@ void FigureEightMoveStrategy::Initialize()
 void FigureEightMoveStrategy::Execute()
 {
 	auto currentTime = std::chrono::high_resolution_clock::now();
-	float deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - m_previousTime).count();
+	float deltaTime = std::chrono::duration<float>(currentTime - m_previousTime).count();
 	m_previousTime = currentTime;
 
 	// 角度の更新

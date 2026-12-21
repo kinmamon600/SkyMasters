@@ -10,7 +10,7 @@ void StanState::Initialize()
 void StanState::Execute()
 {
 	auto currentTime = std::chrono::high_resolution_clock::now();
-	m_deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - m_previousTime).count();
+	m_deltaTime = std::chrono::duration<float>(currentTime - m_previousTime).count();
 	m_previousTime = currentTime;
 
 	// ボス攻撃可能

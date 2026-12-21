@@ -16,7 +16,7 @@ void MoveState::Execute()
 	p_strategyManager->Update();
 
 	auto currentTime = std::chrono::high_resolution_clock::now();
-	m_deltaTime = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - m_previousTime).count();
+	m_deltaTime = std::chrono::duration<float>(currentTime - m_previousTime).count();
 	m_previousTime = currentTime;
 
 	// 一定時間経過でワープの抽選

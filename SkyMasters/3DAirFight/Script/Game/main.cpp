@@ -49,7 +49,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		DxLib::ClearDrawScreen();
 		
 		// ÉQÅ[ÉÄÇÃçXêV
-		if (!game.Update())
+	if (!game.Update())
 		{
 			break;
 		}
