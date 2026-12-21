@@ -16,6 +16,15 @@ public:
 	// デストラクタ
 	~SpinningDive(){}
 
+	// きりもみのステップ
+	enum class SpinningDiveStep
+	{
+		SetUp,
+		ToLean,
+		Spin,
+		Adjust,
+	};
+
 	// 処理の開始
 	void Enter(Actor* p_fighter, Actor* p_camera) override;
 
@@ -26,7 +35,8 @@ public:
 	void Exit(Actor* p_fighter, Actor* p_camera) override;
 
 private:
-
+	// ステップ
+	SpinningDiveStep m_step = SpinningDiveStep::SetUp;
 };
 
 #endif
