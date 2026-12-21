@@ -88,7 +88,7 @@ void SpinningDive::Update(Actor* p_fighter, Actor* p_camera)
 		}
 
 		// ƒJƒƒ‰İ’è
-		camera->TurnSetUp();
+		camera->ChaseCamera();
 		break;
 
 	default:

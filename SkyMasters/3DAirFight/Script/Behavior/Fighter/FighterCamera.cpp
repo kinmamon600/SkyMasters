@@ -102,7 +102,7 @@ float FighterCamera::TurnSetUp()
 
 	// カメラをロドリゲスの回転公式で自機正面が見えるよう位置調整
 	VECTOR axis = fighter_pc->GetDirection(VGet(1.0f, 0.0f, 0.0f));
-	float rad = ((-m_cameraParams.cameraDefaultPitchAngle)) * DX_PI_F / 180.0f;
+	float rad = -m_cameraParams.cameraDefaultPitchAngle * DX_PI_F / 180.0f;
 	float c = std::cos(rad);
 	float s = std::sin(rad);
 	target_pos = VAdd(VScale(target_pos, c), VScale(VCross(axis, target_pos), s));
@@ -196,7 +196,7 @@ void FighterCamera::TurnRoll()
 
 	// カメラをロドリゲスの回転公式で自機正面が見えるよう位置調整
 	VECTOR axis = fighter_pc->GetDirection(VGet(1.0f, 0.0f, 0.0f));
-	float rad = ((-m_cameraParams.cameraDefaultPitchAngle)) * DX_PI_F / 180.0f;
+	float rad = -m_cameraParams.cameraDefaultPitchAngle * DX_PI_F / 180.0f;
 	float c = std::cos(rad);
 	float s = std::sin(rad);
 	target_pos = VAdd(VScale(target_pos, c), VScale(VCross(axis, target_pos), s));
@@ -296,7 +296,6 @@ bool FighterCamera::ChaseCamera()
 	// 注視点の設定
 	VECTOR fixation_pos = VNorm(VGet(fighter_forward.x, 0, fighter_forward.z));
 	fixation_pos = VAdd(VScale(fixation_pos, m_cameraParams.cameraFixationOffset), fighter_pos);
-	my_camera->SetTarget(fixation_pos);
 
 	// カメラ座標の設定
 	VECTOR camera_pos = VNorm(VGet(-fighter_forward.x, 0, -fighter_forward.z));
@@ -306,14 +305,24 @@ bool FighterCamera::ChaseCamera()
 
 	float pitch_angle = 0.0f;
 
-	float rad = -m_cameraParams.cameraDefaultPitchAngle ;
+	float rad = -m_cameraParams.cameraDefaultPitchAngle * DX_PI_F / 180.0f;
 	float c = std::cos(rad);
 	float s = std::sin(rad);
 	camera_pos = VAdd(VScale(camera_pos, c), VScale(VCross(axis, camera_pos), s));
+	camera_pos = VAdd(VScale(camera_pos, m_cameraParams.cameraDistance), fixation_pos);
+
+	VECTOR camera_vec = VScale(VSub(camera_pos, my_camera->GetPosition()), 0.5f);
+	camera_pos = VAdd(camera_pos, camera_vec);
 
 	my_camera->SetPosition(camera_pos);
 
-	SetMyDispCenter((int)((x_value)*m_cameraParams.cameraCenterAreaX), (int)((y_value)*m_cameraParams.cameraCenterAreaY));
+	VECTOR fixation_vec = VScale(VSub(fixation_pos, my_camera->GetTarget()), 0.5f);
+	fixation_pos = VAdd(fixation_pos, fixation_vec);
+	my_camera->SetTarget(fixation_pos);
+
+	SetMyDispCenter(0, 0);
+
+	return false;
 }
 
 // カメラを揺らす

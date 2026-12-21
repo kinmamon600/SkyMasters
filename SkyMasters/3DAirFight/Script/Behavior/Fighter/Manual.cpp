@@ -14,6 +14,7 @@
 #include "FighterCamera.h"
 #include "Component/Transform.h"
 #include "Component/Input.h"
+#include "Input/ControllerInput.h"
 
 // 処理の開始
 void Manual::Enter(Actor* p_fighter, Actor* p_camera)
@@ -39,10 +40,19 @@ void Manual::Update(Actor* p_fighter, Actor* p_camera)
 		// ブレーキ
 		motor->SetTargetSpeedMin();
 
-		// オートマチック制御
-		Fighter* fighter = p_fighter->GetComponent<Fighter>();
-		//fighter->SetState(std::make_unique<Turn>());
-		fighter->SetState(std::make_unique<SpinningDive>());
+		// 押した瞬間に方向入力があればターン・きりもみに遷移
+		if (input->GetButtonDown(Input::Button::L))
+		{
+			Fighter* fighter = p_fighter->GetComponent<Fighter>();
+			if (std::abs(input->GetAnalog(Input::Analog::LY)) > ANALOG_INPUT_MAX / 2.0f)
+			{
+				fighter->SetState(std::make_unique<Turn>());
+			}
+			else if(std::abs(input->GetAnalog(Input::Analog::LX)) > ANALOG_INPUT_MAX / 2.0f)
+			{
+				fighter->SetState(std::make_unique<SpinningDive>());
+			}
+		}
 	}
 	else if (input->GetButton(Input::Button::R))
 	{
