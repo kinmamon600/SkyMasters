@@ -80,9 +80,13 @@
     <ClCompile Include="Script\Behavior\ShowFighter.cpp" />
     <ClCompile Include="Script\Component\Billboard.cpp" />
     <ClCompile Include="Script\Component\BillboardEffect.cpp" />
+<<<<<<< HEAD
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\StanWarpState.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Armor.cpp" />
     <ClCompile Include="Script\Scene\BossScene.cpp" />
+=======
+    <ClCompile Include="Script\Component\MeshCollider.cpp" />
+>>>>>>> main
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -184,8 +188,12 @@
     <ClInclude Include="Script\Behavior\TestMover.h" />
     <ClInclude Include="Script\Component\Billboard.h" />
     <ClInclude Include="Script\Component\BillboardEffect.h" />
+<<<<<<< HEAD
     <ClInclude Include="Script\Behavior\Enemy\Boss\State\StanWarpState.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\Armor.h" />
     <ClInclude Include="Script\Scene\BossScene.h" />
+=======
+    <ClInclude Include="Script\Component\MeshCollider.h" />
+>>>>>>> main
   </ItemGroup>
 </Project>
