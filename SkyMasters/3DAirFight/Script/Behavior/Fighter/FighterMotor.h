@@ -38,8 +38,14 @@ public:
 	// ロール方向にターン
 	bool RollTurn();
 
-	// きりもみ回転
-	void SpinningDive(short spin_direction);
+	// きりもみ回転の角度まで傾く
+	bool SpinningDiveToLean(short spin_direction);
+
+	// ピッチ方向にスピン
+	void PitchDownSpin();
+
+	// きりもみ終了後の姿勢を整える
+	bool SpinningDiveAdjust(short spin_direction);
 
 	// 目標速度設定
 	void SetTargetSpeed(float target);
