@@ -31,6 +31,9 @@ void EllipseMoveStrategy::Execute()
 	// 進行方向からY軸の回転角を計算
 	float rotationY = atan2f(dirX, dirZ);
 
+	// 進行方向と機体の向きを合わせるため角度調整
+	rotationY += 135.0f;
+
 	// ボスのTransformを更新
 	Transform* tr = p_boss->GetOwner()->GetComponent<Transform>();
 	tr->SetPosition(VGet(x, m_centerY, z));			   // 座標

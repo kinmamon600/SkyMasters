@@ -1,0 +1,15 @@
+// ライブラリ・ヘッダ
+#include "BossParts.h"
+#include "Actor/Actor.h"
+#include "Component/Transform.h"
+
+// 更新
+void BossParts::Update()
+{
+	Transform* my_tr = m_owner->GetComponent<Transform>();
+
+	MATRIX body_mat = p_bossTr->GetMatrix();
+	MATRIX my_mat = my_tr->CreateTransformMatrix(m_localPosition, m_localRotate, VGet(1.0f, 1.0f, 1.0f));
+	my_mat = MMult(my_mat, body_mat);
+	my_tr->SetMatrix(my_mat);
+}

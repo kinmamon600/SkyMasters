@@ -51,7 +51,7 @@ protected:
 	Boss* p_boss;
 
 	// 速度
-	float m_speed = 1.0f;
+	float m_speed = 0.1f;
 
 	// 角度
 	float m_angle = 0.0f;

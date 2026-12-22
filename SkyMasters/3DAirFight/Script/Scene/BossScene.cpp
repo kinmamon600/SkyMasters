@@ -8,7 +8,6 @@
 #include "Loader/FighterDataLoader.h"
 
 #include<string>
-#include"DxLib.h"
 
 // コンポーネントたち
 #include "Component/SkyboxRenderer.h"
@@ -28,6 +27,7 @@
 #include "Behavior/BulletParameters.h"
 #include "Behavior/Enemy/Cannon.h"
 #include "Behavior/Enemy/Boss/Boss.h"
+#include "Behavior/Enemy/Boss/BossParts.h";
 
 
 // 読み込み
@@ -89,7 +89,7 @@ void BossScene::Initialize()
             Actor* p_wing_obj = new Actor(p_sceneManager->GetGame());
             fighter->AddParts(p_wing_obj);
             new Transform(p_wing_obj);
-            FighterParts* p_wing_parts = new FighterParts(p_wing_obj, body_tr, VGet(body_data.position.at(j).x, body_data.position.at(j).y, -body_data.position.at(j).z), body_data.rotation.at(j));
+            new FighterParts(p_wing_obj, body_tr, VGet(body_data.position.at(j).x, body_data.position.at(j).y, -body_data.position.at(j).z), body_data.rotation.at(j));
             ModelRenderer* wing_mr = new ModelRenderer(p_wing_obj);
             wing_mr->SetModelHandle(m_resource.model.wing[i]);
             wing_mr->AddTextureMask(m_resource.tex.dif);
@@ -102,7 +102,7 @@ void BossScene::Initialize()
                 fighter->AddParts(p_diff_obj);
                 new Transform(p_diff_obj);
                 VECTOR diffuser_offset = VAdd(body_data.position.at(j), wing_data.position.at(k));
-                FighterParts* p_diff_parts = new FighterParts(p_diff_obj, body_tr,
+                new FighterParts(p_diff_obj, body_tr,
                     VGet(diffuser_offset.x, diffuser_offset.y, -diffuser_offset.z),
                     VAdd(body_data.rotation.at(j), wing_data.rotation.at(k)));
                 ModelRenderer* diffuser_mr = new ModelRenderer(p_diff_obj);
@@ -158,71 +158,111 @@ void BossScene::Initialize()
     Sound* bgmComp = new Sound(bgm);
     bgmComp->PlayBGM(BGM::Tutorial_Battle);
 
+    // ボスの生成
+    for (const auto& data : m_enemyLoader.m_enemyTransform)
+    {
+        // ボスじゃなかったらスキップ
+        if(data.enemyID != 2)continue;
+
+        // アクターの生成
+        m_bossObj = std::make_unique<Actor>(p_sceneManager->GetGame());
+        m_bossObj->SetLayer(ActorLayer::Enemy);
+
+        // Trasformの設定
+        m_bossTr = new Transform(m_bossObj.get());
+        VECTOR pos = data.position;
+        pos.y += WorldSettings::FloorHeight;
+        m_bossTr->SetPosition(pos);
+        m_bossTr->SetRotation(data.rotation);
+
+        // モデルの設定
+        ModelRenderer* model = new ModelRenderer(m_bossObj.get());
+        model->SetModelHandle(m_resource.model.enemy[data.enemyID]);
+        model->AddTextureMask(m_resource.tex.enemyEmi[data.enemyID]);
+        model->AddTextureMask(m_resource.tex.enemyBody[data.enemyID]);
+
+        // その他の設定
+        m_bossTr->SetScale(VGet(100.0f, 100.0f, 100.0f));
+        new Boss(m_bossObj.get(), 1000, 0, p_players);
+    }
+
     // 敵の生成
     int enemyInstanceCount = m_enemyLoader.GetInstanceCount();
     int deadEnemy = 0;
-    for (short i = 0; i < enemyInstanceCount; i++)
+    for (const auto& data : m_enemyLoader.m_enemyTransform)
     {
+        // ボスは別で生成するのでスキップ
+        if (data.enemyID == 2) continue;
+
         // アクターの生成
         Actor* enemy_obj = new Actor(p_sceneManager->GetGame());
         enemy_obj->SetLayer(ActorLayer::Enemy);
 
         // Trasformの設定
         Transform* enemyTr = new Transform(enemy_obj);
-        VECTOR pos = m_enemyLoader.m_enemyTransform[i].position;
+        VECTOR pos = data.position;
         pos.y += WorldSettings::FloorHeight;
-        enemyTr->SetPosition(pos);
-        enemyTr->SetRotation(m_enemyLoader.m_enemyTransform[i].rotation);
+        //enemyTr->SetPosition(pos);
+        //enemyTr->SetRotation(data.rotation);
 
         // モデルの設定
         ModelRenderer* enemyModel = new ModelRenderer(enemy_obj);
-        enemyModel->SetModelHandle(m_resource.model.enemy[m_enemyLoader.m_enemyTransform[i].enemyID]);
-        enemyModel->AddTextureMask(m_resource.tex.enemyBody[m_enemyLoader.m_enemyTransform[i].enemyID]);
-        enemyModel->AddTextureMask(m_resource.tex.enemyEmi[m_enemyLoader.m_enemyTransform[i].enemyID]);
+        enemyModel->SetModelHandle(m_resource.model.enemy[data.enemyID]);
+        enemyModel->AddTextureMask(m_resource.tex.enemyBody[data.enemyID]);
+        enemyModel->AddTextureMask(m_resource.tex.enemyEmi[data.enemyID]);
+
 
         // 敵の種類ごとに処理を分ける
-        switch (m_enemyLoader.m_enemyTransform[i].enemyID)
+        switch (data.enemyID)
         {
         case 1:  // Cannon
-        {
-            /*enemyModel->SetScale(VGet(0.1f, 0.1f, 0.1f));
+            printfDx("Cannon");
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
-            BulletParameters bullet_params = {};
-            bullet_params.modelHandle = m_resource.model.enemyBullet;
-            bullet_params.damage = 20;
-            new Cannon(enemy_obj, 200, bullet_params);
-            new Sound(enemy_obj);*/
-        }
-            break;
-
-        case 2:  // BossBody
-            enemyModel->SetScale(VGet(1.0f, 1.0f, 1.0f));
-            new Boss(enemy_obj, 1000, 0, p_players);
             break;
 
         case 3:  // Armar
+            printfDx("Armar");
+            enemyTr->SetScale(VGet(1000.0f, 1000.0f, 1000.0f));
+            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
             break;
 
         case 4:  // LowerArmar
+            printfDx("LowerArmar");
+            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
             break;
 
         case 5:  // Launcher
+            printfDx("Launcher");
+            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
             break;
 
         case 6:  // DualCannon
+            printfDx("DualCannon");
+            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
             break;
 
-        case 7:  // TripleCannon
+        case 7:  // TripleCannonv
+            printfDx("TripleCannonv");
+            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
             break;
 
         default:
             break;
         }
+
+        // 敵全体の処理
+        enemyTr->SetScale(VGet(100.0f, 100.0f, 100.0f));
     }
 
     // オブザーバの生成
     Actor* observer = new Actor(p_sceneManager->GetGame());
-    new FightObserver(observer, 4, enemyInstanceCount - deadEnemy, this);
+    new FightObserver(observer, p_gameManager->GetPlayerNum(), enemyInstanceCount - deadEnemy, this);
 }
 
 // 更新

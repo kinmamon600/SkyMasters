@@ -143,6 +143,7 @@
     <ClCompile Include="Script\Behavior\Detector.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Armor.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Boss.cpp" />
+    <ClCompile Include="Script\Behavior\Enemy\Boss\BossParts.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\MoveState.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\StanState.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\State\StanWarpState.cpp" />
@@ -230,6 +231,7 @@
     <ClInclude Include="Script\Behavior\Detector.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\Armor.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\Boss.h" />
+    <ClInclude Include="Script\Behavior\Enemy\Boss\BossParts.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\State\MoveState.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\State\StanState.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\State\StanWarpState.h" />

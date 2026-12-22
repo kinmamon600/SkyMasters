@@ -31,6 +31,9 @@ void CircleMoveStrategy::Execute()
 	// 進行方向からY軸の回転角を計算
 	float rotationY = atan2f(dirX, dirZ);
 
+	// 進行方向と機体の向きを合わせるため角度調整
+	rotationY += 135.0f;
+
 	// ラジアンから度数法に変換
 	rotationY = rotationY * 180.0f / DX_PI;
 

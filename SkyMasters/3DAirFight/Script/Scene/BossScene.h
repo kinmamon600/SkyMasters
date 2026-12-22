@@ -9,6 +9,8 @@
 #include "../Loader/FighterDataLoader.h"
 #include "../Loader/FighterPartsID.h"
 
+class Transform;
+
 #include<vector>
 #include <memory>
 
@@ -41,7 +43,12 @@ private:
     // 敵のLoader
     EnemyLoader m_enemyLoader;
 
+    // リソース管理クラス
     BossSceneResource m_resource;
+
+    // ボスのアクター
+    std::unique_ptr<Actor> m_bossObj = nullptr;
+    Transform* m_bossTr = nullptr;
 
     // 画像ハンドル
     int m_reticleImgHandle = -1;    // レティクルの画像ハンドル
