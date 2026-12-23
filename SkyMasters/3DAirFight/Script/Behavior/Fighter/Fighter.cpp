@@ -236,7 +236,8 @@ void Fighter::Revival()
 	SetState(std::make_unique<Manual>());
 
 	// ヒットポイントの設定
-	m_hp = 1000;
+	m_hp = m_hpMax;
+	UpdateHPGauge();
 
 	// 自機制御クラスの初期化
 	FighterMotor* motor = m_owner->GetComponent<FighterMotor>();

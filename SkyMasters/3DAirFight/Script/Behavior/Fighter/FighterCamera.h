@@ -39,7 +39,7 @@ public:
 	void TurnFixation();
 
 	// きりもみ時のカメラ
-	void SpinningDive();
+	void SpinningDive(float correction_value);
 
 	// 指定位置まで移動するカメラ
 	bool ChaseCamera();

@@ -42,7 +42,7 @@ void SpinningDive::Update(Actor* p_fighter, Actor* p_camera)
 		}
 
 		// ƒJƒƒ‰Ý’è
-		camera->TurnSetUp();
+		m_cameraCorrectionY = camera->TurnSetUp();
 	}
 		break;
 
@@ -52,7 +52,7 @@ void SpinningDive::Update(Actor* p_fighter, Actor* p_camera)
 			// ƒXƒsƒ“‚É‘JˆÚ
 			m_step = SpinningDiveStep::Spin;
 		}
-		camera->SpinningDive();
+		camera->SpinningDive(m_cameraCorrectionY);
 		break;
 
 	case SpinningDiveStep::Spin:
@@ -74,7 +74,7 @@ void SpinningDive::Update(Actor* p_fighter, Actor* p_camera)
 			m_step = SpinningDiveStep::Adjust;
 		}
 
-		camera->SpinningDive();
+		camera->SpinningDive(m_cameraCorrectionY);
 	}
 		break;
 

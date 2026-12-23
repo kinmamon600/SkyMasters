@@ -130,8 +130,11 @@ void FighterPickButtonManager::Update()
 		pickParts = (pickParts + partsNum) % partsNum;
 	}
 
-	tr->SetPosition(VGet(m_partsPosX[pickParts], m_partsPosY, 0.0f));
-
+	if (pickParts < partsNum)
+	{
+		tr->SetPosition(VGet(m_partsPosX[pickParts], m_partsPosY, 0.0f));
+	}
+	
 	//switch (pickParts)
 	//{
 	//case Body:
