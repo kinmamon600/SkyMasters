@@ -41,6 +41,7 @@ bool GameScene::Load()
 
     // 各画像の読み込み
     m_reticleImgHandle = LoadGraph("../Sprites/Reticle.png");
+    m_hpGaugeImgHandle = LoadGraph("../Sprites/Bom.png");
 
     m_resource = p_resourceManager->GetGameSceneResource();
 
@@ -53,7 +54,7 @@ void GameScene::Initialize()
     // ビルボードテスト
     //Actor* testAct = new Actor(p_sceneManager->GetGame());
     //Billboard* bill = new Billboard(testAct);
-    //bill->SetGrphHandle(m_reticleImgHandle);
+    //bill->SetGrphHandle(m_hpGaugeImgHandle);
     //bill->SetSize(120.0f);
     //Transform* billTr = new Transform(testAct);
 
@@ -76,7 +77,7 @@ void GameScene::Initialize()
         mat.m[3][0] = (float)(20 * i);
         mat.m[3][1] = WorldSettings::FloorHeight + 150.0f;
         mat.m[3][2] = 0;
-        Fighter* fighter = new Fighter(p_players[i], i + 1, mat, m_reticleImgHandle);
+        Fighter* fighter = new Fighter(p_players[i], i + 1, mat, m_reticleImgHandle, m_hpGaugeImgHandle);
         FighterAttack* fighter_atk = new FighterAttack(p_players[i], player_bullet_params);
 
         ModelRenderer* body_mr = new ModelRenderer(p_players[i]);

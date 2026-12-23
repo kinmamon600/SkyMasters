@@ -22,7 +22,7 @@
 #include "Behavior/Bullet.h"
 
 // コンストラクタ
-Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_grph)
+Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_grph, int hpg_grph)
 	: MonoBehavior(owner), m_playerNum(pl_num)
 {
 	// レイヤー設定
@@ -96,8 +96,8 @@ Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_gr
 	Actor* reticle1 = new Actor(owner->GetGame());
 	Transform* reticle_tr1 = new Transform(reticle1);
 	reticle_tr1->SetScale(VGet(0.1f, 0.1f, 0.1f));
-	SpriteRenderer* reticleRenderer1 = new SpriteRenderer(reticle1);
-	reticleRenderer1->SetGrphHandle(reticle_grph);
+	SpriteRenderer* reticle_renderer1 = new SpriteRenderer(reticle1);
+	reticle_renderer1->SetGrphHandle(reticle_grph);
 
 	Actor* reticle2 = new Actor(owner->GetGame());
 	Transform* reticle_tr2 = new Transform(reticle2);
@@ -106,6 +106,16 @@ Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_gr
 	reticleRenderer2->SetGrphHandle(reticle_grph);
 
 	new ReticleController(owner, reticle1, reticle2, p_myCamera);
+
+	// HPゲージの生成
+	p_hpGauge = new Actor(owner->GetGame());
+	Transform* hpg_tr = new Transform(p_hpGauge);
+	SpriteRenderer* hpg_renderer = new SpriteRenderer(p_hpGauge);
+	hpg_renderer->SetGrphHandle(hpg_grph);
+	int hpg_y = 0;
+	GetGraphSize(hpg_grph, &m_hpGaugeImgWidth, &hpg_y);
+	m_hpGaugeDefaultX = camera_params.dispAreaMin.x + m_hpGaugeImgWidth / 2;
+	hpg_tr->SetPosition(VGet(m_hpGaugeDefaultX, camera_params.dispAreaMax.y - hpg_y / 2, 0.0f));
 
 	// 初期ステートの設定
 	SetState(std::make_unique<Manual>());
@@ -155,6 +165,9 @@ void Fighter::IsContact(Actor* other)
 			Die();
 			return;
 		}
+
+		// HPの減少をゲージに反映
+		UpdateHPGauge();
 
 		// カメラを揺らす
 		FighterCamera* fighter_cam = p_myCamera->GetComponent<FighterCamera>();
@@ -246,6 +259,10 @@ void Fighter::Die()
 	if (m_dead) { return; }
 	m_dead = true;
 
+	// HPの減少
+	m_hp = 0;
+	UpdateHPGauge();
+
 	// 爆発音の再生
 	Sound* sound = m_owner->GetComponent<Sound>();
 	sound->PlaySE(SE::Explosion);
@@ -268,4 +285,14 @@ void Fighter::Die()
 	// 自身の非表示化
 	ModelRenderer* fighter_mr = m_owner->GetComponent<ModelRenderer>();
 	fighter_mr->SetIsVisible(false);
+}
+
+// HPゲージの表示更新
+void Fighter::UpdateHPGauge()
+{
+	Transform* tr = p_hpGauge->GetComponent<Transform>();
+	float ratio = (float)m_hp / (float)m_hpMax;
+	tr->SetScale(VGet(ratio, 1.0f, 0.0f));
+	VECTOR pos = tr->GetPosition();
+	tr->SetPosition(VGet(m_hpGaugeDefaultX - ((float)m_hpGaugeImgWidth * (1.0f - ratio)) / 2.0f, pos.y, 0.0f));
 }
