@@ -22,9 +22,21 @@ void FighterAttack::UpdateAttack()
 	Input* input = m_owner->GetComponent<Input>();
 
 	// ’ÊíUŒ‚
-	if (input->GetButtonDown(Input::Button::ZR))
+	if (input->GetButton(Input::Button::ZR))
 	{
-		NormalAttack();
+		int now_time = GetNowCount();
+
+		if (input->GetButtonDown(Input::Button::ZR))
+		{
+			m_fireTime = now_time;
+			NormalAttack();
+		}
+
+		if (now_time >= m_fireTime + m_firingInterval)
+		{
+			m_fireTime = now_time;
+			NormalAttack();
+		}
 	}
 }
 

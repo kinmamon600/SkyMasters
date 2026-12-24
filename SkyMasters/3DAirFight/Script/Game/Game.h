@@ -70,6 +70,9 @@ public:
     // リソース管理クラスの取得
     ResourceManager* GetResourceManager() const;
 
+    // 全アクターの配列の参照取得
+    std::vector<Actor*>& GetAllActors();
+
 private:
     // シーン管理クラス
     SceneManager* p_sceneManager = nullptr;

@@ -34,6 +34,12 @@ private:
 	// ’Êí’e‚Ìƒpƒ‰ƒ[ƒ^
 	BulletParameters m_normalBulletParams;
 
+	// 1•bŠÔ‚Ì”­ËŠÔŠu(msec)
+	const unsigned int m_firingInterval = 250;
+
+	// ‘O‰ñ”­Ë‚µ‚½‚Æ‚«‚ÌŠÔ(msec)
+	unsigned int m_fireTime = 0;
+
 	// ’ÊíUŒ‚
 	void NormalAttack();
 };
