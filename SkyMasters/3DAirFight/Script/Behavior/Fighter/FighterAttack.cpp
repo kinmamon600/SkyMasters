@@ -12,7 +12,6 @@
 // 銃口座標の追加
 void FighterAttack::AddMuzzle(VECTOR pos)
 {
-	//pos.x *= -1.0f;
 	m_muzzlePositions.push_back(pos);
 }
 
@@ -70,4 +69,8 @@ void FighterAttack::NormalAttack()
 		// 弾ビヘイビアをアタッチ
 		new Bullet(bullet, bullet_params);
 	}
+
+	// 発射SEの再生
+	Sound* sound = m_owner->GetComponent<Sound>();
+	sound->PlaySE(SE::Fighter_Shot);
 }

@@ -62,7 +62,7 @@ void Turn::Update(Actor* p_fighter, Actor* p_camera)
 			m_step = Turn::TurnStep::Roll;
 			motor->SetPastTurnDot(2.0f);
 			motor->RollTurn();
-			//motor->SetTargetSpeedDefault();
+			motor->SetTargetSpeedDefault();
 		}
 
 		// ƒJƒƒ‰İ’è
