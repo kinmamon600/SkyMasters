@@ -53,24 +53,36 @@ void ModelRenderer::Draw()
 	}
 
 	// Transformの取得
-	VECTOR pos = tr->GetPosition();
-	VECTOR rote = tr->GetRotation();
+	//VECTOR pos = tr->GetPosition();
+	//VECTOR rote = tr->GetRotation();
 	VECTOR scale = tr->GetScale();
 
 	// 度数法から弧度法へ変換
-	double angleX = rote.x * DX_PI / 180.0;
-	double angleY = rote.y * DX_PI / 180.0;
-	double angleZ = rote.z * DX_PI / 180.0;
+	//double angleX = rote.x * DX_PI / 180.0;
+	//double angleY = rote.y * DX_PI / 180.0;
+	//double angleZ = rote.z * DX_PI / 180.0;
 
 	// モデルのスケールとトランスフォームのスケールを統合
 	scale.x *= m_modelScale.x;
 	scale.y *= m_modelScale.y;
 	scale.z *= m_modelScale.z;
 
+	// Transformの行列を取得
+	MATRIX mat = tr->GetMatrix();
+
+	// スケールを反映した行列を作成
+	VECTOR pos = tr->GetPosition();
+	VECTOR rot = tr->GetRotation();
+
+	MATRIX finalMat = tr->CreateTransformMatrix(pos,rot,scale);
+
+	// Transformの行列を直接モデルに設定
+	MV1SetMatrix(m_modelHandle, finalMat);
+
 	// モデルの座標・回転・拡縮をセット
-	MV1SetPosition(m_modelHandle, pos);
-	MV1SetRotationXYZ(m_modelHandle, VGet(angleX, angleY, angleZ));
-	MV1SetScale(m_modelHandle, scale);
+	//MV1SetPosition(m_modelHandle, pos);
+	//MV1SetRotationXYZ(m_modelHandle, VGet(angleX, angleY, angleZ));
+	//MV1SetScale(m_modelHandle, scale);
 
 	// テクスチャマスクが無ければ一度描画して処理終了
 	if (m_textureMasks.size() < 1)

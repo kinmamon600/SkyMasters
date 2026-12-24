@@ -177,12 +177,12 @@ void BossScene::Initialize()
 
         // モデルの設定
         ModelRenderer* model = new ModelRenderer(m_bossObj.get());
-        model->SetModelHandle(m_resource.model.enemy[data.enemyID]);
-        model->AddTextureMask(m_resource.tex.enemyEmi[data.enemyID]);
-        model->AddTextureMask(m_resource.tex.enemyBody[data.enemyID]);
+        //model->SetModelHandle(m_resource.model.enemy[data.enemyID]);
+        //model->AddTextureMask(m_resource.tex.enemyEmi[data.enemyID]);
+        //model->AddTextureMask(m_resource.tex.enemyBody[data.enemyID]);
 
         // その他の設定
-        m_bossTr->SetScale(VGet(100.0f, 100.0f, 100.0f));
+        model->SetScale(VGet(1.0f, 1.0f, 1.0f));
         new Boss(m_bossObj.get(), 1000, 0, p_players);
     }
 
@@ -193,6 +193,12 @@ void BossScene::Initialize()
     {
         // ボスは別で生成するのでスキップ
         if (data.enemyID == 2) continue;
+        if (data.enemyID == 1) continue;
+        if (data.enemyID == 3) continue;
+        //if (data.enemyID == 4) continue;
+        if (data.enemyID == 5) continue;
+        if (data.enemyID == 6) continue;
+        if (data.enemyID == 7) continue;
 
         // アクターの生成
         Actor* enemy_obj = new Actor(p_sceneManager->GetGame());
@@ -201,9 +207,9 @@ void BossScene::Initialize()
         // Trasformの設定
         Transform* enemyTr = new Transform(enemy_obj);
         VECTOR pos = data.position;
-        pos.y += WorldSettings::FloorHeight;
-        //enemyTr->SetPosition(pos);
-        //enemyTr->SetRotation(data.rotation);
+        //pos.y += WorldSettings::FloorHeight;
+        enemyTr->SetPosition(pos);
+        enemyTr->SetRotation(data.rotation);
 
         // モデルの設定
         ModelRenderer* enemyModel = new ModelRenderer(enemy_obj);
@@ -211,53 +217,48 @@ void BossScene::Initialize()
         enemyModel->AddTextureMask(m_resource.tex.enemyBody[data.enemyID]);
         enemyModel->AddTextureMask(m_resource.tex.enemyEmi[data.enemyID]);
 
+        // 敵全体の処理
+        enemyModel->SetScale(VGet(1.0f, 1.0f, 1.0f));
+        //enemyModel->SetScale(VGet(100.0f, 100.0f, 100.0f));
 
         // 敵の種類ごとに処理を分ける
         switch (data.enemyID)
         {
         case 1:  // Cannon
-            printfDx("Cannon");
-            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
+            //enemyModel->SetScale(VGet(0.1f, 0.1f, 0.1f));
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation,data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
             break;
 
         case 3:  // Armar
-            printfDx("Armar");
-            enemyTr->SetScale(VGet(1000.0f, 1000.0f, 1000.0f));
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
-            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
             break;
 
         case 4:  // LowerArmar
-            printfDx("LowerArmar");
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
-            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
             break;
 
         case 5:  // Launcher
-            printfDx("Launcher");
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
-            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
             break;
 
         case 6:  // DualCannon
-            printfDx("DualCannon");
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
-            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
             break;
 
         case 7:  // TripleCannonv
-            printfDx("TripleCannonv");
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
-            new BossParts(enemy_obj, m_bossTr, pos, data.rotation);
             break;
 
         default:
             break;
         }
 
-        // 敵全体の処理
-        enemyTr->SetScale(VGet(100.0f, 100.0f, 100.0f));
     }
 
     // オブザーバの生成

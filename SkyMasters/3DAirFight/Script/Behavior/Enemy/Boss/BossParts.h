@@ -14,9 +14,7 @@ class BossParts : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	BossParts(Actor* owner, Transform* tr, VECTOR pos, VECTOR rote)
-		: MonoBehavior(owner), p_bossTr(tr), m_localPosition(pos), m_localRotate(rote) {
-	}
+	BossParts(Actor* owner, Transform* tr, VECTOR pos, VECTOR rote, VECTOR sca);
 
 	// デストラクタ
 	~BossParts() {}
@@ -33,4 +31,7 @@ private:
 
 	// ローカル回転
 	VECTOR m_localRotate;
+
+	// ローカルスケール
+	VECTOR m_localScale;
 };
