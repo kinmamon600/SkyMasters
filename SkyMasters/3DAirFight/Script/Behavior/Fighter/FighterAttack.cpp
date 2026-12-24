@@ -12,7 +12,6 @@
 // 銃口座標の追加
 void FighterAttack::AddMuzzle(VECTOR pos)
 {
-	//pos.x *= -1.0f;
 	m_muzzlePositions.push_back(pos);
 }
 
@@ -23,9 +22,21 @@ void FighterAttack::UpdateAttack()
 	Input* input = m_owner->GetComponent<Input>();
 
 	// 通常攻撃
-	if (input->GetButtonDown(Input::Button::ZR))
+	if (input->GetButton(Input::Button::ZR))
 	{
-		NormalAttack();
+		int now_time = GetNowCount();
+
+		if (input->GetButtonDown(Input::Button::ZR))
+		{
+			m_fireTime = now_time;
+			NormalAttack();
+		}
+
+		if (now_time >= m_fireTime + m_firingInterval)
+		{
+			m_fireTime = now_time;
+			NormalAttack();
+		}
 	}
 }
 
@@ -70,4 +81,8 @@ void FighterAttack::NormalAttack()
 		// 弾ビヘイビアをアタッチ
 		new Bullet(bullet, bullet_params);
 	}
+
+	// 発射SEの再生
+	Sound* sound = m_owner->GetComponent<Sound>();
+	sound->PlaySE(SE::Fighter_Shot);
 }

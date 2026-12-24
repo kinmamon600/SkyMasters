@@ -1,12 +1,12 @@
 // ライブラリ・ヘッダ
 #include "SpinningDive.h"
-#include "World/WorldSettings.h"
-#include "Actor/Actor.h"
 #include "Manual.h"
 #include "ReticleController.h"
 #include "Fighter.h"
 #include "FighterMotor.h"
 #include "FighterCamera.h"
+#include "World/WorldSettings.h"
+#include "Actor/Actor.h"
 #include "Component/Transform.h"
 #include "Component/Input.h"
 
@@ -42,7 +42,7 @@ void SpinningDive::Update(Actor* p_fighter, Actor* p_camera)
 		}
 
 		// カメラ設定
-		camera->TurnSetUp();
+		m_cameraCorrectionY = camera->TurnSetUp();
 	}
 		break;
 
@@ -52,7 +52,7 @@ void SpinningDive::Update(Actor* p_fighter, Actor* p_camera)
 			// スピンに遷移
 			m_step = SpinningDiveStep::Spin;
 		}
-		camera->SpinningDive();
+		camera->SpinningDive(m_cameraCorrectionY);
 		break;
 
 	case SpinningDiveStep::Spin:
@@ -74,7 +74,7 @@ void SpinningDive::Update(Actor* p_fighter, Actor* p_camera)
 			m_step = SpinningDiveStep::Adjust;
 		}
 
-		camera->SpinningDive();
+		camera->SpinningDive(m_cameraCorrectionY);
 	}
 		break;
 

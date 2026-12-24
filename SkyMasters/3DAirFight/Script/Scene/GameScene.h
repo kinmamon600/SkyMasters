@@ -48,4 +48,5 @@ private:
 
     // 画像ハンドル
     int m_reticleImgHandle = -1;    // レティクルの画像ハンドル
+    int m_hpGaugeImgHandle = -1;
 };

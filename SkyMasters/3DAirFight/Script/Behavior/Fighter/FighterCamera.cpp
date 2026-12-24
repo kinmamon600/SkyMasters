@@ -50,14 +50,17 @@ void FighterCamera::Manual(float x_value, float y_value)
 	VECTOR axis = fighter_pc->GetDirection(VGet(1.0f, 0.0f, 0.0f));
 
 	float pitch_angle = 0.0f;
+	float center_y = 0.0f;
 
 	if (y_value < 0)
 	{
 		pitch_angle = m_cameraParams.cameraPitchAngleUp;
+		center_y = m_cameraParams.cameraCenterAreaUp;
 	}
 	else
 	{
 		pitch_angle = m_cameraParams.cameraPitchAngleDown;
+		center_y = m_cameraParams.cameraCenterAreaDown;
 	}
 
 	float rad = ((-m_cameraParams.cameraDefaultPitchAngle * (1.0f - abs(y_value))) + pitch_angle * y_value) * DX_PI_F / 180.0f;
@@ -75,7 +78,7 @@ void FighterCamera::Manual(float x_value, float y_value)
 
 	my_camera->SetPosition(camera_pos);
 
-	SetMyDispCenter((int)((x_value)*m_cameraParams.cameraCenterAreaX), (int)((y_value)*m_cameraParams.cameraCenterAreaY));
+	SetMyDispCenter((int)(x_value * m_cameraParams.cameraCenterAreaX), (int)(y_value * center_y));
 }
 
 // ターン(セットアップ時)のカメラ
@@ -264,7 +267,7 @@ void FighterCamera::TurnFixation()
 }
 
 // きりもみ時のカメラ
-void FighterCamera::SpinningDive()
+void FighterCamera::SpinningDive(float correction_value)
 {
 	// カメラコンポーネントと座標の取得
 	Camera* camera = m_owner->GetComponent<Camera>();
@@ -276,7 +279,7 @@ void FighterCamera::SpinningDive()
 	// 自機の座標の取得
 	VECTOR fighter_pos = fighter_tr->GetPosition();
 
-	camera->SetPosition(VGet(camera_pos.x, fighter_pos.y, camera_pos.z));
+	camera->SetPosition(VGet(camera_pos.x, fighter_pos.y + correction_value, camera_pos.z));
 	camera->SetTarget(fighter_pos);
 }
 
@@ -311,13 +314,16 @@ bool FighterCamera::ChaseCamera()
 	camera_pos = VAdd(VScale(camera_pos, c), VScale(VCross(axis, camera_pos), s));
 	camera_pos = VAdd(VScale(camera_pos, m_cameraParams.cameraDistance), fixation_pos);
 
-	VECTOR camera_vec = VScale(VSub(camera_pos, my_camera->GetPosition()), 0.5f);
-	camera_pos = VAdd(camera_pos, camera_vec);
+	VECTOR camera_vec = VSub(camera_pos, my_camera->GetPosition());
+	camera_vec = VScale(camera_vec, 0.5f);
 
+	camera_pos = VAdd(my_camera->GetPosition(), camera_vec);
 	my_camera->SetPosition(camera_pos);
 
-	VECTOR fixation_vec = VScale(VSub(fixation_pos, my_camera->GetTarget()), 0.5f);
-	fixation_pos = VAdd(fixation_pos, fixation_vec);
+	VECTOR fixation_vec = VSub(fixation_pos, my_camera->GetTarget());
+	fixation_vec = VScale(fixation_vec, 0.5f);
+
+	fixation_pos = VAdd(my_camera->GetTarget(), fixation_vec);
 	my_camera->SetTarget(fixation_pos);
 
 	SetMyDispCenter(0, 0);

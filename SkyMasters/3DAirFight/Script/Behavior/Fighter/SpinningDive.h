@@ -37,6 +37,9 @@ public:
 private:
 	// ステップ
 	SpinningDiveStep m_step = SpinningDiveStep::SetUp;
+
+	// カメラの座標補正値Y
+	float m_cameraCorrectionY = 0.0f;
 };
 
 #endif

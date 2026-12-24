@@ -20,7 +20,7 @@ class Fighter : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_grph);
+	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_grph, int hpg_grph);
 
 	// デストラクタ
 	~Fighter() override {};
@@ -51,10 +51,13 @@ public:
 
 private:
 	// プレイヤー番号
-	unsigned short m_playerNum = 1;
+	unsigned short m_playerNum;
 
 	// ヒットポイント
 	int m_hp = 1000;
+
+	// ヒットポイントの最大値
+	int m_hpMax = 1000;
 
 	// 死んでいるか
 	bool m_dead = false;
@@ -74,8 +77,20 @@ private:
 	// 自身のパーツ
 	std::vector<Actor*> p_myParts;
 
+	// 自身のHPゲージオブジェクト
+	Actor* p_hpGauge;
+
+	// HPゲージのデフォルトX座標
+	unsigned short m_hpGaugeDefaultX;
+
+	// HPゲージ画像の横幅
+	int m_hpGaugeImgWidth;
+
 	// 死亡処理
 	void Die();
+
+	// HPゲージの表示更新
+	void UpdateHPGauge();
 };
 
 #endif

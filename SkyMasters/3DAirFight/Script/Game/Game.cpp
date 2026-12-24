@@ -229,6 +229,12 @@ ResourceManager* Game::GetResourceManager() const
 	return p_resourceManager;
 }
 
+// 全アクターの配列の参照取得
+std::vector<Actor*>& Game::GetAllActors()
+{
+	return p_actors;
+}
+
 // 入力の更新
 // 以降の処理の実行可否を返す
 bool Game::UpdateInput()
