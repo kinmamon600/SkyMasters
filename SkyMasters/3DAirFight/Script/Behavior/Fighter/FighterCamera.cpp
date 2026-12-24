@@ -50,14 +50,17 @@ void FighterCamera::Manual(float x_value, float y_value)
 	VECTOR axis = fighter_pc->GetDirection(VGet(1.0f, 0.0f, 0.0f));
 
 	float pitch_angle = 0.0f;
+	float center_y = 0.0f;
 
 	if (y_value < 0)
 	{
 		pitch_angle = m_cameraParams.cameraPitchAngleUp;
+		center_y = m_cameraParams.cameraCenterAreaUp;
 	}
 	else
 	{
 		pitch_angle = m_cameraParams.cameraPitchAngleDown;
+		center_y = m_cameraParams.cameraCenterAreaDown;
 	}
 
 	float rad = ((-m_cameraParams.cameraDefaultPitchAngle * (1.0f - abs(y_value))) + pitch_angle * y_value) * DX_PI_F / 180.0f;
@@ -75,7 +78,7 @@ void FighterCamera::Manual(float x_value, float y_value)
 
 	my_camera->SetPosition(camera_pos);
 
-	SetMyDispCenter((int)((x_value)*m_cameraParams.cameraCenterAreaX), (int)((y_value)*m_cameraParams.cameraCenterAreaY));
+	SetMyDispCenter((int)(x_value * m_cameraParams.cameraCenterAreaX), (int)(y_value * center_y));
 }
 
 // ターン(セットアップ時)のカメラ

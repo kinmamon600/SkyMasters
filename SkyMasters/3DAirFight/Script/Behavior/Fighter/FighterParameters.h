@@ -39,19 +39,20 @@ struct FighterMoveParameters
 /// </summary>
 struct FighterCameraParameters
 {
-	const float cameraFixationOffset = 60.0f;		// 注視点のオフセット
-	const float cameraDefaultPitchAngle = 3.7f;		// ニュートラル時のカメラ傾き
-	const float cameraDistance = 104.5f;			// 注視点とカメラの間隔
+	const float cameraFixationOffset = 37.0f;		// 注視点のオフセット
+	const float cameraDefaultPitchAngle = 3.0f;		// ニュートラル時のカメラ傾き
+	const float cameraDistance = 85.0f;				// 注視点とカメラの間隔
 
-	const float cameraCenterAreaX = 40.0f;			// 画面上のカメラ移動範囲X
-	const float cameraCenterAreaY = 20.0f;			// 画面上のカメラ移動範囲Y
+	const float cameraCenterAreaX = -50.0f;			// 画面上のカメラ移動範囲X
+	const float cameraCenterAreaUp = -43.0f;		// 画面上のカメラ上方向移動範囲
+	const float cameraCenterAreaDown = -110.0f;		// 画面上のカメラ下方向移動範囲
 
 	const float cameraYawAngle = 10.0f;				// カメラのヨー方向最大角度
-	const float cameraPitchAngleUp = 8.3f;			// カメラのピッチ上方向最大角度
-	const float cameraPitchAngleDown = 5.0f;		// カメラのピッチ下方向最大角度
+	const float cameraPitchAngleUp = 6.0f;			// カメラのピッチ上方向最大角度
+	const float cameraPitchAngleDown = 2.0f;		// カメラのピッチ下方向最大角度
 
-	const float cameraTurnDistanceX = 11.0f;		// X方向の間隔補正値
-	const float cameraTurnDistanceY = 6.0f;			// Y方向の間隔補正値
+	const float cameraTurnDistanceX = 5.8f;			// X方向の間隔補正値
+	const float cameraTurnDistanceY = 3.15f;		// Y方向の間隔補正値
 
 	const float cameraAutomaticSpeed = 300.0f;		// オートマチック制御時のカメラ移動速度
 	const float cameraFixationSpeed = 1.0f;			// オートマチック制御時の注視点移動速度
