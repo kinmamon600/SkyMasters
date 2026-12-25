@@ -40,6 +40,9 @@ public:
 	// パーツの追加
 	void AddParts(Actor* parts);
 
+	// カメラアクターの取得
+	Actor* GetCameraActor() const;
+
 	// 復活座標の設定
 	void SetRevivalPosition(VECTOR pos);
 

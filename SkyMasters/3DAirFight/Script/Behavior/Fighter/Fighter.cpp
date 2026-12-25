@@ -204,6 +204,12 @@ void Fighter::AddParts(Actor* parts)
 	p_myParts.push_back(parts);
 }
 
+// カメラアクターの取得
+Actor* Fighter::GetCameraActor() const
+{
+	return p_myCamera;
+}
+
 // 復活座標の設定
 void Fighter::SetRevivalPosition(VECTOR pos)
 {

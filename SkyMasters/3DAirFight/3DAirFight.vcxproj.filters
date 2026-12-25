@@ -71,6 +71,7 @@
     <ClCompile Include="Script\Component\Billboard.cpp" />
     <ClCompile Include="Script\Component\BillboardEffect.cpp" />
     <ClCompile Include="Script\Component\MeshCollider.cpp" />
+    <ClCompile Include="Script\Behavior\Fighter\LockOnIcon.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -160,5 +161,6 @@
     <ClInclude Include="Script\Component\Billboard.h" />
     <ClInclude Include="Script\Component\BillboardEffect.h" />
     <ClInclude Include="Script\Component\MeshCollider.h" />
+    <ClInclude Include="Script\Behavior\Fighter\LockOnIcon.h" />
   </ItemGroup>
 </Project>

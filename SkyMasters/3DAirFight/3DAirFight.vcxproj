@@ -148,6 +148,7 @@
     <ClCompile Include="Script\Behavior\Fighter\FighterCamera.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\FighterMotor.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\FighterParts.cpp" />
+    <ClCompile Include="Script\Behavior\Fighter\LockOnIcon.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\Manual.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\ReticleController.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\SpinningDive.cpp" />
@@ -224,6 +225,7 @@
     <ClInclude Include="Script\Behavior\Fighter\FighterMotor.h" />
     <ClInclude Include="Script\Behavior\Fighter\FighterParameters.h" />
     <ClInclude Include="Script\Behavior\Fighter\FighterParts.h" />
+    <ClInclude Include="Script\Behavior\Fighter\LockOnIcon.h" />
     <ClInclude Include="Script\Behavior\Fighter\Manual.h" />
     <ClInclude Include="Script\Behavior\Fighter\ReticleController.h" />
     <ClInclude Include="Script\Behavior\Fighter\SpinningDive.h" />
