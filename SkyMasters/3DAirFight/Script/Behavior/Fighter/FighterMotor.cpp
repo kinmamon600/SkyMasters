@@ -359,7 +359,8 @@ bool FighterMotor::RollTurn()
 	// ‹@‘Ì‚ª‚Ð‚Á‚­‚è•Ô‚Á‚Ä‚¢‚½‚È‚çˆ—I—¹
 	if (dot >= m_pastTurnDot)
 	{
-		pcs->SetLinerVelocity(VGet(0.0f, 0.0f, 0.0f));
+		m_speed = m_moveParams.defaultSpeed;
+		pcs->SetLinerVelocity(VScale(forward, m_speed));
 		pcs->SetAngularVelocity(VGet(0.0f, 0.0f, 0.0f));
 
 		m_yawSlopeAngle = 0.0f;
