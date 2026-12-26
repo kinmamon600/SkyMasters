@@ -41,6 +41,7 @@ bool BossScene::Load()
 
     // 画像の読み込み
     m_reticleImgHandle = LoadGraph("../Sprites/Reticle.png");
+    m_hpGaugeImgHandle = LoadGraph("../Sprites/Bom.png");
 
     m_resource = p_resourceManager->GetBossSceneResource();
 
@@ -69,7 +70,7 @@ void BossScene::Initialize()
         mat.m[3][0] = (float)(20 * i);
         mat.m[3][1] = WorldSettings::FloorHeight + 150.0f;
         mat.m[3][2] = 0;
-        Fighter* fighter = new Fighter(p_players[i], i + 1, mat, m_reticleImgHandle);
+        Fighter* fighter = new Fighter(p_players[i], i + 1, mat, m_reticleImgHandle, m_hpGaugeImgHandle);
         FighterAttack* fighter_atk = new FighterAttack(p_players[i], player_bullet_params);
 
         ModelRenderer* body_mr = new ModelRenderer(p_players[i]);
@@ -177,9 +178,9 @@ void BossScene::Initialize()
 
         // モデルの設定
         ModelRenderer* model = new ModelRenderer(m_bossObj.get());
-        //model->SetModelHandle(m_resource.model.enemy[data.enemyID]);
-        //model->AddTextureMask(m_resource.tex.enemyEmi[data.enemyID]);
-        //model->AddTextureMask(m_resource.tex.enemyBody[data.enemyID]);
+        model->SetModelHandle(m_resource.model.enemy[data.enemyID]);
+        model->AddTextureMask(m_resource.tex.enemyEmi[data.enemyID]);
+        model->AddTextureMask(m_resource.tex.enemyBody[data.enemyID]);
 
         // その他の設定
         model->SetScale(VGet(1.0f, 1.0f, 1.0f));
@@ -193,12 +194,12 @@ void BossScene::Initialize()
     {
         // ボスは別で生成するのでスキップ
         if (data.enemyID == 2) continue;
-        if (data.enemyID == 1) continue;
+        /*if (data.enemyID == 1) continue;
         if (data.enemyID == 3) continue;
-        //if (data.enemyID == 4) continue;
+        if (data.enemyID == 4) continue;
         if (data.enemyID == 5) continue;
         if (data.enemyID == 6) continue;
-        if (data.enemyID == 7) continue;
+        if (data.enemyID == 7) continue;*/
 
         // アクターの生成
         Actor* enemy_obj = new Actor(p_sceneManager->GetGame());
@@ -207,9 +208,8 @@ void BossScene::Initialize()
         // Trasformの設定
         Transform* enemyTr = new Transform(enemy_obj);
         VECTOR pos = data.position;
-        //pos.y += WorldSettings::FloorHeight;
-        enemyTr->SetPosition(pos);
-        enemyTr->SetRotation(data.rotation);
+        //enemyTr->SetPosition(pos);
+        //enemyTr->SetRotation(data.rotation);
 
         // モデルの設定
         ModelRenderer* enemyModel = new ModelRenderer(enemy_obj);
@@ -258,7 +258,6 @@ void BossScene::Initialize()
         default:
             break;
         }
-
     }
 
     // オブザーバの生成

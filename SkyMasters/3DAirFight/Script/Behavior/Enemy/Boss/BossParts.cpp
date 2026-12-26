@@ -31,4 +31,12 @@ void BossParts::Update()
 	MATRIX my_mat = my_tr->CreateTransformMatrix(m_localPosition, m_localRotate, m_localScale);
 	my_mat = MMult(my_mat, body_mat);
 	my_tr->SetMatrix(my_mat);
+
+    VECTOR position = my_tr->GetPosition();
+
+    printfDx("Local X:%f Y:%f Z:%f\n",
+        m_localPosition.x, m_localPosition.y, m_localPosition.z);
+
+    printfDx("World X:%f Y:%f Z:%f\n",
+        position.x, position.y, position.z);
 }
