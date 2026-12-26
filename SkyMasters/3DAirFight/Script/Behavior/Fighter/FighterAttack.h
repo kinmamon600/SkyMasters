@@ -16,7 +16,7 @@ class FighterAttack : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	FighterAttack(Actor* owner, BulletParameters normal_bp) : MonoBehavior(owner), m_normalBulletParams(normal_bp){}
+	FighterAttack(Actor* owner, Actor* cam_act, BulletParameters normal_bp, int lock_handle);
 
 	// デストラクタ
 	~FighterAttack() override {}
@@ -28,6 +28,16 @@ public:
 	void UpdateAttack();
 	
 private:
+	// ロックオンしている敵
+	struct LockedOnEnemy
+	{
+		Actor* actor = nullptr;	// アクター
+		bool isFound = false;	// 見つかったか
+	};
+
+	// カメラのアクター
+	Actor* p_cameraActor;
+
 	// 銃口位置
 	std::vector<VECTOR> m_muzzlePositions;
 
@@ -40,8 +50,23 @@ private:
 	// 前回発射したときの時間(msec)
 	unsigned int m_fireTime = 0;
 
+	// ロックオンアイコンのアクター
+	Actor* p_lockOnIcon;
+
+	// ロックオンしている敵の配列
+	std::vector<LockedOnEnemy> m_lockedOnEnemies;
+
+	// ロックオン可能範囲スケール
+	float m_lockOnAreaScale = 0.6f;
+
 	// 通常攻撃
 	void NormalAttack();
+
+	// ロックオン
+	void LockOn();
+
+	// ロックオンアイコンの更新
+	void UpdateLockOnIcon();
 };
 
 #endif

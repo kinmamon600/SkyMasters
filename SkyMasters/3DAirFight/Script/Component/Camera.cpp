@@ -53,6 +53,15 @@ void Camera::SetUp(const VECTOR& pos)
 	m_up = pos;
 }
 
+// •`‰æ”ÍˆÍæ“¾
+void Camera::GetDispArea(unsigned int* min_x, unsigned int* min_y, unsigned int* max_x, unsigned int* max_y)
+{
+	*min_x = m_dispArea_minX;
+	*min_y = m_dispArea_minY;
+	*max_x = m_dispArea_maxX;
+	*max_y = m_dispArea_maxY;
+}
+
 // •`‰æ”ÍˆÍİ’è
 void Camera::SetDispArea(unsigned int min_x, unsigned int min_y, unsigned int max_x, unsigned int max_y)
 {

@@ -78,7 +78,7 @@ void GameScene::Initialize()
         mat.m[3][1] = WorldSettings::FloorHeight + 150.0f;
         mat.m[3][2] = 0;
         Fighter* fighter = new Fighter(p_players[i], i + 1, mat, m_reticleImgHandle, m_hpGaugeImgHandle);
-        FighterAttack* fighter_atk = new FighterAttack(p_players[i], player_bullet_params);
+        FighterAttack* fighter_atk = new FighterAttack(p_players[i], fighter->GetCameraActor(), player_bullet_params, m_reticleImgHandle);
 
         ModelRenderer* body_mr = new ModelRenderer(p_players[i]);
         body_mr->SetModelHandle(m_resource.model.body[i]);

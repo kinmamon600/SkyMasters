@@ -1,6 +1,7 @@
 // ライブラリ・ヘッダ
-#include "World/WorldSettings.h"
+#include <cmath>
 
+#include "World/WorldSettings.h"
 #include "Actor/Actor.h"
 #include "Turn.h"
 #include "Manual.h"
@@ -70,7 +71,14 @@ void Turn::Update(Actor* p_fighter, Actor* p_camera)
 		break;
 
 	case Turn::TurnStep::Roll:
-		if (!motor->RollTurn())
+	{
+		// エリア判定
+		Transform* fighter_tr = p_fighter->GetComponent<Transform>();
+		VECTOR pos = fighter_tr->GetPosition();
+
+		float xz_size = std::sqrt(pos.x * pos.x + pos.z * pos.z);
+
+		if (!motor->RollTurn() && xz_size < WorldSettings::WorldRadius * 0.9f)
 		{
 			Fighter* fighter = p_fighter->GetComponent<Fighter>();
 			fighter->SetState(std::make_unique<Manual>());
@@ -78,6 +86,7 @@ void Turn::Update(Actor* p_fighter, Actor* p_camera)
 
 		// カメラ設定
 		camera->TurnRoll();
+	}
 		break;
 
 	default:
