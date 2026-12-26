@@ -144,15 +144,13 @@ void FighterAttack::LockOn()
 	Camera* my_cam = p_cameraActor->GetComponent<Camera>();
 
 	// ƒƒbƒNƒIƒ“”ÍˆÍ‚ÌŽZo
-	//unsigned int cen_x = 0, cen_y = 0;
-	unsigned int min_x = 0, min_y = 0, max_x = 0, max_y = 0;
-	//my_cam->GetDispCenter(&cen_x, &cen_y);
-	my_cam->GetDispArea(&min_x, &min_y, &max_x, &max_y);
+	unsigned int disp_min_x = 0, disp_min_y = 0, disp_max_x = 0, disp_max_y = 0;
+	my_cam->GetDispArea(&disp_min_x, &disp_min_y, &disp_max_x, &disp_max_y);
 
-	unsigned int area_min_x = min_x + (unsigned int)(((float)(max_x - min_x) * (1.0f - m_lockOnAreaScale)) / 2.0f);
-	unsigned int area_max_x = area_min_x + (unsigned int)((float)(max_x - min_x) * m_lockOnAreaScale);
-	unsigned int area_min_y = min_y + (unsigned int)(((float)(max_y - min_y) * (1.0f - m_lockOnAreaScale)) / 2.0f);
-	unsigned int area_max_y = area_min_y + (unsigned int)((float)(max_y - min_y) * m_lockOnAreaScale);
+	unsigned int area_min_x = disp_min_x + (unsigned int)(((float)(disp_max_x - disp_min_x) * (1.0f - m_lockOnAreaScale)) / 2.0f);
+	unsigned int area_max_x = area_min_x + (unsigned int)((float)(disp_max_x - disp_min_x) * m_lockOnAreaScale);
+	unsigned int area_min_y = disp_min_y + (unsigned int)(((float)(disp_max_y - disp_min_y) * (1.0f - m_lockOnAreaScale)) / 2.0f);
+	unsigned int area_max_y = area_min_y + (unsigned int)((float)(disp_max_y - disp_min_y) * m_lockOnAreaScale);
 
 	// “Á’è”ÍˆÍ“à‚Ì“G‚ð”»•Ê‚µ‚Ä”z—ñ‚ÉŠi”[
 	for (auto act : actors)
@@ -167,6 +165,16 @@ void FighterAttack::LockOn()
 		// “GÀ•W‚ÌŽæ“¾
 		VECTOR enemy_pos = enemy_tr->GetPosition();
 
+		// ƒŒƒC‚É‚æ‚Á‚Ä•Ç— ”»’è
+		Actor* ray_act = RayCast(enemy_pos, VSub(my_pos, enemy_pos));
+		if (ray_act != nullptr)
+		{
+			if ((ray_act->GetLayer() == ActorLayer::Enemy) || (ray_act->GetLayer() == ActorLayer::Terrain))
+			{
+				continue;
+			}
+		}
+		
 		// ‰æ–ÊãÀ•W‚ÌŽæ“¾
 		VECTOR disp_pos = my_cam->ConvPos2Disp(enemy_pos);
 
