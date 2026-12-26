@@ -71,7 +71,7 @@ void BossScene::Initialize()
         mat.m[3][1] = WorldSettings::FloorHeight + 150.0f;
         mat.m[3][2] = 0;
         Fighter* fighter = new Fighter(p_players[i], i + 1, mat, m_reticleImgHandle, m_hpGaugeImgHandle);
-        FighterAttack* fighter_atk = new FighterAttack(p_players[i], player_bullet_params);
+        FighterAttack* fighter_atk = new FighterAttack(p_players[i], fighter->GetCameraActor(), player_bullet_params, m_reticleImgHandle);
 
         ModelRenderer* body_mr = new ModelRenderer(p_players[i]);
         body_mr->SetModelHandle(m_resource.model.body[i]);
@@ -208,6 +208,8 @@ void BossScene::Initialize()
         // Trasformの設定
         Transform* enemyTr = new Transform(enemy_obj);
         VECTOR pos = data.position;
+        pos.z = -pos.z;
+        pos = VScale(pos, 1.0f / WorldSettings::WorldScale);
         //enemyTr->SetPosition(pos);
         //enemyTr->SetRotation(data.rotation);
 
@@ -219,40 +221,38 @@ void BossScene::Initialize()
 
         // 敵全体の処理
         enemyModel->SetScale(VGet(1.0f, 1.0f, 1.0f));
-        //enemyModel->SetScale(VGet(100.0f, 100.0f, 100.0f));
 
         // 敵の種類ごとに処理を分ける
         switch (data.enemyID)
         {
         case 1:  // Cannon
-            //enemyModel->SetScale(VGet(0.1f, 0.1f, 0.1f));
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation,data.scale);
-            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
+            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
             break;
 
         case 3:  // Armar
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
-            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
+            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
             break;
 
         case 4:  // LowerArmar
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
-            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
+            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
             break;
 
         case 5:  // Launcher
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
-            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
+            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
             break;
 
         case 6:  // DualCannon
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
-            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
+            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
             break;
 
         case 7:  // TripleCannonv
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
-            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30, PhysicsCollider::Fixed, 1);
+            new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
             break;
 
         default:

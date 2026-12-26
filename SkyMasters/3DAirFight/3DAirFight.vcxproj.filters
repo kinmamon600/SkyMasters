@@ -83,9 +83,7 @@
     <ClCompile Include="Script\Scene\SceneBase.cpp" />
     <ClCompile Include="Script\Scene\GameScene.cpp" />
     <ClCompile Include="Script\Scene\TitleScene.cpp" />
-<<<<<<< HEAD
     <ClCompile Include="Script\Behavior\Enemy\Boss\BossParts.cpp" />
-=======
     <ClCompile Include="Script\Component\BackgroundRenderer.cpp" />
     <ClCompile Include="Script\Game\GameManager.cpp" />
     <ClCompile Include="Script\Behavior\Bullet.cpp" />
@@ -123,7 +121,6 @@
     <ClCompile Include="Script\Component\BillboardEffect.cpp" />
     <ClCompile Include="Script\Component\MeshCollider.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\LockOnIcon.cpp" />
->>>>>>> main
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -228,9 +225,7 @@
     <ClInclude Include="Script\Scene\TitleScene.h" />
     <ClInclude Include="Script\Screen\Screen.h" />
     <ClInclude Include="Script\World\WorldSettings.h" />
-<<<<<<< HEAD
     <ClInclude Include="Script\Behavior\Enemy\Boss\BossParts.h" />
-=======
     <ClInclude Include="Script\Game\SoundManager\SoundManager.h" />
     <ClInclude Include="Script\Component\Sound.h" />
     <ClInclude Include="Script\Game\ObserverManager\ObserverManager.h" />
@@ -269,6 +264,5 @@
     <ClInclude Include="Script\Component\BillboardEffect.h" />
     <ClInclude Include="Script\Component\MeshCollider.h" />
     <ClInclude Include="Script\Behavior\Fighter\LockOnIcon.h" />
->>>>>>> main
   </ItemGroup>
 </Project>

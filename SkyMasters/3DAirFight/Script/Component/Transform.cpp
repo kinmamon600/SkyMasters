@@ -15,6 +15,15 @@ MATRIX Transform::GetMatrix() const
 void Transform::SetMatrix(const MATRIX mat)
 {
 	m_matrix = mat;
+
+	// 物理コライダーがアタッチされていたら座標・回転更新
+	PhysicsCollider* pc = m_owner->GetComponent<PhysicsCollider>();
+	if (pc == nullptr) { return; }
+	SDP::SetPosition(pc->GetID(), VAdd(VGet(m_matrix.m[3][0], m_matrix.m[3][1], m_matrix.m[3][2]), pc->GetColliderOffset()));
+	
+	float rotX = 0.0f, rotY = 0.0f, rotZ = 0.0f;
+	GetMatrixXYZRotation(&m_matrix, &rotX, &rotY, &rotZ);
+	SDP::SetRotate(pc->GetID(), VAdd(VGet(rotX, rotY, rotZ), pc->GetColliderRotate()));
 }
 
 // 座標の取得
