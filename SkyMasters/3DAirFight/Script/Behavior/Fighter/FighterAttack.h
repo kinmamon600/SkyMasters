@@ -56,6 +56,9 @@ private:
 	// ロックオンしている敵の配列
 	std::vector<LockedOnEnemy> m_lockedOnEnemies;
 
+	// ロックオン可能範囲スケール
+	float m_lockOnAreaScale = 0.6f;
+
 	// 通常攻撃
 	void NormalAttack();
 

@@ -143,6 +143,17 @@ void FighterAttack::LockOn()
 	// 自機のカメラコンポーネントの取得
 	Camera* my_cam = p_cameraActor->GetComponent<Camera>();
 
+	// ロックオン範囲の算出
+	//unsigned int cen_x = 0, cen_y = 0;
+	unsigned int min_x = 0, min_y = 0, max_x = 0, max_y = 0;
+	//my_cam->GetDispCenter(&cen_x, &cen_y);
+	my_cam->GetDispArea(&min_x, &min_y, &max_x, &max_y);
+
+	unsigned int area_min_x = min_x + (unsigned int)(((float)(max_x - min_x) * (1.0f - m_lockOnAreaScale)) / 2.0f);
+	unsigned int area_max_x = area_min_x + (unsigned int)((float)(max_x - min_x) * m_lockOnAreaScale);
+	unsigned int area_min_y = min_y + (unsigned int)(((float)(max_y - min_y) * (1.0f - m_lockOnAreaScale)) / 2.0f);
+	unsigned int area_max_y = area_min_y + (unsigned int)((float)(max_y - min_y) * m_lockOnAreaScale);
+
 	// 特定範囲内の敵を判別して配列に格納
 	for (auto act : actors)
 	{
@@ -161,6 +172,8 @@ void FighterAttack::LockOn()
 
 		// 範囲外の時は処理終了
 		if (disp_pos.z < 0.0f || disp_pos.z > 1.0f) { continue; }
+		if (disp_pos.x < area_min_x || disp_pos.x > area_max_x) { continue; }
+		if (disp_pos.y < area_min_y || disp_pos.y > area_max_y) { continue; }
 
 		// 配列に格納
 		bool undiscovered = true;

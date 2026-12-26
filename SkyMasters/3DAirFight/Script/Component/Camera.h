@@ -44,6 +44,9 @@ public:
 	// ƒJƒƒ‰‚Ìã•ûŒü‚Ìİ’è
 	void SetUp(const VECTOR& pos);
 
+	// •`‰æ”ÍˆÍæ“¾
+	void GetDispArea(unsigned int* min_x, unsigned int* min_y, unsigned int* max_x, unsigned int* max_y);
+
 	// •`‰æ”ÍˆÍİ’è
 	void SetDispArea(unsigned int min_x, unsigned int min_y, unsigned int max_x, unsigned int max_y);
 

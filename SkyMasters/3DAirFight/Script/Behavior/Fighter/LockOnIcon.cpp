@@ -35,6 +35,6 @@ void LockOnIcon::SetTarget(VECTOR& target)
 // •\Ž¦ó‘Ô‚Ì•ÏX
 void LockOnIcon::ChangeDisp(bool disp)
 {
-	SpriteRenderer* spr = new SpriteRenderer(m_owner);
+	SpriteRenderer* spr = m_owner->GetComponent<SpriteRenderer>();
 	spr->SetIsVisible(disp);
 }
