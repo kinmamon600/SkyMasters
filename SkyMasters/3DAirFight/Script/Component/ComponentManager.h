@@ -35,6 +35,9 @@ public:
 	// 可変長配列をすべて空に
 	void ClearComponents();
 
+	// SDPのIDから対応したPhysicsColliderコンポーネントを返す
+	PhysicsCollider* GetPhysicsColliderByID(int id);
+
 private:
 	// 追加保留中のコンポーネント
 	std::vector<Component*> p_PendingComponents;
