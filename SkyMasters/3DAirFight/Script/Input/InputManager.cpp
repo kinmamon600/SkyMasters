@@ -449,14 +449,10 @@ void InputManager::IncrementController(int current_num)
 		}
 	}
 
-	//printfDx("元のDirectコンは%d個\n", m_connectedControllerNum - x_gamepad_cnt);
-	//printfDx("元のXBOXコンは%d個\n", x_gamepad_cnt);
-
 	// 増加後、すなわち現在のデバイス情報を取得
-	std::vector<ControllerDeviceData> current_datas;
+	std::vector<ControllerDeviceData> current_datas(current_num);
 	for (unsigned short i = 0; i < current_num; ++i)
 	{
-		current_datas.push_back(ControllerDeviceData{});
 		current_datas[i].SetUp(i + DX_INPUT_PAD1);
 	}
 
@@ -478,7 +474,7 @@ void InputManager::IncrementController(int current_num)
 			{
 				// 完全一致していたらコントローラ番号を更新
 				p_controllerInputs[j]->SetGamepadNum(current_datas[i].GetGamepadNum());
-				//printfDx("[%dP]Directコントローラ更新！\n", j + 1);
+				break;
 			}
 		}
 	}
@@ -494,7 +490,6 @@ void InputManager::IncrementController(int current_num)
 			if (p_controllerInputs[i]->GetInputType() != ControllerDeviceData::InputType::XBOX) { continue; }
 			p_controllerInputs[i]->SetGamepadNum(x_gamepad_num[j]);
 			use_x_gamepad_num.push_back(x_gamepad_num[j]);
-			//printfDx("[%dP]XBOXコントローラ更新！\n", i + 1);
 			++j;
 			if (j >= x_gamepad_cnt) { break; }
 		}
@@ -512,7 +507,6 @@ void InputManager::IncrementController(int current_num)
 
 			if (!p_controllerInputs[vacant_player]->GetIsUse())
 			{
-				//printfDx("%dPが空いている！\n", vacant_player + 1);
 				break;
 			}
 		}
@@ -544,12 +538,9 @@ void InputManager::IncrementController(int current_num)
 
 		if (vacant && vacant_player < PLAYER_NUM_MAX)
 		{
-			//printfDx("新規[%dP:%d]\n", vacant_player + 1, vacant_controller + DX_INPUT_PAD1);
 			p_controllerInputs[vacant_player]->SetUp(vacant_controller + DX_INPUT_PAD1);
 		}
 	}
-
-	//printfDx("\n");
 }
 
 // コントローラ数の減少
