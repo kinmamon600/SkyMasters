@@ -5,8 +5,9 @@
 #include "Component.h"
 #include "ComponentUpdateOrder.h"
 #include "Actor/Actor.h"
-#include "../Behavior/MonoBehavior.h"
+#include "Behavior/MonoBehavior.h"
 #include "Screen/Screen.h"
+#include "PhysicsCollider.h"
 
 // コンポーネントの追加
 void ComponentManager::AddComponent(Component* component)
@@ -127,7 +128,7 @@ void ComponentManager::Update()
 
 			if (monoBehavior != nullptr)
 			{
-				monoBehavior->CheckContact(p_physicsColliderComponents);
+				monoBehavior->CheckContact();
 			}
 		}
 
@@ -157,4 +158,22 @@ void ComponentManager::ClearComponents()
 	p_physicsColliderComponents.clear();
 	p_processComponents.clear();
 	p_renderComponents.clear();
+}
+
+// SDPのIDから対応したPhysicsColliderコンポーネントを返す
+PhysicsCollider* ComponentManager::GetPhysicsColliderByID(int id)
+{
+	for (auto comp : p_physicsColliderComponents)
+	{
+		PhysicsCollider* pc = comp->GetOwner()->GetComponent<PhysicsCollider>();
+
+		if (pc == nullptr) { continue; }
+
+		if (pc->GetID() == id)
+		{
+			return pc;
+		}
+	}
+
+	return nullptr;
 }

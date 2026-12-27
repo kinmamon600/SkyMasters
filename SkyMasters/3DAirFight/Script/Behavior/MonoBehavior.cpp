@@ -1,10 +1,11 @@
 // ライブラリ・ヘッダ
 #include "MonoBehavior.h"
 #include "SuperDxPhysics.h"
-#include "../Component/PhysicsCollider.h"
-#include "../Game/Game.h"
+#include "Component/PhysicsCollider.h"
+#include "Game/Game.h"
 #include "Actor/Actor.h"
-#include "../Game/ObserverManager/ObserverManager.h"
+#include "Game/ObserverManager/ObserverManager.h"
+#include "Component/ComponentManager.h"
 
 // コンストラクタ
 MonoBehavior::MonoBehavior(Actor* owner) : Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour))
@@ -19,7 +20,7 @@ MonoBehavior::~MonoBehavior()
 }
 
 // コライダーがアタッチされている時、接触を判定する
-void MonoBehavior::CheckContact(std::vector<Component*>& p_physicsColliders)
+void MonoBehavior::CheckContact()
 {
 	// コライダーがアタッチされているか確認
 	PhysicsCollider* pc = m_owner->GetComponent<PhysicsCollider>();
@@ -46,31 +47,23 @@ void MonoBehavior::CheckContact(std::vector<Component*>& p_physicsColliders)
 
 		if (id_a == my_id)
 		{
-			for (auto comp : p_physicsColliders)
+			PhysicsCollider* pc = m_owner->GetGame()->GetComponentManager()->GetPhysicsColliderByID(id_b);
+
+			if (pc != nullptr)
 			{
-				PhysicsCollider* pc = comp->GetOwner()->GetComponent<PhysicsCollider>();
-
-				if (pc == nullptr) { continue; }
-
-				if (pc->GetID() == id_b)
-				{
-					IsContact(comp->GetOwner());
-				}
+				IsContact(pc->GetOwner());
+				continue;
 			}
 		}
 
 		if (id_b == my_id)
 		{
-			for (auto comp : p_physicsColliders)
+			PhysicsCollider* pc = m_owner->GetGame()->GetComponentManager()->GetPhysicsColliderByID(id_a);
+
+			if (pc != nullptr)
 			{
-				PhysicsCollider* pc = comp->GetOwner()->GetComponent<PhysicsCollider>();
-
-				if (pc == nullptr) { continue; }
-
-				if (pc->GetID() == id_a)
-				{
-					IsContact(comp->GetOwner());
-				}
+				IsContact(pc->GetOwner());
+				continue;
 			}
 		}
 	}
@@ -80,4 +73,14 @@ void MonoBehavior::CheckContact(std::vector<Component*>& p_physicsColliders)
 void MonoBehavior::Notify(EventList event)
 {
 	m_owner->GetGame()->GetObserverManager()->Notify(event);
+}
+
+// レイを発射する
+Actor* MonoBehavior::RayCast(const VECTOR& start, const VECTOR& direction)
+{
+	int id = SDP::RayCast(start, direction);
+
+	if (id == -1) { return nullptr; }
+
+	return m_owner->GetGame()->GetComponentManager()->GetPhysicsColliderByID(id)->GetOwner();
 }

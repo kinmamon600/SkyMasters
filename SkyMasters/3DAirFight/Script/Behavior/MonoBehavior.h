@@ -26,7 +26,7 @@ public:
 	virtual ~MonoBehavior();
 
 	// コライダーがアタッチされている時、接触を判定する
-	void CheckContact(std::vector<Component*>& p_physicsColliders);
+	void CheckContact();
 
 	// 通知を受け取る
 	virtual void OnNotify(EventList event) {};
@@ -38,6 +38,8 @@ protected:
 	// 通知を送信する
 	void Notify(EventList event);
 
+	// レイを発射する
+	Actor* RayCast(const VECTOR& start, const VECTOR& direction);
 };
 
 #endif
