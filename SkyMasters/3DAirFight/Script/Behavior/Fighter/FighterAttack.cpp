@@ -197,7 +197,6 @@ void FighterAttack::LockOn()
 
 		if (undiscovered)
 		{
-			//printfDx("新規！\n");
 			LockedOnEnemy lock_enemy{ act, true };
 			m_lockedOnEnemies.push_back(lock_enemy);
 		}
@@ -209,14 +208,12 @@ void FighterAttack::LockOn()
 		if (!(it->isFound))
 		{
 			it = m_lockedOnEnemies.erase(it);
-			//printfDx("外れた！\n");
 		}
 		else
 		{
 			++it;
 		}
 	}
-	//printfDx("\n");
 }
 
 // ロックオンアイコンの更新

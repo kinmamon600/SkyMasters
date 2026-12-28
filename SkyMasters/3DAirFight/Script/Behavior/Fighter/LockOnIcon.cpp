@@ -11,7 +11,6 @@ LockOnIcon::LockOnIcon(Actor* owner, int icon_handle, VECTOR pos)
 {
 	Transform* tr = new Transform(owner);
 	tr->SetPosition(pos);
-	tr->SetScale(m_iconScale);
 	m_targetPos = pos;
 
 	SpriteRenderer* spr = new SpriteRenderer(owner);

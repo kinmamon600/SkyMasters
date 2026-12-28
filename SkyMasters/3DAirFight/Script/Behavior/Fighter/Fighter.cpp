@@ -8,6 +8,7 @@
 #include "FighterController.h"
 #include "ReticleController.h"
 #include "Manual.h"
+#include "FighterHPGauge.h"
 #include "Game/Game.h"
 #include "Game/GameManager.h"
 #include "Actor/Actor.h"
@@ -22,8 +23,8 @@
 #include "Behavior/Bullet.h"
 
 // コンストラクタ
-Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_grph, int hpg_grph)
-	: MonoBehavior(owner), m_playerNum(pl_num)
+Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle1_grph, int reticle2_grph, FighterHPGauge* hp_gauge)
+	: MonoBehavior(owner), m_playerNum(pl_num), p_hpGauge(hp_gauge)
 {
 	// レイヤー設定
 	owner->SetLayer(ActorLayer::Player);
@@ -95,27 +96,18 @@ Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_gr
 	// レティクルのアクター生成と設定
 	Actor* reticle1 = new Actor(owner->GetGame());
 	Transform* reticle_tr1 = new Transform(reticle1);
-	reticle_tr1->SetScale(VGet(0.1f, 0.1f, 0.1f));
 	SpriteRenderer* reticle_renderer1 = new SpriteRenderer(reticle1);
-	reticle_renderer1->SetGrphHandle(reticle_grph);
+	reticle_renderer1->SetGrphHandle(reticle1_grph);
 
 	Actor* reticle2 = new Actor(owner->GetGame());
 	Transform* reticle_tr2 = new Transform(reticle2);
-	reticle_tr2->SetScale(VGet(0.05f, 0.05f, 0.05f));
 	SpriteRenderer* reticleRenderer2 = new SpriteRenderer(reticle2);
-	reticleRenderer2->SetGrphHandle(reticle_grph);
+	reticleRenderer2->SetGrphHandle(reticle2_grph);
 
 	new ReticleController(owner, reticle1, reticle2, p_myCamera);
 
-	// HPゲージの生成
-	p_hpGauge = new Actor(owner->GetGame());
-	Transform* hpg_tr = new Transform(p_hpGauge);
-	SpriteRenderer* hpg_renderer = new SpriteRenderer(p_hpGauge);
-	hpg_renderer->SetGrphHandle(hpg_grph);
-	int hpg_y = 0;
-	GetGraphSize(hpg_grph, &m_hpGaugeImgWidth, &hpg_y);
-	m_hpGaugeDefaultX = camera_params.dispAreaMin.x + m_hpGaugeImgWidth / 2;
-	hpg_tr->SetPosition(VGet(m_hpGaugeDefaultX, camera_params.dispAreaMax.y - hpg_y / 2, 0.0f));
+	// HPゲージの設定
+	hp_gauge->SetPosition(VGet(camera_params.dispAreaMin.x, camera_params.dispAreaMax.y, 0.0f));
 
 	// 初期ステートの設定
 	SetState(std::make_unique<Manual>());
@@ -297,9 +289,5 @@ void Fighter::Die()
 // HPゲージの表示更新
 void Fighter::UpdateHPGauge()
 {
-	Transform* tr = p_hpGauge->GetComponent<Transform>();
-	float ratio = (float)m_hp / (float)m_hpMax;
-	tr->SetScale(VGet(ratio, 1.0f, 0.0f));
-	VECTOR pos = tr->GetPosition();
-	tr->SetPosition(VGet(m_hpGaugeDefaultX - ((float)m_hpGaugeImgWidth * (1.0f - ratio)) / 2.0f, pos.y, 0.0f));
+	p_hpGauge->UpdateHPGauge((float)m_hp / (float)m_hpMax);
 }

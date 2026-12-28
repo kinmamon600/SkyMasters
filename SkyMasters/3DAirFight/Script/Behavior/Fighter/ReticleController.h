@@ -32,7 +32,7 @@ private:
 	Actor* p_myCameraActor;
 
 	// レティクルと自機の距離
-	const float m_reticleDistance = 25.0f;
+	const float m_reticleDistance[2] = {50.0f, 90.0f};
 };
 
 #endif

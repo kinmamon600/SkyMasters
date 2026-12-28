@@ -12,6 +12,7 @@
 
 // 前方宣言
 class FighterData;
+class FighterHPGauge;
 
 /// <summary>
 /// 自機の制御クラス
@@ -20,7 +21,7 @@ class Fighter : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle_grph, int hpg_grph);
+	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle1_grph, int reticle2_grph, FighterHPGauge* hp_gauge);
 
 	// デストラクタ
 	~Fighter() override {};
@@ -80,14 +81,8 @@ private:
 	// 自身のパーツ
 	std::vector<Actor*> p_myParts;
 
-	// 自身のHPゲージオブジェクト
-	Actor* p_hpGauge;
-
-	// HPゲージのデフォルトX座標
-	unsigned short m_hpGaugeDefaultX;
-
-	// HPゲージ画像の横幅
-	int m_hpGaugeImgWidth;
+	// HPゲージ
+	FighterHPGauge* p_hpGauge;
 
 	// 死亡処理
 	void Die();

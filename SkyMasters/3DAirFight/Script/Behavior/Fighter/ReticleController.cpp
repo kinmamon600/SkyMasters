@@ -1,4 +1,6 @@
 // ライブラリ・ヘッダ
+#include <cmath>
+
 #include "ReticleController.h"
 
 #include "Actor/Actor.h"
@@ -34,6 +36,9 @@ void ReticleController::DispReticle()
 	// カメラのコンポーネントの取得
 	Camera* camera = p_myCameraActor->GetComponent<Camera>();
 
+	// 自機の前方向ベクトルの取得
+	VECTOR forward = fighter_pc->GetDirection(VGet(0.0f, 0.0f, -1.0f));
+
 	for (unsigned short i = 0; i < 2; ++i)
 	{
 		// レティクルのコンポーネントの取得
@@ -42,7 +47,7 @@ void ReticleController::DispReticle()
 		renderer->SetIsVisible(true);
 
 		// レティクルの座標の算出
-		VECTOR pos = camera->ConvPos2Disp(VAdd(fighter_tr->GetPosition(), VScale(fighter_pc->GetDirection(VGet(0.0f, 0.0f, -1.0f)), m_reticleDistance * (i + 1))));
+		VECTOR pos = camera->ConvPos2Disp(VAdd(fighter_tr->GetPosition(), VScale(forward, m_reticleDistance[i])));
 	
 		// 範囲外の時は原点に
 		if (pos.z < 0.0f || pos.z > 1.0f)
@@ -53,6 +58,16 @@ void ReticleController::DispReticle()
 
 		// レティクルの2D座標設定
 		reticle_tr->SetPosition(VGet(pos.x, pos.y, 0.0f));
+
+		if (i == 0) { continue; }
+
+		// レティクルを回転
+		VECTOR world_up = VGet(0.0f, 1.0f, 0.0f);
+		VECTOR up = fighter_pc->GetDirection(world_up);
+		VECTOR r = VSub(world_up, VScale(forward, VDot(world_up, forward)));
+		VECTOR u = VSub(up, VScale(forward, VDot(up, forward)));
+		float theta = std::atan2(VDot(forward, VCross(r, u)), VDot(r, u));
+		reticle_tr->SetRotation(VGet(0.0f, 0.0f, -theta * (180.0f / DX_PI)));
 	}
 }
 

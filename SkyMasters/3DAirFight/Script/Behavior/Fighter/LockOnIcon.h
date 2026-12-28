@@ -31,9 +31,6 @@ public:
 private:
 	// ターゲット座標
 	VECTOR m_targetPos = VGet(0.0f, 0.0f, 0.0f);
-
-	// アイコン画像のスケール
-	VECTOR m_iconScale = VGet(0.05f, 0.05f, 0.05f);
 };
 
 #endif

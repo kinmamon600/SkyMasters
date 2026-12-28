@@ -22,6 +22,7 @@
 #include "Behavior/Fighter/Fighter.h"
 #include "Behavior/Fighter/FighterAttack.h"
 #include "Behavior/Fighter/FighterParts.h"
+#include "Behavior/Fighter/FighterHPGauge.h"
 #include "Component/Sound.h"
 #include "Component/Billboard.h"
 #include "Behavior/BulletParameters.h"
@@ -40,8 +41,11 @@ bool BossScene::Load()
     if (!m_fighterLoader.LoadDiffuser()) return false;
 
     // 画像の読み込み
-    m_reticleImgHandle = LoadGraph("../Sprites/Reticle.png");
-    m_hpGaugeImgHandle = LoadGraph("../Sprites/Bom.png");
+    m_reticle1ImgHandle = LoadGraph("../Sprites/UI_Reticle01.png");
+    m_reticle2ImgHandle = LoadGraph("../Sprites/UI_Reticle02.png");
+    m_lockOnIconImgHandle = LoadGraph("../Sprites/UI_LockOnIcon.png");
+    m_hpGaugeImgHandle = LoadGraph("../Sprites/UI_PlayerHP.png");
+    m_hpFrameImgHandle = LoadGraph("../Sprites/UI_PlayerHPFrame.png");
 
     m_resource = p_resourceManager->GetBossSceneResource();
 
@@ -62,6 +66,9 @@ void BossScene::Initialize()
 
     for (unsigned short i = 0; i < p_gameManager->GetPlayerNum(); ++i)
     {
+        // HPゲージの生成
+        FighterHPGauge* hp_gauge = new FighterHPGauge(new Actor(p_sceneManager->GetGame()), m_hpGaugeImgHandle, m_hpFrameImgHandle);
+
         // パーツのIDの取得
         FighterPartsID parts_ids = p_gameManager->GetFighterPartsID(i);
 
@@ -70,8 +77,8 @@ void BossScene::Initialize()
         mat.m[3][0] = (float)(20 * i);
         mat.m[3][1] = WorldSettings::FloorHeight + 150.0f;
         mat.m[3][2] = 0;
-        Fighter* fighter = new Fighter(p_players[i], i + 1, mat, m_reticleImgHandle, m_hpGaugeImgHandle);
-        FighterAttack* fighter_atk = new FighterAttack(p_players[i], fighter->GetCameraActor(), player_bullet_params, m_reticleImgHandle);
+        Fighter* fighter = new Fighter(p_players[i], i + 1, mat, m_reticle1ImgHandle, m_reticle2ImgHandle, hp_gauge);
+        FighterAttack* fighter_atk = new FighterAttack(p_players[i], fighter->GetCameraActor(), player_bullet_params, m_lockOnIconImgHandle);
 
         ModelRenderer* body_mr = new ModelRenderer(p_players[i]);
         body_mr->SetModelHandle(m_resource.model.body[i]);
