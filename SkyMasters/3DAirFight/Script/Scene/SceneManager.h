@@ -44,7 +44,7 @@ private:
 	std::unique_ptr<SceneBase> p_currentScene = nullptr;
 
 	// 現在のシーンタイプ
-	SceneType m_currentSceneType = SceneType::TitleScene;
+	SceneType m_currentSceneType = SceneType::ResultScene;
 
 	// 現在の処理段階
 	SceneStep m_currentStep = SceneStep::Create;

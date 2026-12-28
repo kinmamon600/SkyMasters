@@ -260,7 +260,7 @@ void BossScene::Initialize()
 
     // オブザーバの生成
     Actor* observer = new Actor(p_sceneManager->GetGame());
-    new FightObserver(observer, p_gameManager->GetPlayerNum(), enemyInstanceCount - deadEnemy, this);
+    new FightObserver(observer, p_gameManager->GetPlayerNum(), enemyInstanceCount - deadEnemy, this, p_gameManager);
 }
 
 // 更新
@@ -273,5 +273,5 @@ void BossScene::Execute()
 SceneType BossScene::Terminate()
 {
     // 仮
-    return SceneType::TitleScene;
+    return SceneType::ResultScene;
 }

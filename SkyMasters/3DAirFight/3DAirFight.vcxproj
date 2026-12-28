@@ -140,6 +140,7 @@
     <ClCompile Include="..\SuperDxPhysics\AddFiles\SuperDxPhysics.cpp" />
     <ClCompile Include="Script\Actor\Actor.cpp" />
     <ClCompile Include="Script\Behavior\Bullet.cpp" />
+    <ClCompile Include="Script\Behavior\ButtonManager\ResultButtonManager.cpp" />
     <ClCompile Include="Script\Behavior\Detector.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Armor.cpp" />
     <ClCompile Include="Script\Behavior\Enemy\Boss\Boss.cpp" />
@@ -215,6 +216,7 @@
     <ClCompile Include="Script\Scene\BossScene.cpp" />
     <ClCompile Include="Script\Scene\FighterPickScene.cpp" />
     <ClCompile Include="Script\Scene\MenuScene.cpp" />
+    <ClCompile Include="Script\Scene\ResultScene.cpp" />
     <ClCompile Include="Script\Scene\SceneManager.cpp" />
     <ClCompile Include="Script\Scene\SceneBase.cpp" />
     <ClCompile Include="Script\Scene\GameScene.cpp" />
@@ -229,6 +231,7 @@
     <ClInclude Include="Script\Actor\ActorLayer.h" />
     <ClInclude Include="Script\Behavior\Bullet.h" />
     <ClInclude Include="Script\Behavior\BulletParameters.h" />
+    <ClInclude Include="Script\Behavior\ButtonManager\ResultButtonManager.h" />
     <ClInclude Include="Script\Behavior\Detector.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\Armor.h" />
     <ClInclude Include="Script\Behavior\Enemy\Boss\Boss.h" />
@@ -318,6 +321,7 @@
     <ClInclude Include="Script\Scene\FighterPickScene.h" />
     <ClInclude Include="Script\Scene\GameScene.h" />
     <ClInclude Include="Script\Scene\MenuScene.h" />
+    <ClInclude Include="Script\Scene\ResultScene.h" />
     <ClInclude Include="Script\Scene\SceneManager.h" />
     <ClInclude Include="Script\Scene\SceneBase.h" />
     <ClInclude Include="Script\Scene\SceneDefine.h" />

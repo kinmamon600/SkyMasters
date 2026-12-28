@@ -20,3 +20,15 @@ int GameManager::GetPlayerNum()
 {
     return m_playerNum;
 }
+
+// プレイヤーの勝敗をセット
+void GameManager::SetPlayerWin(bool win)
+{
+    m_win = win;
+}
+
+// プレイヤーの勝敗をゲット
+bool GameManager::GetPlayerWin()
+{
+    return m_win;
+}

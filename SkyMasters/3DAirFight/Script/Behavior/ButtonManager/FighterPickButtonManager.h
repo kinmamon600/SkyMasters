@@ -67,7 +67,7 @@ private:
 
 	FighterDataLoader& m_load;
 
-	SceneBase* sb;
+	SceneBase* m_sb;
 
 	enum RowParts
 	{

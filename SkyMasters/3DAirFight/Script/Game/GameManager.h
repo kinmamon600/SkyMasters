@@ -21,11 +21,21 @@ public:
 	// プレイヤーの人数をもらう
 	int GetPlayerNum();
 
+	// プレイヤーの勝敗をセット
+	void SetPlayerWin(bool win);
+
+	// プレイヤーの勝敗をゲット
+	bool GetPlayerWin();
+
 private:
 	FighterPartsID m_fighterPartsID[4];
 	FighterData m_bodyData;
 	FighterData m_wingData;
 	FighterData m_diffData;
 
+	// プレイヤーの人数
 	short m_playerNum = -1;
+
+	// 勝敗
+	bool m_win = false;
 };
