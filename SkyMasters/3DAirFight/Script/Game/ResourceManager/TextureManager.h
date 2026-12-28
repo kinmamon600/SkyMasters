@@ -7,11 +7,21 @@
 struct GameSceneTexture
 {
 	int skybox;					 // スカイボックスのハンドル
-	ModelRenderer::TextureMask dif;					 	 // 
-	ModelRenderer::TextureMask canopy;					 // 
-	ModelRenderer::TextureMask emi;					 	 // 
-	std::vector<ModelRenderer::TextureMask> enemyBody;   // 
-	std::vector<ModelRenderer::TextureMask> enemyEmi;    // 
+	ModelRenderer::TextureMask dif;					 	 // ファイターの基礎テクスチャ
+	ModelRenderer::TextureMask canopy;					 // ファイターのキャノピーのみ
+	ModelRenderer::TextureMask emi;					 	 // ファイターのエミッシブ
+	std::vector<ModelRenderer::TextureMask> enemyBody;   // 敵の基礎テクスチャー
+	std::vector<ModelRenderer::TextureMask> enemyEmi;    // 敵のエミッシブ
+};
+
+struct BossSceneTexture
+{
+	int skybox;					 // スカイボックスのハンドル
+	ModelRenderer::TextureMask dif;					 	 // ファイターの基礎テクスチャ
+	ModelRenderer::TextureMask canopy;					 // ファイターのキャノピーのみ
+	ModelRenderer::TextureMask emi;					 	 // ファイターのエミッシブ
+	std::vector<ModelRenderer::TextureMask> enemyBody;   // 敵の基礎テクスチャー
+	std::vector<ModelRenderer::TextureMask> enemyEmi;    // 敵のエミッシブ
 };
 
 class TextureManager
@@ -23,6 +33,9 @@ public:
 	
 	// ゲームシーンのテクスチャ
 	GameSceneTexture LoadGame();
+
+	// ボスシーンのテクスチャ
+	BossSceneTexture LoadBoss();
 private:
 	EnemyLoader m_enemyLoader;
 };

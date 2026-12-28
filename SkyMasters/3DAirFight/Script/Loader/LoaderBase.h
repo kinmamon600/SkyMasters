@@ -8,10 +8,6 @@ public:
 
 	enum  class LoadType
 	{
-		FighterBody,
-		FighterWing,
-		FighterDiffuser,
-
 		EnemyStatus,
 		EnemyTransform,
 	};

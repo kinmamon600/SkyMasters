@@ -13,6 +13,7 @@
 #include "TitleScene.h"
 #include "MenuScene.h"
 #include "FighterPickScene.h"
+#include "BossScene.h"
 
 // デストラクタ
 SceneManager::~SceneManager()
@@ -87,6 +88,10 @@ void SceneManager::CreateScene()
 		p_currentScene = std::make_unique<GameScene>(this, p_game->GetGameManager(),p_game->GetResourceManager());
 		break;
 
+	case SceneType::BossScene:
+		p_currentScene = std::make_unique<BossScene>(this, p_game->GetGameManager(), p_game->GetResourceManager());
+		break;
+
 	case SceneType::Exit:
 		break;
 
@@ -158,7 +163,7 @@ void SceneManager::Load()
 	{
 		SetUseASyncLoadFlag(TRUE);
 
-		p_currentScene->Load();
+		m_check = p_currentScene->Load();
 
 		SetUseASyncLoadFlag(FALSE);
 
@@ -168,48 +173,57 @@ void SceneManager::Load()
 	// シーンの読み込み状況を確認
 	if (GetASyncLoadNum() == 0)
 	{
-		m_currentStep = SceneStep::Initialize;
+		if (m_check)
+		{
+			m_currentStep = SceneStep::Initialize;
+		}
+		else
+		{
+			m_currentSceneType = SceneType::Exit;
+		}
 	}
 	else
 	{
 		DrawLoading();
 	}
 
+#if 0
 	// 非同期処理開始  過去の産物
-	//if (!isLoadStarted)
-	//{
-	//	SceneBase* scene = p_currentScene.get();
-	//
-	//	loadTask = std::async(std::launch::async, [scene]()
-	//	{
-	//		return scene->Load();
-	//	});
-	//
-	//	isLoadStarted = true;
-	//}
-	//
-	//// 非同期処理完了の確認
-	//if (loadTask.valid() && loadTask.wait_for(std::chrono::seconds(0)) == std::future_status::ready)
-	//{
-	//	// 非同期処理の終了を受け取る
-	//	bool loadSucceeded = loadTask.get();
-	//	isLoadStarted = false;
-	//
-	//	if (loadSucceeded)
-	//	{
-	//		// 読み込み成功時のみ初期化
-	//		currentStep = SceneStep::Initialize;
-	//	}
-	//	else
-	//	{
-	//		p_currentScene.reset();
-	//		currentSceneType = SceneType::Exit;
-	//	}
-	//}
-	//else
-	//{
-	//	DrawLoading();
-	//}
+	if (!isLoadStarted)
+	{
+		SceneBase* scene = p_currentScene.get();
+	
+		loadTask = std::async(std::launch::async, [scene]()
+		{
+			return scene->Load();
+		});
+	
+		isLoadStarted = true;
+	}
+	
+	// 非同期処理完了の確認
+	if (loadTask.valid() && loadTask.wait_for(std::chrono::seconds(0)) == std::future_status::ready)
+	{
+		// 非同期処理の終了を受け取る
+		bool loadSucceeded = loadTask.get();
+		isLoadStarted = false;
+	
+		if (loadSucceeded)
+		{
+			// 読み込み成功時のみ初期化
+			currentStep = SceneStep::Initialize;
+		}
+		else
+		{
+			p_currentScene.reset();
+			currentSceneType = SceneType::Exit;
+		}
+	}
+	else
+	{
+		DrawLoading();
+	}
+#endif
 }
 
 // ゲームの取得

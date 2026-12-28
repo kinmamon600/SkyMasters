@@ -10,7 +10,7 @@
 #include"../Component/Canvas/Canvas.h"
 #include"../Component/Canvas/Image.h"
 #include"../Behavior/ButtonManager/FighterPickButtonManager.h"
-#include "Behavior/ShowFighter.h"
+#include"Behavior/ShowFighter.h"
 #include"../Loader/FighterDataLoader.h"
 #include"../Loader/FighterPartsID.h"
 
@@ -262,5 +262,5 @@ SceneType FighterPickScene::Terminate()
         p_gameManager->SetFighterPartsID(i, id);
     }
 
-    return SceneType::GameScene;
+    return SceneType::BossScene;
 }
