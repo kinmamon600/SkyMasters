@@ -261,6 +261,17 @@ SceneType FighterPickScene::Terminate()
 
         p_gameManager->SetFighterPartsID(i, id);
     }
+    switch (p_gameManager->GetPlayMode())
+    {
+    case PlayMode::Game:
+        return SceneType::GameScene;
+        break;
 
-    return SceneType::BossScene;
+    case PlayMode::Boss:
+        return SceneType::BossScene;
+        break;
+
+    default:
+        break;
+    }
 }

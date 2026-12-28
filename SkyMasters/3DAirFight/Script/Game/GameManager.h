@@ -2,6 +2,12 @@
 #include"../Loader/FighterPartsID.h"
 #include"../Loader/FighterData.h"
 
+enum class PlayMode
+{
+	Game,
+	Boss,
+};
+
 class GameManager
 {
 public:
@@ -27,11 +33,20 @@ public:
 	// プレイヤーの勝敗をゲット
 	bool GetPlayerWin();
 
+	// プレイモードをセット
+	void SetPlayMode(PlayMode mode);
+
+	// プレイモードをゲット
+	PlayMode GetPlayMode();
+
 private:
 	FighterPartsID m_fighterPartsID[4];
 	FighterData m_bodyData;
 	FighterData m_wingData;
 	FighterData m_diffData;
+
+	// プレイモード
+	PlayMode m_playMode = PlayMode::Game;
 
 	// プレイヤーの人数
 	short m_playerNum = -1;

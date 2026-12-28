@@ -32,3 +32,15 @@ bool GameManager::GetPlayerWin()
 {
     return m_win;
 }
+
+// プレイモードをセット
+void GameManager::SetPlayMode(PlayMode mode)
+{
+    m_playMode = mode;
+}
+
+// プレイモードをゲット
+PlayMode GameManager::GetPlayMode()
+{
+    return m_playMode;
+}

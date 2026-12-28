@@ -15,7 +15,7 @@ void FightObserver::OnNotify(EventList event)
 		// 全機撃墜されたらゲームオーバー
 		if (m_alivePlayersNum == 0)
 		{
-			//printfDx("ゲームオーバー\n");
+			printfDx("ゲームオーバー\n");
 			p_gameManager->SetPlayerWin(false);
 			p_scene->RequestSceneChange();
 		}

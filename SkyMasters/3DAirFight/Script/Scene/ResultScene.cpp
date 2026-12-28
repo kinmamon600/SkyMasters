@@ -6,6 +6,7 @@
 #include "Component/Transform.h"
 #include "Component/Input.h"
 #include "Component/Sound.h"
+#include "Component/BackgroundRenderer.h"
 #include "Component/Canvas/Canvas.h"
 #include "Component/Canvas/Image.h"
 #include "Behavior/ButtonManager/ResultButtonManager.h"
@@ -24,14 +25,9 @@ bool ResultScene::Load()
 		m_logoHandle = LoadGraph("../Sprites/GameOver.png");
 	}
 
-	if (m_logoHandle == -1)
-	{
-		return false;
-	}
-	else
-	{
-		return true;
-	}
+	m_backgroundHandle = LoadGraph("../Sprites/Title_Background.png");
+
+	return true;
 }
 
 // 初期化
@@ -58,6 +54,15 @@ void ResultScene::Initialize()
 	new Sound(bmObj);
 	new ResultButtonManager(bmObj, this);
 
+	// 背景
+	Actor* back = new Actor(p_sceneManager->GetGame());
+	BackgroundRenderer* backComp = new BackgroundRenderer(back);
+	backComp->SetGrphHandle(m_backgroundHandle);
+
+	// BGM
+	Actor* bgm = new Actor(p_sceneManager->GetGame());
+	Sound* bgmComp = new Sound(bgm);
+	bgmComp->PlayBGM(BGM::Title);
 }
 
 // 更新

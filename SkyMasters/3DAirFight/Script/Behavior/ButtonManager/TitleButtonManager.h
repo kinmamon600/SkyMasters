@@ -1,14 +1,14 @@
 #pragma once
-#include"../../Actor/Actor.h"
-#include"../../Component/Component.h"
-#include"../../Component/ComponentUpdateOrder.h"
-#include"../../Component/Input.h"
-#include"../../Scene/SceneBase.h"
+#include"Behavior/MonoBehavior.h"
 
-class TitleButtonManager : public Component
+class Actor;
+class SceneBase;
+class GameManager;
+
+class TitleButtonManager : public MonoBehavior
 {
 public:
-	TitleButtonManager(Actor* owner, SceneBase* base, Actor* start, Actor* end);
+	TitleButtonManager(Actor* owner, SceneBase* base, GameManager* gm, Actor* start, Actor* boss, Actor* end);
 
 	// 更新
 	void Update()override;
@@ -16,12 +16,16 @@ public:
 	// スタートボタンを押したときの処理
 	void StartButton();
 
+	// ボスボタンを押したときの処理
+	void BossButton();
+
 	// エンドボタンを押したときの処理
 	void EndButton();
 
 	enum TitleButtonType
 	{
 		Start,      // ゲームスタート
+		Boss,
 		End,        // ゲームエンド
 		Count,      // ボタンの数
 	};
@@ -32,7 +36,10 @@ public:
 private:
 	SceneBase* m_sb;
 
-	// シーン上に存在するスタートとエンドボタンのポインタ
+	GameManager* m_gm;
+
+	// シーン上に存在するボタンのポインタ
 	Actor* m_startButton;
+	Actor* m_bossButton;
 	Actor* m_endButton;
 };

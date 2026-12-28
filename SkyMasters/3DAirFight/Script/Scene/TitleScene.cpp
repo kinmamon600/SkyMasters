@@ -17,10 +17,11 @@
 // 読み込み
 bool TitleScene::Load()
 {
-	startHandle = LoadGraph("../Sprites/Button_START.png");
-	endHandle = LoadGraph("../Sprites/Button_END.png");
-	backgroundHandle = LoadGraph("../Sprites/Title_Background.png");
-	titleHandle = LoadGraph("../Sprites/Title.png");
+	m_startHandle = LoadGraph("../Sprites/Button_START.png");
+	m_bossHandle = LoadGraph("../Sprites/Bom.png");
+	m_endHandle = LoadGraph("../Sprites/Button_END.png");
+	m_backgroundHandle = LoadGraph("../Sprites/Title_Background.png");
+	m_titleHandle = LoadGraph("../Sprites/Title.png");
 
 	return true;
 }
@@ -43,32 +44,40 @@ void TitleScene::Initialize()
 	Actor* start = new Actor(p_sceneManager->GetGame());
 	new Input(start);
 	Button* startButton = new Button(start, canvas);
-	startButton->SetGrphHandle(startHandle);
+	startButton->SetGrphHandle(m_startHandle);
 	Transform* startTr = new Transform(start);
-	startTr->SetPosition(VGet(Screen::Width / 3, Screen::Height / 3 * 2, 0.0f));
+	startTr->SetPosition(VGet(Screen::Width / 4, Screen::Height / 3 * 2, 0.0f));
+
+	// ボスボタン
+	Actor* boss = new Actor(p_sceneManager->GetGame());
+	new Input(boss);
+	Button* bossButton = new Button(boss, canvas);
+	bossButton->SetGrphHandle(m_bossHandle);
+	Transform* bossTr = new Transform(boss);
+	bossTr->SetPosition(VGet(Screen::Width / 4 * 2, Screen::Height / 3 * 2, 0.0f));
 
 	// エンドボタン
 	Actor* end = new Actor(p_sceneManager->GetGame());
 	new Input(end);
 	Button* endButton = new Button(end,canvas);
-	endButton->SetGrphHandle(endHandle);
+	endButton->SetGrphHandle(m_endHandle);
 	Transform* endTr = new Transform(end);
-	endTr->SetPosition(VGet(Screen::Width / 3 * 2, Screen::Height / 3 * 2, 0.0f));
+	endTr->SetPosition(VGet(Screen::Width / 4 * 3, Screen::Height / 3 * 2, 0.0f));
 
 	// ボタンマネージャー
-	new TitleButtonManager(m_buttonManagerObject.get(), this, start, end);
+	new TitleButtonManager(m_buttonManagerObject.get(), this, p_gameManager, start, boss, end);
 	new Input(m_buttonManagerObject.get());
 	new Sound(m_buttonManagerObject.get());
 
 	// 背景
 	Actor* back = new Actor(p_sceneManager->GetGame());
 	BackgroundRenderer* backComp = new BackgroundRenderer(back);
-	backComp->SetGrphHandle(backgroundHandle);
+	backComp->SetGrphHandle(m_backgroundHandle);
 
 	// タイトルロゴ
 	Actor* title = new Actor(p_sceneManager->GetGame());
 	Image* titleUI = new Image(title,canvas);
-	titleUI->SetGrphHandle(titleHandle);
+	titleUI->SetGrphHandle(m_titleHandle);
 	Transform* titleTr = new Transform(title);
 	titleTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 3 * 1, 0.0f));
 	titleTr->SetScale(VGet(1.5f, 1.5f, 0.0f));
@@ -95,9 +104,15 @@ SceneType TitleScene::Terminate()
 	case TitleButtonManager::TitleButtonType::Start:
 		return SceneType::MenuScene;
 		break;
+
+	case TitleButtonManager::TitleButtonType::Boss:
+		return SceneType::MenuScene;
+		break;
+
 	case TitleButtonManager::TitleButtonType::End:
 		return SceneType::Exit;
 		break;
+
 	default:
 		break;
 	}

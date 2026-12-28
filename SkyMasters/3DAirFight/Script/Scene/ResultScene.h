@@ -22,5 +22,6 @@ public:
     SceneType Terminate() override;
 
 private:
-    int m_logoHandle = -1;
+    int m_logoHandle = -1;       // ロゴ
+    int m_backgroundHandle = -1;   // 背景
 };
