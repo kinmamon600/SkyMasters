@@ -1,11 +1,9 @@
 #ifndef _GAME_H
 #define _GAME_H
 
+// ライブラリ・ヘッダ
 #include <vector>
 #include <algorithm>
-
-// ライブラリ・ヘッダ
-//#include "../Input/InputManager.h"
 
 // 前方宣言
 class Actor;

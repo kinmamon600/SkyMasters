@@ -1,15 +1,15 @@
 #pragma once
 
 #include "SceneBase.h"
-#include "../Actor/Actor.h"
-#include "../Component/ModelRenderer.h"
-#include "../Game/GameManager.h"
-#include "../Game/ResourceManager/ResourceManager.h"
-#include "../Loader/EnemyLoader.h"
-#include "../Loader/FighterDataLoader.h"
-#include "../Loader/FighterPartsID.h"
+#include "Actor/Actor.h"
+#include "Component/ModelRenderer.h"
+#include "Game/GameManager.h"
+#include "Game/ResourceManager/ResourceManager.h"
+#include "Loader/EnemyLoader.h"
+#include "Loader/FighterDataLoader.h"
+#include "Loader/FighterPartsID.h"
 
-#include<vector>
+#include <vector>
 #include <memory>
 
 /// <summary>

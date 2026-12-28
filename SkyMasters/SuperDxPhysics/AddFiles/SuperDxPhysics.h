@@ -48,17 +48,17 @@ namespace SDP {
 		MeshDatas() : vtxCnt(0), idxCnt(0), vtxData(0), idxData(0) {}
 
 		MeshDatas(unsigned int vtx_cnt, unsigned int idx_cnt, float* vtx_data, unsigned short* idx_data)
-			: vtxCnt(vtx_cnt), idxCnt(idx_cnt), vtxData(vtx_data), idxData(idx_data) {
-		}
+			: vtxCnt(vtx_cnt), idxCnt(idx_cnt), vtxData(vtx_data), idxData(idx_data) {}
 
 		// デストラクタ
 		~MeshDatas() noexcept {}
 
 		// 関数
-		unsigned int GetVtxCnt() { return vtxCnt; };
-		unsigned int GetIdxCnt() { return idxCnt; };
-		float* GetVtxData() { return vtxData; };
-		unsigned short* GetIdxData() { return idxData; };
+		bool Load(unsigned int vtx_cnt, unsigned int idx_cnt, float* vtx_data, unsigned short* idx_data);
+		unsigned int GetVtxCnt();
+		unsigned int GetIdxCnt();
+		float* GetVtxData();
+		unsigned short* GetIdxData();
 	};
 
 	// 初期化関数

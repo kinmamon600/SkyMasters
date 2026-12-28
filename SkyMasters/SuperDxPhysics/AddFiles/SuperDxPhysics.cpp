@@ -37,6 +37,21 @@ const unsigned int RED = GetColor(255, 0, 0);
 const unsigned int GREEN = GetColor(0, 255, 0);
 #endif
 
+// MeshDatas‚Ìƒƒ“ƒoŠÖ”
+bool MeshDatas::Load(unsigned int vtx_cnt, unsigned int idx_cnt, float* vtx_data, unsigned short* idx_data)
+{
+	vtxCnt = vtx_cnt;
+	idxCnt = idx_cnt;
+	vtxData = vtx_data;
+	idxData = idx_data;
+	return true;
+}
+
+unsigned int MeshDatas::GetVtxCnt() { return vtxCnt; }
+unsigned int MeshDatas::GetIdxCnt() { return idxCnt; }
+float* MeshDatas::GetVtxData() { return vtxData; }
+unsigned short* MeshDatas::GetIdxData() { return idxData; }
+
 // ‰Šú‰»ŠÖ”
 bool SDP::PhysicsInit(const VECTOR& size)
 {
@@ -502,7 +517,7 @@ int SDP::CreatePhysicalLargeTriMesh
 	param.flag |= SCE_PFX_MESH_FLAG_OUTPUT_INFO;
 
 	// Apply user data
-	param.userData = (PfxUInt32*)SCE_PFX_UTIL_ALLOC(16, sizeof(PfxUInt32) * datas->GetIdxCnt() / 3);
+	param.userData = (PfxUInt32*)SCE_PFX_UTIL_ALLOC(16, sizeof(PfxUInt32) * (datas->GetIdxCnt() / 3));
 	for (unsigned int i = 0; i < datas->GetIdxCnt() / 3; i++) {
 		param.userData[i] = i;
 	}

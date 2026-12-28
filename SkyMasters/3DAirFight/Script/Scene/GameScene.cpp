@@ -1,4 +1,6 @@
 // ライブラリ・ヘッダ
+#include<string>
+
 #include "GameScene.h"
 #include "SceneManager.h"
 #include "Game/Game.h"
@@ -8,8 +10,6 @@
 #include "Behavior/FightObserver.h"
 #include "Behavior/Enemy/Cannon.h"
 #include "Loader/FighterDataLoader.h"
-
-#include<string>
 
 // コンポーネントたち
 #include "Component/SkyboxRenderer.h"
@@ -41,7 +41,7 @@ bool GameScene::Load()
 
     // 各画像の読み込み
     m_reticleImgHandle = LoadGraph("../Sprites/Reticle.png");
-    m_hpGaugeImgHandle = LoadGraph("../Sprites/Bom.png");
+    m_hpGaugeImgHandle = LoadGraph("../Sprites/UI_PlayerHP.png");
 
     m_resource = p_resourceManager->GetGameSceneResource();
 
