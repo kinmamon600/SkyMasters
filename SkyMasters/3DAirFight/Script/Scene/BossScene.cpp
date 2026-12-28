@@ -173,6 +173,7 @@ void BossScene::Initialize()
         m_bossTr = new Transform(m_bossObj.get());
         VECTOR pos = data.position;
         pos.y += WorldSettings::FloorHeight;
+        pos.y += 5000;
         m_bossTr->SetPosition(pos);
         m_bossTr->SetRotation(data.rotation);
 
@@ -194,12 +195,6 @@ void BossScene::Initialize()
     {
         // ボスは別で生成するのでスキップ
         if (data.enemyID == 2) continue;
-        /*if (data.enemyID == 1) continue;
-        if (data.enemyID == 3) continue;
-        if (data.enemyID == 4) continue;
-        if (data.enemyID == 5) continue;
-        if (data.enemyID == 6) continue;
-        if (data.enemyID == 7) continue;*/
 
         // アクターの生成
         Actor* enemy_obj = new Actor(p_sceneManager->GetGame());
@@ -236,6 +231,7 @@ void BossScene::Initialize()
             break;
 
         case 4:  // LowerArmar
+            //enemyModel->SetScale(VGet(0.1f, 0.1f, 0.1f));
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
             break;
@@ -246,11 +242,13 @@ void BossScene::Initialize()
             break;
 
         case 6:  // DualCannon
+            enemyModel->SetScale(VGet(10.0f, 10.0f, 10.0f));
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
             break;
 
         case 7:  // TripleCannonv
+            enemyModel->SetScale(VGet(10.0f, 10.0f, 10.0f));
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
             break;
