@@ -25,8 +25,9 @@ private:
     std::unique_ptr<Actor> m_buttonManagerObject;    // ボタンマネージャー
 
     // 画像ハンドル
-    int startHandle = -1;        // スタートボタン
-    int endHandle = -1;          // エンドボタン
-    int backgroundHandle = -1;   // 背景
-    int titleHandle = -1;        // タイトルロゴ
+    int m_startHandle = -1;        // スタートボタン
+    int m_bossHandle = -1;         // ボスボタン
+    int m_endHandle = -1;          // エンドボタン
+    int m_backgroundHandle = -1;   // 背景
+    int m_titleHandle = -1;        // タイトルロゴ
 };

@@ -20,3 +20,27 @@ int GameManager::GetPlayerNum()
 {
     return m_playerNum;
 }
+
+// プレイヤーの勝敗をセット
+void GameManager::SetPlayerWin(bool win)
+{
+    m_win = win;
+}
+
+// プレイヤーの勝敗をゲット
+bool GameManager::GetPlayerWin()
+{
+    return m_win;
+}
+
+// プレイモードをセット
+void GameManager::SetPlayMode(PlayMode mode)
+{
+    m_playMode = mode;
+}
+
+// プレイモードをゲット
+PlayMode GameManager::GetPlayMode()
+{
+    return m_playMode;
+}

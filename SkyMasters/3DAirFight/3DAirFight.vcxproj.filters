@@ -121,7 +121,12 @@
     <ClCompile Include="Script\Component\BillboardEffect.cpp" />
     <ClCompile Include="Script\Component\MeshCollider.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\LockOnIcon.cpp" />
+<<<<<<< HEAD
     <ClCompile Include="Script\Behavior\Fighter\FighterHPGauge.cpp" />
+=======
+    <ClCompile Include="Script\Scene\ResultScene.cpp" />
+    <ClCompile Include="Script\Behavior\ButtonManager\ResultButtonManager.cpp" />
+>>>>>>> keigon/ResultScene
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -265,6 +270,11 @@
     <ClInclude Include="Script\Component\BillboardEffect.h" />
     <ClInclude Include="Script\Component\MeshCollider.h" />
     <ClInclude Include="Script\Behavior\Fighter\LockOnIcon.h" />
+<<<<<<< HEAD
     <ClInclude Include="Script\Behavior\Fighter\FighterHPGauge.h" />
+=======
+    <ClInclude Include="Script\Scene\ResultScene.h" />
+    <ClInclude Include="Script\Behavior\ButtonManager\ResultButtonManager.h" />
+>>>>>>> keigon/ResultScene
   </ItemGroup>
 </Project>

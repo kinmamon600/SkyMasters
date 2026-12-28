@@ -23,10 +23,8 @@ FighterPickButtonManager::FighterPickButtonManager(Actor* owner,
 		m_bodyObject(body),
 		m_wingObject(wing),
 		m_diffObject(diffuser),
-		m_load(loader)
-{
-	sb = base;
-}
+		m_load(loader),
+		m_sb(base){}
 
 
 void FighterPickButtonManager::Update()
@@ -113,7 +111,7 @@ void FighterPickButtonManager::Update()
 
 		if (pickParts == partsNum)
 		{
-			sb->RequestSceneChange();
+			m_sb->RequestSceneChange();
 			return;
 		}
 

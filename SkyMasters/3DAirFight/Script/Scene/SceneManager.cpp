@@ -14,6 +14,7 @@
 #include "MenuScene.h"
 #include "FighterPickScene.h"
 #include "BossScene.h"
+#include "ResultScene.h"
 
 // デストラクタ
 SceneManager::~SceneManager()
@@ -90,6 +91,10 @@ void SceneManager::CreateScene()
 
 	case SceneType::BossScene:
 		p_currentScene = std::make_unique<BossScene>(this, p_game->GetGameManager(), p_game->GetResourceManager());
+		break;
+
+	case SceneType::ResultScene:
+		p_currentScene = std::make_unique<ResultScene>(this, p_game->GetGameManager(), p_game->GetResourceManager());
 		break;
 
 	case SceneType::Exit:

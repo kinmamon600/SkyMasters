@@ -7,6 +7,7 @@
 // 前方宣言
 class Actor;
 class SceneBase;
+class GameManager;
 
 /// <summary>
 /// 戦闘を監視するクラス
@@ -15,8 +16,8 @@ class FightObserver : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	FightObserver(Actor* owner, unsigned short players_num, unsigned short defeat_enemies, SceneBase* scene)
-		: MonoBehavior(owner), m_playersNum(players_num), m_alivePlayersNum(players_num), m_defeatEnemiesNum(defeat_enemies), p_scene(scene) {};
+	FightObserver(Actor* owner, unsigned short players_num, unsigned short defeat_enemies, SceneBase* scene,GameManager* gameManager)
+		: MonoBehavior(owner), m_playersNum(players_num), m_alivePlayersNum(players_num), m_defeatEnemiesNum(defeat_enemies), p_scene(scene),p_gameManager(gameManager) {};
 
 	// デストラクタ
 	~FightObserver() {};
@@ -39,6 +40,8 @@ private:
 
 	// 現在シーン
 	SceneBase* p_scene;
+
+	GameManager* p_gameManager;
 };
 
 #endif
