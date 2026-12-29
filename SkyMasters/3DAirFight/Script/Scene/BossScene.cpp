@@ -23,6 +23,7 @@
 #include "Behavior/Fighter/FighterAttack.h"
 #include "Behavior/Fighter/FighterParts.h"
 #include "Behavior/Fighter/FighterHPGauge.h"
+#include "Behavior/Fighter/PlayerIconController.h"
 #include "Component/Sound.h"
 #include "Component/Billboard.h"
 #include "Behavior/BulletParameters.h"
@@ -46,6 +47,11 @@ bool BossScene::Load()
     m_lockOnIconImgHandle = LoadGraph("../Sprites/UI_LockOnIcon.png");
     m_hpGaugeImgHandle = LoadGraph("../Sprites/UI_PlayerHP.png");
     m_hpFrameImgHandle = LoadGraph("../Sprites/UI_PlayerHPFrame.png");
+
+    for (unsigned short i = 0; i < p_gameManager->GetPlayerNum(); ++i)
+    {
+        m_playerIconImgHandles[i] = LoadGraph(("../Sprites/UI_P" + std::to_string(i + 1) + "Icon.png").c_str());
+    }
 
     m_resource = p_resourceManager->GetBossSceneResource();
 
@@ -124,6 +130,21 @@ void BossScene::Initialize()
                     fighter_atk->AddMuzzle(VAdd(diffuser_offset, diff_data.position.at(l)));
                 }
             }
+        }
+    }
+
+    // プレイヤーアイコンの設定
+    for (unsigned short i = 0; i < p_gameManager->GetPlayerNum(); ++i)
+    {
+        if (p_gameManager->GetPlayerNum() == 1) { break; }
+
+        Actor* cam_act = p_players.at(i)->GetComponent<Fighter>()->GetCameraActor();
+        PlayerIconController* controller = new PlayerIconController(cam_act);
+
+        for (unsigned short j = 0; j < p_gameManager->GetPlayerNum(); ++j)
+        {
+            if (i == j) { continue; }
+            controller->AddOtherPlayer(p_players.at(j), m_playerIconImgHandles[j]);
         }
     }
 

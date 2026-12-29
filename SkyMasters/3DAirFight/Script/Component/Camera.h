@@ -65,6 +65,9 @@ public:
 	// ワールド座標を画面座標に変換
 	VECTOR ConvPos2Disp(VECTOR world_pos);
 
+	// ワールド座標を画面座標に変換
+	VECTOR ConvPos2Disp(VECTOR world_pos, short min_x, short min_y, short max_x, short max_y);
+
 private:
 	// カメラの座標
 	VECTOR m_position = VGet(0.0f, 0.0f, 0.0f);

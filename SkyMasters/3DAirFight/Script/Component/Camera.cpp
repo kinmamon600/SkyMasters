@@ -101,10 +101,34 @@ float Camera::GetFOV() const
 VECTOR Camera::ConvPos2Disp(VECTOR world_pos)
 {
 	// カメラ設定
-	SetDrawArea(m_dispArea_minX, m_dispArea_minY, m_dispArea_maxX, m_dispArea_maxY);
+	//SetDrawArea(m_dispArea_minX, m_dispArea_minY, m_dispArea_maxX, m_dispArea_maxY);
 	SetCameraScreenCenter(m_dispCenterX, m_dispCenterY);
 	SetCameraPositionAndTargetAndUpVec(m_position, m_target, m_up);
 
 	// 座標取得
-	return ConvWorldPosToScreenPos(world_pos);
+	VECTOR disp_pos = ConvWorldPosToScreenPos(world_pos);
+	if (disp_pos.x < m_dispArea_minX || disp_pos.x > m_dispArea_maxX ||
+		disp_pos.y < m_dispArea_minY || disp_pos.y > m_dispArea_maxY)
+	{
+		disp_pos.z = 2.0f;
+	}
+	return disp_pos;
+}
+
+// ワールド座標を画面座標に変換
+VECTOR Camera::ConvPos2Disp(VECTOR world_pos, short min_x, short min_y, short max_x, short max_y)
+{
+	// カメラ設定
+	//SetDrawArea(m_dispArea_minX, m_dispArea_minY, m_dispArea_maxX, m_dispArea_maxY);
+	SetCameraScreenCenter(m_dispCenterX, m_dispCenterY);
+	SetCameraPositionAndTargetAndUpVec(m_position, m_target, m_up);
+
+	// 座標取得
+	VECTOR disp_pos = ConvWorldPosToScreenPos(world_pos);
+	if ((disp_pos.x < (float)(m_dispArea_minX + min_x)) || (disp_pos.x > (float)(m_dispArea_maxX - max_x)) ||
+		(disp_pos.y < (float)(m_dispArea_minY + min_y)) || (disp_pos.y > (float)(m_dispArea_maxY - max_y)))
+	{
+		disp_pos.z = 2.0f;
+	}
+	return disp_pos;
 }

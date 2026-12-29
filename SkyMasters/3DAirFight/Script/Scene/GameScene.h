@@ -47,9 +47,10 @@ private:
     GameSceneResource m_resource;
 
     // 画像ハンドル
-    int m_reticle1ImgHandle = -1;   // レティクルの画像ハンドル
+    int m_reticle1ImgHandle = -1;                       // レティクルの画像ハンドル
     int m_reticle2ImgHandle = -1;
-    int m_lockOnIconImgHandle = -1; // ロックオンアイコンの画像ハンドル
-    int m_hpGaugeImgHandle = -1;    // HPゲージの画像ハンドル
-    int m_hpFrameImgHandle = -1;    // HPゲージのフレームの画像ハンドル
+    int m_lockOnIconImgHandle = -1;                     // ロックオンアイコンの画像ハンドル
+    int m_hpGaugeImgHandle = -1;                        // HPゲージの画像ハンドル
+    int m_hpFrameImgHandle = -1;                        // HPゲージのフレームの画像ハンドル
+    int m_playerIconImgHandles[4] = { -1, -1, -1, -1 }; // プレイヤーアイコンの画像ハンドル
 };
