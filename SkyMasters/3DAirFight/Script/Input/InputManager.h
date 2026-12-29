@@ -108,8 +108,8 @@ public:
 	// コントローラが切断されたかを返す
 	bool WasControllerRemoved() const;
 
-	// コントローラの接続設定画面を表示する
-	void DispControllerSettingsWindow();
+	// コントローラの接続設定
+	void ControllerSettings();
 
 private:
 	// ゲームのポインタ
@@ -125,7 +125,7 @@ private:
 	unsigned short m_connectedControllerNum = 0;
 
 	// 想定されるコントローラ数
-	unsigned short m_expectedControllerNum = 0;
+	unsigned short m_expectedControllerNum = 1;
 
 	// コントローラが追加接続されたか
 	bool m_wasControllerAdded = false;

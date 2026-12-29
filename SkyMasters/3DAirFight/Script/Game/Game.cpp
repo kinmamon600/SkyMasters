@@ -38,8 +38,8 @@ bool Game::Update()
 
 	// 入力の更新
 	// falseが返ってきたとき(コントローラが減った時等)は以降の処理を行わない
-	//if (!UpdateInput()) { return; }
-	UpdateInput();
+	if (!UpdateInput()) { return true; }
+	//UpdateInput();
 
 	for (auto actor : p_actors)
 	{
@@ -249,7 +249,7 @@ bool Game::UpdateInput()
 	// 変わりにコントローラの接続画面を表示
 	if (p_inputManager->WasControllerRemoved())
 	{
-		p_inputManager->DispControllerSettingsWindow();
+		p_inputManager->ControllerSettings();
 		return false;
 	}
 
@@ -260,7 +260,9 @@ bool Game::UpdateInput()
 	// 変わりにコントローラの接続画面を表示
 	if (p_inputManager->WasControllerRemoved())
 	{
-		p_inputManager->DispControllerSettingsWindow();
+		p_inputManager->ControllerSettings();
 		return false;
 	}
+
+	return true;
 }

@@ -354,10 +354,34 @@ bool InputManager::WasControllerRemoved() const
 	return m_wasControllerRemoved;
 }
 
-// コントローラの接続設定画面を表示する
-void InputManager::DispControllerSettingsWindow()
+// コントローラの接続設定
+void InputManager::ControllerSettings()
 {
 	DrawString(0, 540, "コントローラーを接続してください", GetColor(255, 255, 255));
+
+	// 接続されているコントローラ数の取得・更新
+	unsigned short current_ctrl_num = GetJoypadNum();
+
+	if (current_ctrl_num > m_connectedControllerNum)
+	{
+		// コントローラ数の増加
+		IncrementController(current_ctrl_num);
+	}
+
+	if (current_ctrl_num < m_connectedControllerNum)
+	{
+		// コントローラ数の減少
+		DecreaseController(current_ctrl_num);
+	}
+
+	// コントローラ数更新
+	m_connectedControllerNum = current_ctrl_num;
+
+	// コントローラが想定数に達したら通常処理に戻る
+	if (m_connectedControllerNum >= m_expectedControllerNum)
+	{
+		m_wasControllerRemoved = false;
+	}
 }
 
 // 入力モード:メニュー時の更新処理
