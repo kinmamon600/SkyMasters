@@ -245,22 +245,12 @@ bool Game::UpdateInput()
 		return true;
 	}
 
-	// 前のフレームから引き続きコントローラ数が減っていたらゲームの実行処理を行わない
-	// 変わりにコントローラの接続画面を表示
-	if (p_inputManager->WasControllerRemoved())
-	{
-		p_inputManager->ControllerSettings();
-		return false;
-	}
-
 	// 入力の更新
 	p_inputManager->Update();
 
-	// このフレームからコントローラ数が減っていたらゲームの実行処理を行わない
-	// 変わりにコントローラの接続画面を表示
+	// コントローラが指定数接続されていないならfalse
 	if (p_inputManager->WasControllerRemoved())
 	{
-		p_inputManager->ControllerSettings();
 		return false;
 	}
 

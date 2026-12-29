@@ -1,4 +1,4 @@
-#include"BossScene.h"
+#include "BossScene.h"
 #include "SceneManager.h"
 #include "Game/Game.h"
 #include "Game/SoundManager/SoundLilst.h"
@@ -6,6 +6,7 @@
 #include "Actor/ActorLayer.h"
 #include "Behavior/FightObserver.h"
 #include "Loader/FighterDataLoader.h"
+#include "Input/InputManager.h"
 
 #include<string>
 
@@ -300,6 +301,9 @@ void BossScene::Execute()
 // 終了
 SceneType BossScene::Terminate()
 {
+    // 想定コントローラ数を1に
+    p_sceneManager->GetGame()->GetInputManager()->SetExpectedControllerNum(1);
+
     // 仮
     return SceneType::ResultScene;
 }

@@ -205,6 +205,7 @@
     <ClCompile Include="Script\Game\SoundManager\SoundManager.cpp" />
     <ClCompile Include="Script\Input\ControllerDeviceData.cpp" />
     <ClCompile Include="Script\Input\ControllerInput.cpp" />
+    <ClCompile Include="Script\Input\ControllerSettings.cpp" />
     <ClCompile Include="Script\Input\ControllerUI.cpp" />
     <ClCompile Include="Script\Input\InputManager.cpp" />
     <ClCompile Include="Script\Math\VariableTransition.cpp" />
@@ -309,6 +310,7 @@
     <ClInclude Include="Script\Game\SoundManager\SoundManager.h" />
     <ClInclude Include="Script\Input\ControllerDeviceData.h" />
     <ClInclude Include="Script\Input\ControllerInput.h" />
+    <ClInclude Include="Script\Input\ControllerSettings.h" />
     <ClInclude Include="Script\Input\ControllerTypeKeyConfiguration.h" />
     <ClInclude Include="Script\Input\ControllerUI.h" />
     <ClInclude Include="Script\Input\InputManager.h" />

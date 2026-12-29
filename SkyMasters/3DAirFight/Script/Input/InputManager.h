@@ -9,6 +9,7 @@
 // 前方宣言
 class ControllerInput;
 class ControllerDeviceData;
+class ControllerSettings;
 class Game;
 
 // 定数
@@ -108,8 +109,14 @@ public:
 	// コントローラが切断されたかを返す
 	bool WasControllerRemoved() const;
 
-	// コントローラの接続設定
-	void ControllerSettings();
+	// コントローラ設定の開始
+	void StartControllerSettings();
+
+	// コントローラ設定の終了
+	void FinishControllerSettings();
+
+	// コントローラの入力配列の入れ替え
+	void ReplacementControllerInput(unsigned short a, unsigned short b);
 
 private:
 	// ゲームのポインタ
@@ -133,6 +140,9 @@ private:
 	// コントローラが切断されたか
 	bool m_wasControllerRemoved = false;
 
+	// コントローラ設定クラスのポインタ
+	ControllerSettings* p_controllerSettings = nullptr;
+
 	// 入力モード:メニュー時の更新処理
 	void UpdateModeMenu();
 
@@ -144,6 +154,9 @@ private:
 
 	// コントローラ数の減少
 	void DecreaseController(int current_num);
+
+	// コントローラの接続設定の更新
+	void UpdateControllerSettings();
 
 	// ２つのコントローラのデバイス情報の一致不一致を判別する
 	bool IsDeviceDataEqual(ControllerDeviceData* data1, ControllerDeviceData* data2);

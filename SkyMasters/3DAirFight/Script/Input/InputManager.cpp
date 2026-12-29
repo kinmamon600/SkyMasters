@@ -3,9 +3,10 @@
 #include <iterator>
 
 #include "InputManager.h"
-#include "../Game/Game.h"
-#include "../Game/ObserverManager/ObserverManager.h"
-#include "../Game/ObserverManager/EventList.h"
+#include "ControllerSettings.h"
+#include "Game/Game.h"
+#include "Game/ObserverManager/ObserverManager.h"
+#include "Game/ObserverManager/EventList.h"
 
 #include "ControllerInput.h"
 #include "ControllerDeviceData.h"
@@ -45,6 +46,13 @@ InputManager::~InputManager()
 // 入力更新
 void InputManager::Update()
 {
+	// コントローラ設定中
+	if (p_controllerSettings != nullptr)
+	{
+		UpdateControllerSettings();
+		return;
+	}
+	
 	// コントローラの増減情報のリセット
 	m_wasControllerAdded = false;
 	m_wasControllerRemoved = false;
@@ -103,7 +111,7 @@ const ControllerInput* InputManager::GetInput(unsigned short player) const
 bool InputManager::GetButton(unsigned short player, Button button) const
 {
 	// プレイヤー番号が範囲外のときfalse
-	if (player > m_connectedControllerNum || player > PLAYER_NUM_MAX)
+	if (player > m_connectedControllerNum || player >= PLAYER_NUM_MAX)
 	{
 		return false;
 	}
@@ -167,7 +175,7 @@ bool InputManager::GetButton(unsigned short player, Button button) const
 bool InputManager::GetButtonDown(unsigned short player, Button button) const
 {
 	// プレイヤー番号が範囲外のときfalse
-	if (player > m_connectedControllerNum || player > PLAYER_NUM_MAX)
+	if (player > m_connectedControllerNum || player >= PLAYER_NUM_MAX)
 	{
 		return false;
 	}
@@ -231,7 +239,7 @@ bool InputManager::GetButtonDown(unsigned short player, Button button) const
 bool InputManager::GetButtonUp(unsigned short player, Button button) const
 {
 	// プレイヤー番号が範囲外のときfalse
-	if (player > m_connectedControllerNum || player > PLAYER_NUM_MAX)
+	if (player > m_connectedControllerNum || player >= PLAYER_NUM_MAX)
 	{
 		return false;
 	}
@@ -295,7 +303,7 @@ bool InputManager::GetButtonUp(unsigned short player, Button button) const
 int InputManager::GetAnalog(unsigned short player, Analog analog) const
 {
 	// プレイヤー番号が範囲外のとき0
-	if (player > m_connectedControllerNum || player > PLAYER_NUM_MAX)
+	if (player > m_connectedControllerNum || player >= PLAYER_NUM_MAX)
 	{
 		return 0;
 	}
@@ -354,34 +362,29 @@ bool InputManager::WasControllerRemoved() const
 	return m_wasControllerRemoved;
 }
 
-// コントローラの接続設定
-void InputManager::ControllerSettings()
+// コントローラ設定の開始
+void InputManager::StartControllerSettings()
 {
-	DrawString(0, 540, "コントローラーを接続してください", GetColor(255, 255, 255));
-
-	// 接続されているコントローラ数の取得・更新
-	unsigned short current_ctrl_num = GetJoypadNum();
-
-	if (current_ctrl_num > m_connectedControllerNum)
+	if (p_controllerSettings == nullptr)
 	{
-		// コントローラ数の増加
-		IncrementController(current_ctrl_num);
+		p_controllerSettings = new ControllerSettings(this);
 	}
+}
 
-	if (current_ctrl_num < m_connectedControllerNum)
-	{
-		// コントローラ数の減少
-		DecreaseController(current_ctrl_num);
-	}
+// コントローラ設定の終了
+void InputManager::FinishControllerSettings()
+{
+	delete p_controllerSettings;
+	p_controllerSettings = nullptr;
 
-	// コントローラ数更新
-	m_connectedControllerNum = current_ctrl_num;
+	m_wasControllerRemoved = false;
+}
 
-	// コントローラが想定数に達したら通常処理に戻る
-	if (m_connectedControllerNum >= m_expectedControllerNum)
-	{
-		m_wasControllerRemoved = false;
-	}
+// コントローラの入力配列の入れ替え
+void InputManager::ReplacementControllerInput(unsigned short a, unsigned short b)
+{
+	if (a >= m_expectedControllerNum || b >= m_expectedControllerNum) { return; }
+	std::swap(p_controllerInputs[a], p_controllerInputs[b]);
 }
 
 // 入力モード:メニュー時の更新処理
@@ -570,9 +573,46 @@ void InputManager::IncrementController(int current_num)
 // コントローラ数の減少
 void InputManager::DecreaseController(int current_num)
 {
-	// 増加した事を通知・保持
+	// 減少した事を通知・保持
 	p_game->GetObserverManager()->Notify(EventList::DecController);
 	m_wasControllerRemoved = true;
+
+	StartControllerSettings();
+}
+
+// コントローラの接続設定の更新
+void InputManager::UpdateControllerSettings()
+{
+	// 接続されているコントローラ数の取得・更新
+	unsigned short current_ctrl_num = GetJoypadNum();
+
+	DrawString((GetNowCount() / 5) % 1800, 600, "処理の停止確認用", GetColor(255, 255, 0));
+
+	if (current_ctrl_num > m_connectedControllerNum)
+	{
+		// コントローラ数の増加
+		IncrementController(current_ctrl_num);
+	}
+
+	if (current_ctrl_num < m_connectedControllerNum)
+	{
+		// コントローラ数の減少
+		DecreaseController(current_ctrl_num);
+	}
+
+	// コントローラ数更新
+	m_connectedControllerNum = current_ctrl_num;
+
+	for (unsigned short i = 0; i < m_connectedControllerNum; ++i)
+	{
+		if (i >= PLAYER_NUM_MAX) { break; }
+		p_controllerInputs[i]->Update();
+	}
+
+	if (p_controllerSettings != nullptr)
+	{
+		p_controllerSettings->Update();
+	}
 }
 
 // ２つのコントローラのデバイス情報の一致不一致を判別する

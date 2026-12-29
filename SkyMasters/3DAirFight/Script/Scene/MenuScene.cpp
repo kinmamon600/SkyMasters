@@ -1,17 +1,18 @@
-#include"DxLib.h"
-#include"MenuScene.h"
-#include"SceneManager.h"
-#include"../Game/GameManager.h"
-#include"../Screen/Screen.h"
-#include"../Component/Transform.h"
-#include"../Component/Sound.h"
-#include"../Component/BackgroundRenderer.h"
-#include"../Component/Input.h"
-#include"../Component/Camera.h"
-#include"../Component/Canvas/Canvas.h"
-#include"../Component/Canvas/Button.h"
-#include"../Component/Canvas/Image.h"
-#include"../Behavior/ButtonManager/MenuButtonManager.h"
+#include "DxLib.h"
+#include "MenuScene.h"
+#include "SceneManager.h"
+#include "Input/InputManager.h"
+#include "Game/GameManager.h"
+#include "Screen/Screen.h"
+#include "Component/Transform.h"
+#include "Component/Sound.h"
+#include "Component/BackgroundRenderer.h"
+#include "Component/Input.h"
+#include "Component/Camera.h"
+#include "Component/Canvas/Canvas.h"
+#include "Component/Canvas/Button.h"
+#include "Component/Canvas/Image.h"
+#include "Behavior/ButtonManager/MenuButtonManager.h"
 
 bool MenuScene::Load()
 {
@@ -78,6 +79,7 @@ SceneType MenuScene::Terminate()
 	MenuButtonManager* bmComp = m_buttonManager->GetComponent<MenuButtonManager>();
 	short playerNum = bmComp->GetPlayerNum();
 	p_gameManager->SetPlayerNum(playerNum);
+	p_sceneManager->GetGame()->GetInputManager()->SetExpectedControllerNum(playerNum);
 
 	if (bmComp->m_ok)
 	{

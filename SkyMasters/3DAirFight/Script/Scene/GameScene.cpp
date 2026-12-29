@@ -10,6 +10,7 @@
 #include "Behavior/FightObserver.h"
 #include "Behavior/Enemy/Cannon.h"
 #include "Loader/FighterDataLoader.h"
+#include "Input/InputManager.h"
 
 // コンポーネントたち
 #include "Component/SkyboxRenderer.h"
@@ -258,6 +259,9 @@ void GameScene::Execute()
 // 終了
 SceneType GameScene::Terminate()
 {
+    // 想定コントローラ数を1に
+    p_sceneManager->GetGame()->GetInputManager()->SetExpectedControllerNum(1);
+
     // 仮
     return SceneType::TitleScene;
 }

@@ -89,6 +89,7 @@
     <ClCompile Include="Script\Scene\GameScene.cpp" />
     <ClCompile Include="Script\Scene\TitleScene.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\PlayerIconController.cpp" />
+    <ClCompile Include="Script\Input\ControllerSettings.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -199,5 +200,6 @@
     <ClInclude Include="Script\Screen\Screen.h" />
     <ClInclude Include="Script\World\WorldSettings.h" />
     <ClInclude Include="Script\Behavior\Fighter\PlayerIconController.h" />
+    <ClInclude Include="Script\Input\ControllerSettings.h" />
   </ItemGroup>
 </Project>
