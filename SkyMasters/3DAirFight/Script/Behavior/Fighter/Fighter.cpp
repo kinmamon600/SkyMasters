@@ -284,6 +284,9 @@ void Fighter::Die()
 	// 自身の非表示化
 	ModelRenderer* fighter_mr = m_owner->GetComponent<ModelRenderer>();
 	fighter_mr->SetIsVisible(false);
+
+	// 死亡を通知
+	Notify(EventList::FighterDead);
 }
 
 // HPゲージの表示更新

@@ -225,7 +225,7 @@ void GameScene::Initialize()
 
     // オブザーバの生成
     Actor* observer = new Actor(p_sceneManager->GetGame());
-    new FightObserver(observer, 4, enemyInstanceCount - deadEnemy, this, p_gameManager);
+    new FightObserver(observer, p_gameManager->GetPlayerNum(), enemyInstanceCount - deadEnemy, this, p_gameManager);
 }
 
 // 更新
