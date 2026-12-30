@@ -74,6 +74,7 @@ bool FighterPickScene::Load()
 
     pickUI = LoadGraph("../Sprites/FighterPick_UI.png");
     backgroundHandle = LoadGraph("../Sprites/FighterPick_Background.png");
+    m_operatingInstructionsHandle = LoadGraph("../Sprites/UI_OperatingInstructions_FighterPick.png");
 
     // 機体のテクスチャマスク設定
     int dif_tx = LoadGraph("../Texture/FighterTextureCo.png");
@@ -239,6 +240,21 @@ void FighterPickScene::Initialize()
     Actor* bgm = new Actor(p_sceneManager->GetGame());
     Sound* bgmComp = new Sound(bgm);
     bgmComp->PlayBGM(BGM::FighterPick);
+
+    // 操作方法
+    Actor* operatingInstructions = new Actor(p_sceneManager->GetGame());
+    Image* operatingInstructionsImg = new Image(operatingInstructions, canvas);
+    operatingInstructionsImg->SetGrphHandle(m_operatingInstructionsHandle);
+    Transform* operatingInstructionsTr = new Transform(operatingInstructions);
+
+    if (p_gameManager->GetPlayerNum() < 3)
+    {
+        operatingInstructionsTr->SetPosition(VGet(Screen::Width / 2, Screen::Height + m_operatingInstructionsOffsetY, 0.0f));
+    }
+    else
+    {
+        operatingInstructionsTr->SetPosition(VGet(Screen::Width / 2, Screen::Height / 2, 0.0f));
+    }
 }
 
 // 更新

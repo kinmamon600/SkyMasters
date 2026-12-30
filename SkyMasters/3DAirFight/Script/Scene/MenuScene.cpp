@@ -23,6 +23,7 @@ bool MenuScene::Load()
 	m_buttonHandle[3] = LoadGraph("../Sprites/UI_4P.png");
 	m_backgroundHandle = LoadGraph("../Sprites/Title_Background.png");
 	m_selectLogoHandle = LoadGraph("../Sprites/UI_SelectPlayers.png");
+	m_operatingInstructionsHandle = LoadGraph("../Sprites/UI_OperatingInstructions_Menu.png");
 
 	return true;
 }
@@ -67,6 +68,12 @@ void MenuScene::Initialize()
 	BackgroundRenderer* backComp = new BackgroundRenderer(back);
 	backComp->SetGrphHandle(m_backgroundHandle);
 
+	// 操作方法
+	Actor* operatingInstructions = new Actor(p_sceneManager->GetGame());
+	Image* operatingInstructionsImg = new Image(operatingInstructions, canvas);
+	operatingInstructionsImg->SetGrphHandle(m_operatingInstructionsHandle);
+	Transform* operatingInstructionsTr = new Transform(operatingInstructions);
+	operatingInstructionsTr->SetPosition(VGet(Screen::Width / 2, Screen::Height + m_operatingInstructionsOffsetY, 0.0f));
 }
 
 void MenuScene::Execute()

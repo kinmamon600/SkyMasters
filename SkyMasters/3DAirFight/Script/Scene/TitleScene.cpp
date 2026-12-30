@@ -22,6 +22,7 @@ bool TitleScene::Load()
 	m_endHandle = LoadGraph("../Sprites/Button_END.png");
 	m_backgroundHandle = LoadGraph("../Sprites/Title_Background.png");
 	m_titleHandle = LoadGraph("../Sprites/Title.png");
+	m_operatingInstructionsHandle = LoadGraph("../Sprites/UI_OperatingInstructions_Title.png");
 
 	return true;
 }
@@ -86,6 +87,13 @@ void TitleScene::Initialize()
 	Actor* bgm = new Actor(p_sceneManager->GetGame());
 	Sound* bgmComp = new Sound(bgm);
 	bgmComp->PlayBGM(BGM::Title);
+
+	// ‘€ì•û–@
+	Actor* operatingInstructions = new Actor(p_sceneManager->GetGame());
+	Image* operatingInstructionsImg = new Image(operatingInstructions, canvas);
+	operatingInstructionsImg->SetGrphHandle(m_operatingInstructionsHandle);
+	Transform* operatingInstructionsTr = new Transform(operatingInstructions);
+	operatingInstructionsTr->SetPosition(VGet(Screen::Width / 2, Screen::Height + m_operatingInstructionsOffsetY, 0.0f));
 }
 
 // XV

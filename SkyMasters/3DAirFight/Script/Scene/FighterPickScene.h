@@ -56,4 +56,8 @@ private:
 
     int pickUI = -1;
     int backgroundHandle = -1;
+    int m_operatingInstructionsHandle = -1; // 操作方法
+
+    // 操作方法の表示位置Y方向オフセット
+    short m_operatingInstructionsOffsetY = -94;
 };
