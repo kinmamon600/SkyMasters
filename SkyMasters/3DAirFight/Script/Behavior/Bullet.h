@@ -36,6 +36,9 @@ public:
 protected:
 	// 弾のパラメータ
 	BulletParameters m_params = {};
+
+	// 速度の更新（派生クラスでオーバーライド）
+	virtual void UpdateVelocity() {}
 };
 
 #endif

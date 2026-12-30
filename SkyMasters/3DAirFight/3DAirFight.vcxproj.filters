@@ -90,6 +90,7 @@
     <ClCompile Include="Script\Scene\TitleScene.cpp" />
     <ClCompile Include="Script\Behavior\Fighter\PlayerIconController.cpp" />
     <ClCompile Include="Script\Input\ControllerSettings.cpp" />
+    <ClCompile Include="Script\Behavior\HomingBullet.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\SuperDxPhysics\AddFiles\pfx_high_level_include.h" />
@@ -201,5 +202,6 @@
     <ClInclude Include="Script\World\WorldSettings.h" />
     <ClInclude Include="Script\Behavior\Fighter\PlayerIconController.h" />
     <ClInclude Include="Script\Input\ControllerSettings.h" />
+    <ClInclude Include="Script\Behavior\HomingBullet.h" />
   </ItemGroup>
 </Project>

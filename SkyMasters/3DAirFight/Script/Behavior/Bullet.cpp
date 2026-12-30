@@ -26,6 +26,8 @@ Bullet::Bullet(Actor* owner, BulletParameters params)
 // XV
 void Bullet::Update()
 {
+	UpdateVelocity();
+
 	Transform* tr = m_owner->GetComponent<Transform>();
 
 	VECTOR pos = tr->GetPosition();

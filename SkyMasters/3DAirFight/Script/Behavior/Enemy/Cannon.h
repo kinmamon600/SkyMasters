@@ -6,6 +6,7 @@
 
 #include "Behavior/BulletParameters.h"
 
+
 /// <summary>
 /// 敵 : 砲台
 /// </summary>
@@ -18,14 +19,11 @@ public:
 	// デストラクタ
 	~Cannon() override;
 
-	// 更新処理
-	void Update() override;
-
-	// コライダーがアタッチされている時、接触時に呼ばれる
-	//void IsContact(const Actor* other) override;
-
 	// プレイヤーを検知したときに呼ばれる
 	void DetectPlayer(Actor* p_player);
+
+	// クールタイムのセット
+	void SetCt(float ct);
 
 private:
 	// 検知範囲
@@ -35,7 +33,7 @@ private:
 	Actor* p_detector;
 
 	// クールタイム
-	float m_ct = 0.5f;
+	float m_ct = 0.6f;
 
 	// クールタイムのカウント開始時間
 	float m_countStartTime;
@@ -48,4 +46,10 @@ private:
 
 	// 攻撃
 	void Attack(Actor* target);
+
+	// 通常弾の生成
+	void CreateNormalBullet(VECTOR vec,VECTOR pos);
+
+	// 追尾弾の生成
+	void CreateHomingBullet(VECTOR vec, VECTOR pos, Actor* target);
 };
