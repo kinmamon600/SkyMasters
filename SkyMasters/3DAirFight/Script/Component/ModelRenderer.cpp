@@ -1,8 +1,9 @@
 // ライブラリ・ヘッダ
 #include "ModelRenderer.h"
+#include "ComponentUpdateOrder.h"
 #include "Transform.h"
-#include "../Actor/Actor.h"
-#include "../World/WorldSettings.h"
+#include "Actor/Actor.h"
+#include "World/WorldSettings.h"
 
 // コンストラクタ
 ModelRenderer::ModelRenderer(Actor* owner) : Component(owner, static_cast<int>(ComponentUpdateOrder::ModelRenderer))

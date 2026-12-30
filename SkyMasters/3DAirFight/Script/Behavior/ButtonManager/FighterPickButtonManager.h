@@ -1,12 +1,11 @@
 #pragma once
-#include"../../Actor/Actor.h"
-#include"../../Component/Component.h"
-#include"../../Component/ComponentUpdateOrder.h"
-#include"../../Component/Input.h"
-#include"../../Scene/SceneBase.h"
-#include"../../Loader/FighterDataLoader.h"
+#include "Behavior/MonoBehavior.h"
+#include "Scene/SceneBase.h"
+#include "Loader/FighterDataLoader.h"
 
-class FighterPickButtonManager : public Component
+class Actor;
+
+class FighterPickButtonManager : public MonoBehavior
 {
 public:
 	FighterPickButtonManager(Actor* owner,

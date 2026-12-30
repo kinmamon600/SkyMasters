@@ -1,5 +1,6 @@
 // ライブラリ・ヘッダ
 #include "MonoBehavior.h"
+#include "Component/ComponentUpdateOrder.h"
 #include "SuperDxPhysics.h"
 #include "Component/PhysicsCollider.h"
 #include "Game/Game.h"

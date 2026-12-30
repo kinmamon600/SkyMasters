@@ -1,7 +1,6 @@
 #pragma once
 
 // ライブラリ・ヘッダ
-#include <memory>
 #include "EnemyBase.h"
 
 #include "Behavior/BulletParameters.h"

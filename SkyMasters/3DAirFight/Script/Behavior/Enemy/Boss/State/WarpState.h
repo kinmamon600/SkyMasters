@@ -1,15 +1,18 @@
 #pragma once
+#include<vector>
+#include "DxLib.h"
+
 #include"StateBase.h"
-#include"../Strategey/MoveStrategyManager.h"
-#include"StateManager.h"
-#include"Actor/Actor.h"
 
 class Boss;
+class StateManager;
+class MoveStrategyManager;
+class Actor;
 
 class WarpState : public StateBase
 {
 public:
-	WarpState(StateManager* state);
+	WarpState(StateManager* state, MoveStrategyManager* strategy);
 
 	~WarpState(){}
 
@@ -22,13 +25,10 @@ public:
 	// 終了
 	void Terminate()override;
 private:
-	// ステート管理クラス
-	StateManager* p_stateManager;
-
 	// ストラテジー管理クラス
 	MoveStrategyManager* p_strategyManager;
 
 	std::vector<Actor*> p_fighter;
 
-	VECTOR m_warpPoint;
+	VECTOR m_warpPoint = VGet(0.0f,0.0f,0.0f);
 };

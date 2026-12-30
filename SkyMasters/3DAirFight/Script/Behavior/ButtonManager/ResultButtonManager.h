@@ -1,15 +1,14 @@
 #pragma once
-#include "Component/Component.h"
-#include "Component/ComponentUpdateOrder.h"
+#include"Behavior/MonoBehavior.h"
 
 class Actor;
 class SceneBase;
 
-class ResultButtonManager : public Component
+class ResultButtonManager : public MonoBehavior
 {
 public:
 	ResultButtonManager(Actor* owner,SceneBase* base)
-		:Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour)),m_sb(base) {}
+		:MonoBehavior(owner),m_sb(base) {}
 
 	void Update()override;
 

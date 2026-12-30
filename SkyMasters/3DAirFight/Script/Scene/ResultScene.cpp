@@ -1,3 +1,5 @@
+#include"DxLib.h"
+
 #include "ResultScene.h"
 #include "SceneManager.h"
 #include "Game/GameManager.h"
@@ -10,8 +12,6 @@
 #include "Component/Canvas/Canvas.h"
 #include "Component/Canvas/Image.h"
 #include "Behavior/ButtonManager/ResultButtonManager.h"
-
-#include"DxLib.h"
 
 // 読み込み
 bool ResultScene::Load()

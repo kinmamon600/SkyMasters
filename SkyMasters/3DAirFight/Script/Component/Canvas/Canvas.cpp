@@ -1,4 +1,5 @@
 #include"Canvas.h"
+#include"../ComponentUpdateOrder.h"
 
 Canvas::Canvas(Actor* owner, short x, short y, short w, short h)
 	:Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour))

@@ -1,5 +1,4 @@
 #pragma once
-#include "DxLib.h"
 #include "Component.h"
 #include "ComponentUpdateOrder.h"
 #include "../Game/SoundManager/SoundLilst.h"

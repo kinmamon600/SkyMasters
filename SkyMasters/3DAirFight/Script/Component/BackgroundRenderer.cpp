@@ -1,4 +1,5 @@
-#include"../Actor/Actor.h"
+#include "DxLib.h"
+
 #include"BackgroundRenderer.h"
 
 BackgroundRenderer::~BackgroundRenderer()

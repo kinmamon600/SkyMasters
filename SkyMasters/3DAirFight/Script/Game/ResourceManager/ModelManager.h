@@ -3,7 +3,7 @@
 
 #include "../Game.h"
 #include "../GameManager.h"
-#include "../../Loader/EnemyLoader.h"
+#include "Loader/EnemyLoader.h"
 
 struct GameSceneModel
 {

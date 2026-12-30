@@ -1,24 +1,22 @@
 // ライブラリ・ヘッダ
 #include<string>
+#include"DxLib.h"
 
 #include "GameScene.h"
 #include "SceneManager.h"
 #include "Game/Game.h"
 #include "Game/SoundManager/SoundLilst.h"
 #include "World/WorldSettings.h"
+#include "Actor/Actor.h"
 #include "Actor/ActorLayer.h"
 #include "Behavior/FightObserver.h"
 #include "Behavior/Enemy/Cannon.h"
 #include "Loader/FighterDataLoader.h"
 #include "Input/InputManager.h"
 
-// コンポーネントたち
 #include "Component/SkyboxRenderer.h"
-#include "Component/SpriteRenderer.h"
 #include "Component/ModelRenderer.h"
 #include "Component/Transform.h"
-#include "Component/Camera.h"
-#include "Component/Input.h"
 #include "Component/PhysicsColliderSphere.h"
 #include "Component/PhysicsColliderBox.h"
 #include "Component/PhysicsColliderCylinder.h"
@@ -29,7 +27,6 @@
 #include "Behavior/Fighter/PlayerIconController.h"
 #include "Component/Sound.h"
 
-#include "Component/Billboard.h"
 
 #include "Behavior/BulletParameters.h"
 
@@ -263,5 +260,5 @@ SceneType GameScene::Terminate()
     p_sceneManager->GetGame()->GetInputManager()->SetExpectedControllerNum(1);
 
     // 仮
-    return SceneType::TitleScene;
+    return SceneType::ResultScene;
 }

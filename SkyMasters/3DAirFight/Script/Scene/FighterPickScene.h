@@ -1,12 +1,12 @@
 #pragma once
+#include<vector>
+#include<memory>
 
 #include"SceneBase.h"
-#include"../Game/GameManager.h"
-#include"../Actor/Actor.h"
-#include"../Loader/FighterDataLoader.h"
-#include<vector>
-
+#include"Loader/FighterDataLoader.h"
 #include "Component/ModelRenderer.h"
+
+class Actor;
 
 class FighterPickScene : public SceneBase
 {

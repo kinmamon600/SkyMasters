@@ -1,6 +1,8 @@
 #include "DxLib.h"
+
 #include "MenuScene.h"
 #include "SceneManager.h"
+#include "Actor/Actor.h"
 #include "Input/InputManager.h"
 #include "Game/GameManager.h"
 #include "Screen/Screen.h"

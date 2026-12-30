@@ -1,6 +1,5 @@
 #pragma once
 #include"StateBase.h"
-#include"StateManager.h"
 
 class StanWarpState : public StateBase
 {

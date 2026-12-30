@@ -1,8 +1,12 @@
-#include"EllipseMoveStrategy.h"
-#include"Component/Transform.h"
-#include"../Boss.h"
-#include<cmath>
+#include <chrono>
+#include <cmath>
+#include "DxLib.h"
 
+#include "EllipseMoveStrategy.h"
+#include "Component/Transform.h"
+#include "Actor/Actor.h"
+#include "../Boss.h"
+#include "MoveStrategy.h"
 
 // 初期化
 void EllipseMoveStrategy::Initialize()

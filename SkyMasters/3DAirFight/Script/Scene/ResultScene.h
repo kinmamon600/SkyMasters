@@ -1,7 +1,6 @@
 #pragma once
 
 #include "SceneBase.h"
-#include "../Actor/Actor.h"
 
 class ResultScene :public SceneBase
 {

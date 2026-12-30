@@ -2,7 +2,6 @@
 #include <functional>
 
 #include"../Component.h"
-#include"../ComponentUpdateOrder.h"
 #include"Canvas.h"
 
 class Button : public Component

@@ -1,6 +1,6 @@
 // ライブラリ・ヘッダ
 #include "FightObserver.h"
-#include "../Scene/SceneBase.h"
+#include "Scene/SceneBase.h"
 #include "Game/GameManager.h"
 
 // 通知を受け取る

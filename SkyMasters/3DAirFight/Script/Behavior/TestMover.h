@@ -2,9 +2,9 @@
 #define _TESTMOVER_H
 
 // ライブラリ・ヘッダ
+#include "DxLib.h"
 #include "Actor/Actor.h"
 #include "Behavior/MonoBehavior.h"
-#include "Component/Transform.h"
 #include "Component/Camera.h"
 #include "Component/Input.h"
 
