@@ -14,6 +14,7 @@ ControllerSettings::ControllerSettings(InputManager* manager)
 
 	// 画像ハンドルの取得
 	m_backgroundImgHandle = LoadGraph("../Sprites/FighterPick_Background.png");
+	m_operatingInstructionsImgHandle = LoadGraph("../Sprites/UI_OperatingInstructions_ControllerSettings.png");
 }
 
 // デストラクタ
@@ -21,6 +22,7 @@ ControllerSettings::~ControllerSettings()
 {
 	// 画像ハンドルの削除
 	DeleteGraph(m_backgroundImgHandle);
+	DeleteGraph(m_operatingInstructionsImgHandle);
 }
 
 // 更新
@@ -28,6 +30,9 @@ void ControllerSettings::Update()
 {
 	// 背景の表示
 	DrawGraph(0, 0, m_backgroundImgHandle, FALSE);
+
+	// 操作方法の表示
+	DrawGraph(m_operatingInstructionsImgOffset.x, m_operatingInstructionsImgOffset.y, m_operatingInstructionsImgHandle, TRUE);
 
 	for (unsigned short i = 0; i < PLAYER_NUM_MAX; ++i)
 	{

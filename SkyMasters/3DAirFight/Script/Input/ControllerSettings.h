@@ -34,6 +34,12 @@ private:
 	// 背景画像のハンドル
 	int m_backgroundImgHandle = -1;
 
+	// 操作方法画像のハンドル
+	int m_operatingInstructionsImgHandle = -1;
+
+	// 操作方法画像の表示位置オフセット
+	VECTOR m_operatingInstructionsImgOffset = VGet(0, 940, 0);
+
 	// 決定
 	bool Determined(unsigned short num);
 
