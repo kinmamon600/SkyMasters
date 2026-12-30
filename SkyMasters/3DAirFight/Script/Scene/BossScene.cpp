@@ -31,6 +31,7 @@
 #include "Behavior/Enemy/Cannon.h"
 #include "Behavior/Enemy/Boss/Boss.h"
 #include "Behavior/Enemy/Boss/BossParts.h";
+#include "Behavior/Enemy/Boss/Armor.h";
 
 
 // 読み込み
@@ -38,6 +39,7 @@ bool BossScene::Load()
 {
     // CSV読み込み
     if (!m_enemyLoader.TransformLoad(Scene::BossScene)) return false;
+    if (!m_enemyLoader.StatusLoad()) return false;
     if (!m_fighterLoader.LoadBody()) return false;
     if (!m_fighterLoader.LoadWing()) return false;
     if (!m_fighterLoader.LoadDiffuser()) return false;
@@ -245,41 +247,75 @@ void BossScene::Initialize()
 
         // 敵全体の処理
         enemyModel->SetScale(VGet(1.0f, 1.0f, 1.0f));
+        new Sound(enemy_obj);
 
         // 敵の種類ごとに処理を分ける
         switch (data.enemyID)
         {
         case 1:  // Cannon
-            new BossParts(enemy_obj, m_bossTr, pos, data.rotation,data.scale);
+        {
+            new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
+            BulletParameters cannon_params = {};
+            cannon_params.modelHandle = m_resource.model.enemyBullet;
+            cannon_params.damage = m_enemyLoader.m_enemyStatus[1].attack;
+            new Cannon(enemy_obj, m_enemyLoader.m_enemyStatus[1].hp, cannon_params);
+        }
             break;
 
         case 3:  // Armar
+        {
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
+            new Armor(enemy_obj, m_enemyLoader.m_enemyStatus[3].hp, m_enemyLoader.m_enemyStatus[3].attack);
+        }
             break;
 
         case 4:  // LowerArmar
-            //enemyModel->SetScale(VGet(0.1f, 0.1f, 0.1f));
+        {
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
+            new Armor(enemy_obj, m_enemyLoader.m_enemyStatus[4].hp, m_enemyLoader.m_enemyStatus[4].attack);
+        }
             break;
 
         case 5:  // Launcher
+        {
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
+            BulletParameters launcher_params = {};
+            launcher_params.modelHandle = m_resource.model.enemyBullet;
+            launcher_params.damage = m_enemyLoader.m_enemyStatus[5].attack;
+            launcher_params.bulletType = BulletType::Homing;
+            Cannon* launcher = new Cannon(enemy_obj, m_enemyLoader.m_enemyStatus[5].hp, launcher_params);
+            launcher->SetCt(1.2f);
+        }
             break;
 
         case 6:  // DualCannon
+        {
             enemyModel->SetScale(VGet(10.0f, 10.0f, 10.0f));
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
+            BulletParameters dual_params = {};
+            dual_params.modelHandle = m_resource.model.enemyBullet;
+            dual_params.damage = m_enemyLoader.m_enemyStatus[6].attack;
+            Cannon* dual = new Cannon(enemy_obj, m_enemyLoader.m_enemyStatus[6].hp, dual_params);
+            dual->SetCt(0.3f);
+        }
             break;
 
         case 7:  // TripleCannonv
+        {
             enemyModel->SetScale(VGet(10.0f, 10.0f, 10.0f));
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
+            BulletParameters triple_params = {};
+            triple_params.modelHandle = m_resource.model.enemyBullet;
+            triple_params.damage = m_enemyLoader.m_enemyStatus[7].attack;
+            Cannon* triple = new Cannon(enemy_obj, m_enemyLoader.m_enemyStatus[7].hp, triple_params);
+            triple->SetCt(0.2f);
+        }
             break;
 
         default:
@@ -304,6 +340,5 @@ SceneType BossScene::Terminate()
     // 想定コントローラ数を1に
     p_sceneManager->GetGame()->GetInputManager()->SetExpectedControllerNum(1);
 
-    // 仮
     return SceneType::ResultScene;
 }

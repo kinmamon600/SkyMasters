@@ -7,6 +7,7 @@
 #include "../Detector.h"
 #include "../../Component/Transform.h"
 #include "../Bullet.h"
+#include "../HomingBullet.h"
 #include "../../Component/ModelRenderer.h"
 #include "../../Component/PhysicsCollider.h"
 #include "../../Component/Sound.h"
@@ -35,18 +36,6 @@ Cannon::~Cannon()
 		detector->KillParent();
 	}
 }
-
-// 更新処理
-void Cannon::Update()
-{
-
-}
-
-// コライダーがアタッチされている時、接触時に呼ばれる
-//void Cannon::IsContact(const Actor* ohter)
-//{
-//
-//}
 
 // プレイヤーを検知したときに呼ばれる
 void Cannon::DetectPlayer(Actor* p_player)
@@ -81,30 +70,85 @@ void Cannon::Attack(Actor* target)
 	float dot = VDot(shoot_vec, up_vec);
 	if (dot > 0)
 	{
-		shoot_vec = VScale(shoot_vec, m_projectileSpeed);
+		// 弾生成
+		switch (m_bulletParams.bulletType)
+		{
+		case BulletType::Normal:
+			CreateNormalBullet(shoot_vec, my_pos);
+			break;
 
-		// 弾の生成
-		Actor* bullet = new Actor(m_owner->GetGame());
-		bullet->SetLayer(ActorLayer::EnemyBullet);
+		case BulletType::Homing:
+			CreateHomingBullet(shoot_vec, my_pos, target);
+			break;
 
-		Transform* bullet_tr = new Transform(bullet);
-		bullet_tr->SetPosition(my_pos);
-
-		ModelRenderer* bullet_renderer = new ModelRenderer(bullet);
-		bullet_renderer->SetModelHandle(m_bulletParams.modelHandle);
-		bullet_renderer->SetScale(VGet(0.1f, 0.1f, 0.1f));
-
-		bullet_renderer->SetDiffuse(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
-		bullet_renderer->SetSpecular(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
-		bullet_renderer->SetEmissive(GetColorF(1.0f, 0.0f, 0.0f, 1.0f));
-		bullet_renderer->SetAmbient(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
-		bullet_renderer->SetSpecularPower(0.0f);
-
-		BulletParameters bullet_params = m_bulletParams;
-		bullet_params.velocity = shoot_vec;
-		new Bullet(bullet, bullet_params);
-
-		Sound* se = m_owner->GetComponent<Sound>();
-		se->PlaySE(SE::Fighter_Shot);
+		default:
+			break;
+		}
 	}
+}
+
+// 通常弾の生成
+void Cannon::CreateNormalBullet(VECTOR vec, VECTOR pos)
+{
+	vec = VScale(vec, m_projectileSpeed);
+
+	// 弾の生成
+	Actor* bullet = new Actor(m_owner->GetGame());
+	bullet->SetLayer(ActorLayer::EnemyBullet);
+
+	Transform* bullet_tr = new Transform(bullet);
+	bullet_tr->SetPosition(pos);
+
+	ModelRenderer* bullet_renderer = new ModelRenderer(bullet);
+	bullet_renderer->SetModelHandle(m_bulletParams.modelHandle);
+	bullet_renderer->SetScale(VGet(0.1f, 0.1f, 0.1f));
+
+	bullet_renderer->SetDiffuse(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
+	bullet_renderer->SetSpecular(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
+	bullet_renderer->SetEmissive(GetColorF(1.0f, 0.0f, 0.0f, 1.0f));
+	bullet_renderer->SetAmbient(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
+	bullet_renderer->SetSpecularPower(0.0f);
+
+	BulletParameters bullet_params = m_bulletParams;
+	bullet_params.velocity = vec;
+	new Bullet(bullet, bullet_params);
+
+	Sound* se = m_owner->GetComponent<Sound>();
+	se->PlaySE(SE::Fighter_Shot);
+}
+
+// 追尾弾の生成
+void Cannon::CreateHomingBullet(VECTOR vec, VECTOR pos, Actor* target)
+{
+	vec = VScale(vec, m_projectileSpeed);
+
+	// 弾の生成
+	Actor* bullet = new Actor(m_owner->GetGame());
+	bullet->SetLayer(ActorLayer::EnemyBullet);
+
+	Transform* bullet_tr = new Transform(bullet);
+	bullet_tr->SetPosition(pos);
+
+	ModelRenderer* bullet_renderer = new ModelRenderer(bullet);
+	bullet_renderer->SetModelHandle(m_bulletParams.modelHandle);
+	bullet_renderer->SetScale(VGet(0.1f, 0.1f, 0.1f));
+
+	bullet_renderer->SetDiffuse(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
+	bullet_renderer->SetSpecular(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
+	bullet_renderer->SetEmissive(GetColorF(1.0f, 0.0f, 0.0f, 1.0f));
+	bullet_renderer->SetAmbient(GetColorF(0.0f, 0.0f, 0.0f, 1.0f));
+	bullet_renderer->SetSpecularPower(0.0f);
+
+	BulletParameters bullet_params = m_bulletParams;
+	bullet_params.velocity = vec;
+	new HomingBullet(bullet, bullet_params, target);
+
+	Sound* se = m_owner->GetComponent<Sound>();
+	se->PlaySE(SE::Fighter_Shot);
+}
+
+// クールタイムのセット
+void Cannon::SetCt(float ct)
+{
+	m_ct = ct;
 }
