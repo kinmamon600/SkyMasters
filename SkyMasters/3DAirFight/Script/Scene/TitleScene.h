@@ -1,7 +1,9 @@
 #pragma once
+#include<memory>
 
 #include "SceneBase.h"
-#include "../Actor/Actor.h"
+
+class Actor;
 
 class TitleScene :public SceneBase
 {

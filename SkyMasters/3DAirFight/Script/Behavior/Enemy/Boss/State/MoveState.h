@@ -1,6 +1,9 @@
 #pragma once
+#include<chrono>
+
 #include"StateBase.h"
-#include"../Strategey/MoveStrategyManager.h"
+
+class MoveStrategyManager;
 
 class MoveState : public StateBase
 {

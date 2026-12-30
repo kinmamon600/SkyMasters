@@ -1,5 +1,6 @@
-#include"Boss.h"
-#include"../../Bullet.h"
+#include "Boss.h"
+#include "Actor/Actor.h"
+#include "Behavior/Bullet.h"
 
 Boss::Boss(Actor* owner, int hp, int atk, std::vector<Actor*> fighter) 
 	:EnemyBase(owner, hp, atk), p_fighter(fighter)
@@ -48,7 +49,7 @@ void Boss::HitHp(short num)
 	m_hp -= num;
 }
 
-short Boss::GetArmor()
+short Boss::GetArmor() const
 {
 	return m_armor;
 }

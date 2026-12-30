@@ -1,12 +1,14 @@
 #pragma once
-#include"../EnemyBase.h"
+
+
+#include "../EnemyBase.h"
 
 class Boss;
 
 class Armor : public EnemyBase
 {
 public:
-	Armor(Actor* owner, int hp, int atk) :EnemyBase(owner, hp, atk) {}
+	Armor(Actor* owner, int hp, int atk, Boss* boss) :EnemyBase(owner, hp, atk), p_boss(boss) {}
 
 	~Armor()override{}
 

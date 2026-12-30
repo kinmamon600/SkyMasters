@@ -1,6 +1,6 @@
 #include "SpriteRenderer.h"
 #include"Transform.h"
-#include"../Actor/Actor.h"
+#include"Actor/Actor.h"
 
 
 SpriteRenderer::~SpriteRenderer() 

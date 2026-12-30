@@ -1,7 +1,11 @@
-#include"MoveState.h"
-#include"../Strategey/MoveStrategy.h"
-#include"StateManager.h"
-#include"../Boss.h"
+#include <chrono>
+#include <memory>
+#include "DxLib.h"
+
+#include "MoveState.h"
+#include "StateManager.h"
+#include "../Strategey/MoveStrategy.h"
+#include "../Strategey/MoveStrategyManager.h"
 
 // 初期化
 void MoveState::Initialize()

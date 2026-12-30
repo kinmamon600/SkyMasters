@@ -1,6 +1,6 @@
 #pragma once
-#include"../Loader/FighterPartsID.h"
-#include"../Loader/FighterData.h"
+#include"Loader/FighterPartsID.h"
+#include"Loader/FighterData.h"
 
 enum class PlayMode
 {

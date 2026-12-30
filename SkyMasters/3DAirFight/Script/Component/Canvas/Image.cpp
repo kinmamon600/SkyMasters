@@ -1,5 +1,6 @@
 #include"Image.h"
-#include"../../Actor/Actor.h"
+#include"../ComponentUpdateOrder.h"
+#include"Actor/Actor.h"
 #include"../Transform.h" 
 
 Image::Image(Actor* owner, Canvas* canvas)

@@ -1,6 +1,5 @@
-#include "../Component/Component.h"
-#include "../Actor/Actor.h"
-#include"DxLib.h"
+#include "Component/Component.h"
+#include "Actor/Actor.h"
 
 // コンストラクタ
 Component::Component(Actor* owner, int updateOrder)

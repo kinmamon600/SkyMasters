@@ -2,11 +2,9 @@
 #define _MONOBEHAVIOR_H
 
 // ライブラリ・ヘッダ
-#include<vector>
 
 #include<DxLib.h>
 #include"../Component/Component.h"
-#include"../Component/ComponentUpdateOrder.h"
 #include"../Game/ObserverManager/EventList.h"
 
 // 前方宣言

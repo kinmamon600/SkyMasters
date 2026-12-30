@@ -1,8 +1,8 @@
 #pragma once
 #include <vector>
 
-#include "../../Loader/EnemyLoader.h"
-#include "../../Component/ModelRenderer.h"
+#include "Loader/EnemyLoader.h"
+#include "Component/ModelRenderer.h"
 
 struct GameSceneTexture
 {

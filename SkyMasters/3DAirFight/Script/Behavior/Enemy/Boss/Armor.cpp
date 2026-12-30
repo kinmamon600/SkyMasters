@@ -1,6 +1,7 @@
-#include"Armor.h"
-#include"../../Bullet.h"
-#include"Boss.h"
+#include "Armor.h"
+#include "Actor/Actor.h"
+#include "Behavior/Bullet.h"
+#include "Boss.h"
 
 // 更新処理
 void Armor::Update()

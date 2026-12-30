@@ -1,12 +1,13 @@
-#include"MenuButtonManager.h"
-#include"../../Component/Input.h"
-#include"../../Component/Sound.h"
-#include"../../Component/Transform.h"
-#include"../../Component/Canvas/Button.h"
-#include"../../Scene/SceneBase.h"
+#include "MenuButtonManager.h"
+#include "Actor/Actor.h"
+#include "Scene/SceneBase.h"
+#include "Component/Input.h"
+#include "Component/Sound.h"
+#include "Component/Transform.h"
+#include "Component/Canvas/Button.h"
 
 MenuButtonManager::MenuButtonManager(Actor* owner, SceneBase* base, std::array<Actor*, 4>button)
-	:Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour))
+	:MonoBehavior(owner)
 {
 	m_sb = base;
 	m_button = button;

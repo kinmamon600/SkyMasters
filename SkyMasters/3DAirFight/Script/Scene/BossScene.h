@@ -1,8 +1,8 @@
 #pragma once
+#include <memory>
 
 #include "SceneBase.h"
 #include "../Actor/Actor.h"
-#include "../Component/ModelRenderer.h"
 #include "../Game/GameManager.h"
 #include "../Game/ResourceManager/ResourceManager.h"
 #include "../Loader/EnemyLoader.h"
@@ -10,9 +10,7 @@
 #include "../Loader/FighterPartsID.h"
 
 class Transform;
-
-#include<vector>
-#include <memory>
+class Boss;
 
 class BossScene : public SceneBase
 {
@@ -48,6 +46,7 @@ private:
 
     // ボスのアクター
     std::unique_ptr<Actor> m_bossObj = nullptr;
+    Boss* m_boss = nullptr;
     Transform* m_bossTr = nullptr;
 
     // 画像ハンドル

@@ -4,8 +4,6 @@
 // ライブラリ・ヘッダ
 #include "SceneDefine.h"
 
-#include <memory>
-
 // 前方宣言
 class SceneManager;
 class GameManager;

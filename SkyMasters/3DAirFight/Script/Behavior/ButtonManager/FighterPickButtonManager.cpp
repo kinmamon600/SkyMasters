@@ -1,10 +1,10 @@
-#include"FighterPickButtonManager.h"
-#include"../../Screen/Screen.h"
-#include"../../Component/Input.h"
-#include"../../Component/Transform.h"
-#include"../../Component/Sound.h"
-#include"../../Component/Canvas/Image.h"
-#include"../../Game/SoundManager/SoundLilst.h"
+#include "FighterPickButtonManager.h"
+#include "Actor/Actor.h"
+#include "Game/SoundManager/SoundLilst.h"
+#include "Component/Input.h"
+#include "Component/Transform.h"
+#include "Component/Sound.h"
+#include "Component/Canvas/Image.h"
 
 // コンストラクタ
 FighterPickButtonManager::FighterPickButtonManager(Actor* owner,
@@ -16,7 +16,7 @@ FighterPickButtonManager::FighterPickButtonManager(Actor* owner,
 	const std::vector<Actor*> diffuser,
 	FighterDataLoader& loader,
 	SceneBase* base)
-	:Component(owner, static_cast<int>(ComponentUpdateOrder::Behaviour)),
+	:MonoBehavior(owner),
 		m_bodyHandles(bodyHandles),
 		m_wingHandles(wingHandles),
 		m_diffuserHandles(diffuserHandles),

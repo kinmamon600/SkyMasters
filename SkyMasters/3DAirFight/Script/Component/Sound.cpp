@@ -1,7 +1,7 @@
 #include "Sound.h"
-#include "../Actor/Actor.h"
-#include "../Game/Game.h"
-#include "../Game/SoundManager/SoundManager.h"
+#include "Actor/Actor.h"
+#include "Game/Game.h"
+#include "Game/SoundManager/SoundManager.h"
 
 // BGMの再生
 void Sound::PlayBGM(BGM id)

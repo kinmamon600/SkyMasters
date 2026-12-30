@@ -1,8 +1,8 @@
-#include"MoveStrategyManager.h"
-#include"CircleMoveStrategy.h"
-#include"EllipseMoveStrategy.h"
-#include"FigureEightMoveStrategy.h"
-#include"../Boss.h"
+#include "MoveStrategyManager.h"
+#include "CircleMoveStrategy.h"
+#include "EllipseMoveStrategy.h"
+#include "FigureEightMoveStrategy.h"
+#include "../Boss.h"
 
 MoveStrategyManager::MoveStrategyManager(Boss* boss) : p_boss(boss) 
 {

@@ -1,14 +1,8 @@
 #include <algorithm>
 #include <cmath>
 #include "HomingBullet.h"
-#include "World/WorldSettings.h"
 #include "Component/Transform.h"
-#include "Screen/Screen.h"
 #include "Actor/Actor.h"
-#include "Component/PhysicsColliderSphere.h"
-#include "Component/PhysicsColliderCylinder.h"
-#include "Game/Game.h"
-#include "Game/ObserverManager/EventList.h"
 
 
 // コンストラクタ

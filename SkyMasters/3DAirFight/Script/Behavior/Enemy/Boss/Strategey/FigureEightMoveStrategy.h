@@ -1,6 +1,6 @@
 #pragma once
 
-#include"MoveStrategy.h"
+#include "MoveStrategy.h"
 
 /// <summary>
 /// 八の字移動

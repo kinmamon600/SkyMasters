@@ -1,6 +1,7 @@
 // ライブラリ・ヘッダ
 #include "EnemyBase.h"
-#include "../../Component/Sound.h"
+#include "Actor/Actor.h"
+#include "Component/Sound.h"
 
 // コンストラクタ
 EnemyBase::EnemyBase(Actor* owner,int hp,int atk)

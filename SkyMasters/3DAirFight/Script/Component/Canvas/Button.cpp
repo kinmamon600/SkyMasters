@@ -2,7 +2,7 @@
 #include"Button.h"
 #include"../Input.h"
 #include"../Transform.h"
-#include"../../Actor/Actor.h"
+#include"Actor/Actor.h"
 
 Button::Button(Actor* owner, Canvas* canvas)
 	:Component(owner, static_cast<int>(ComponentUpdateOrder::Button))
