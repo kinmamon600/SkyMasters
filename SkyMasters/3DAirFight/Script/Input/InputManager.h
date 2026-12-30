@@ -71,7 +71,8 @@ public:
 	~InputManager();
 
 	// 入力更新
-	void Update();
+	// 以降のゲーム処理の実行可否を返す
+	bool Update();
 
 	// 入力モードの設定
 	void SetInputMode(InputMode mode);

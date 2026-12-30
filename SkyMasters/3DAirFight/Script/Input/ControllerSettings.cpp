@@ -11,11 +11,24 @@ ControllerSettings::ControllerSettings(InputManager* manager)
 	{
 		m_determinedStates[i] = true;
 	}
+
+	// 画像ハンドルの取得
+	m_backgroundImgHandle = LoadGraph("../Sprites/FighterPick_Background.png");
+}
+
+// デストラクタ
+ControllerSettings::~ControllerSettings()
+{
+	// 画像ハンドルの削除
+	DeleteGraph(m_backgroundImgHandle);
 }
 
 // 更新
 void ControllerSettings::Update()
 {
+	// 背景の表示
+	DrawGraph(0, 0, m_backgroundImgHandle, FALSE);
+
 	for (unsigned short i = 0; i < PLAYER_NUM_MAX; ++i)
 	{
 		m_replacementFlag[i] = false;
@@ -59,11 +72,11 @@ void ControllerSettings::Update()
 		// 画面表示
 		if (m_determinedStates[i])
 		{
-			DrawFormatString(128, 16 + (32 * i), GetColor(255, 255, 0), "%dP : OK！", i + 1);
+			DrawFormatString(128, 16 + (32 * i), GetColor(255, 0, 0), "%dP : OK！", i + 1);
 		}
 		else
 		{
-			DrawFormatString(128, 16 + (32 * i), GetColor(255, 255, 255), "%dP : ボタンで決定", i + 1);
+			DrawFormatString(128, 16 + (32 * i), GetColor(0, 0, 0), "%dP : ボタンで決定", i + 1);
 		}
 
 		// コントローラ種類の表示
@@ -71,30 +84,30 @@ void ControllerSettings::Update()
 		{
 		case DX_PADTYPE_XBOX_360:
 		case DX_PADTYPE_XBOX_ONE:
-			DrawString(128, 32 + (32 * i), "XBOX", GetColor(255, 255, 255));
+			DrawString(128, 32 + (32 * i), "XBOX", GetColor(0, 0, 0));
 			break;
 
 		case DX_PADTYPE_DUAL_SHOCK_3:
 		case DX_PADTYPE_DUAL_SHOCK_4:
 		case DX_PADTYPE_DUAL_SENSE:
-			DrawString(128, 32 + (32 * i), "PS", GetColor(255, 255, 255));
+			DrawString(128, 32 + (32 * i), "PS", GetColor(0, 0, 0));
 			break;
 
 		case DX_PADTYPE_SWITCH_JOY_CON_L:
-			DrawString(128, 32 + (32 * i), "JL", GetColor(255, 255, 255));
+			DrawString(128, 32 + (32 * i), "JL", GetColor(0, 0, 0));
 			break;
 
 		case DX_PADTYPE_SWITCH_JOY_CON_R:
-			DrawString(128, 32 + (32 * i), "JR", GetColor(255, 255, 255));
+			DrawString(128, 32 + (32 * i), "JR", GetColor(0, 0, 0));
 			break;
 
 		case DX_PADTYPE_SWITCH_PRO_CTRL:
 		case DX_PADTYPE_SWITCH_HORI_PAD:
-			DrawString(128, 32 + (32 * i), "SWITCH", GetColor(255, 255, 255));
+			DrawString(128, 32 + (32 * i), "SWITCH", GetColor(0, 0, 0));
 			break;
 
 		case DX_PADTYPE_OTHER:
-			DrawString(128, 32 + (32 * i), "Other", GetColor(255, 255, 255));
+			DrawString(128, 32 + (32 * i), "Other", GetColor(0, 0, 0));
 			break;
 
 		default:

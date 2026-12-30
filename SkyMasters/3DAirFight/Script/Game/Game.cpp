@@ -246,13 +246,5 @@ bool Game::UpdateInput()
 	}
 
 	// 入力の更新
-	p_inputManager->Update();
-
-	// コントローラが指定数接続されていないならfalse
-	if (p_inputManager->WasControllerRemoved())
-	{
-		return false;
-	}
-
-	return true;
+	return p_inputManager->Update();
 }

@@ -16,7 +16,7 @@ public:
 	ControllerSettings(InputManager* manager);
 
 	// デストラクタ
-	~ControllerSettings() {}
+	~ControllerSettings();
 
 	// 更新
 	void Update();
@@ -30,6 +30,9 @@ private:
 
 	// 入れ替え入力のフラグ
 	std::array<bool, PLAYER_NUM_MAX> m_replacementFlag = { false, false, false, false };
+
+	// 背景画像のハンドル
+	int m_backgroundImgHandle = -1;
 
 	// 決定
 	bool Determined(unsigned short num);

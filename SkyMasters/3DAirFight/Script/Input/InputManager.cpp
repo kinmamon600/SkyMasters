@@ -24,7 +24,7 @@ InputManager::InputManager(Game* game)
 	// 接続されているコントローラ数の取得
 	m_connectedControllerNum = GetJoypadNum();
 
-	// コントローラ数に合わせて仮の初期設定
+	// コントローラ数に合わせて初期設定
 	// DxLib上のコントローラ番号に合わせて1Pから順に設定
 	for (unsigned short i = 0; i < m_connectedControllerNum; ++i)
 	{
@@ -44,13 +44,14 @@ InputManager::~InputManager()
 }
 
 // 入力更新
-void InputManager::Update()
+// 以降のゲーム処理の実行可否を返す
+bool InputManager::Update()
 {
 	// コントローラ設定中
 	if (p_controllerSettings != nullptr)
 	{
 		UpdateControllerSettings();
-		return;
+		return false;
 	}
 	
 	// コントローラの増減情報のリセット
@@ -69,6 +70,8 @@ void InputManager::Update()
 	default:
 		break;
 	}
+
+	return true;
 }
 
 // 入力モードの設定
@@ -576,6 +579,14 @@ void InputManager::DecreaseController(int current_num)
 	// 減少した事を通知・保持
 	p_game->GetObserverManager()->Notify(EventList::DecController);
 	m_wasControllerRemoved = true;
+
+	// コントローラ数に合わせて初期設定
+	// DxLib上のコントローラ番号に合わせて1Pから順に設定
+	for (unsigned short i = 0; i < current_num; ++i)
+	{
+		if (i >= PLAYER_NUM_MAX) { break; }
+		p_controllerInputs[i]->SetUp(i + DX_INPUT_PAD1);
+	}
 
 	StartControllerSettings();
 }
