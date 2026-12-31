@@ -4,44 +4,72 @@
 #include "ControllerInput.h"
 #include "ControllerDeviceData.h"
 
+// コンストラクタ
+ControllerUI::ControllerUI(unsigned short player_num, unsigned int x, unsigned int y) : m_ox(x), m_oy(y)
+{
+	// 画像ハンドルの取得
+	m_buttonImgHandles[0]  = LoadGraph("../Sprites/UI_ButtonOff.png");
+	m_buttonImgHandles[1]  = LoadGraph("../Sprites/UI_ButtonOn.png");
+
+	m_triggerImgHandles[0] = LoadGraph("../Sprites/UI_TriggerOff.png");
+	m_triggerImgHandles[1] = LoadGraph("../Sprites/UI_TriggerOn.png");
+
+	m_arrowImgHandles[0]   = LoadGraph("../Sprites/UI_ArrowOff.png");
+	m_arrowImgHandles[1]   = LoadGraph("../Sprites/UI_ArrowOn.png");
+
+	// オフセット座標に原点位置を加算
+	for (unsigned short i = 0; i < 4; ++i)
+	{
+		m_buttonOffsetX[i] += x;
+		m_buttonOffsetY[i] += y;
+	}
+}
+
 // デストラクタ
 ControllerUI::~ControllerUI()
 {
-	p_controllerInput = nullptr;
+	// 画像ハンドルの削除
+	for (unsigned short i = 0; i < 2; ++i)
+	{
+		DeleteGraph(m_buttonImgHandles[i]);
+		DeleteGraph(m_triggerImgHandles[i]);
+		DeleteGraph(m_arrowImgHandles[i]);
+	}
 }
 
 // 入力状態の描画
-void ControllerUI::Disp()
+void ControllerUI::Disp(const ControllerInput& ctrl_input)
 {
-	// 枠の描画
-	DrawBox(m_ox + 20, m_oy + 20, Screen::Width / 2 - 20, Screen::Height / 2 - 20, m_colorOn, FALSE);
-
-	unsigned int center_x = m_ox + Screen::Width / 4;
-	unsigned int center_y = m_ox + Screen::Height / 4;
+	// 共通描画
+	Disp4Button(ctrl_input, 3, 2);
+	DispLR(ctrl_input);
 
 	// コントローラ種類に合わせて描画変更
-	switch (p_controllerInput->GetControllerType())
+	switch (ctrl_input.GetControllerType())
 	{
 	case DX_PADTYPE_XBOX_360:
 	case DX_PADTYPE_XBOX_ONE:
+	case DX_PADTYPE_SWITCH_PRO_CTRL:
+	case DX_PADTYPE_SWITCH_HORI_PAD:
+	case DX_PADTYPE_OTHER:
+		DispStick(ctrl_input.GetLeftX(), ctrl_input.GetLeftY(), 0, 2);
+		DispStick(ctrl_input.GetRightX(), ctrl_input.GetRightY(), 2, 3);
+		DispArrow(ctrl_input, 1, 3);
+		DispZLR(ctrl_input);
 		break;
 
 	case DX_PADTYPE_DUAL_SHOCK_3:
 	case DX_PADTYPE_DUAL_SHOCK_4:
 	case DX_PADTYPE_DUAL_SENSE:
+		DispStick(ctrl_input.GetLeftX(), ctrl_input.GetLeftY(), 1, 3);
+		DispStick(ctrl_input.GetRightX(), ctrl_input.GetRightY(), 2, 3);
+		DispArrow(ctrl_input, 0, 2);
+		DispZLR(ctrl_input);
 		break;
 
 	case DX_PADTYPE_SWITCH_JOY_CON_L:
-		break;
-
 	case DX_PADTYPE_SWITCH_JOY_CON_R:
-		break;
-
-	case DX_PADTYPE_SWITCH_PRO_CTRL:
-	case DX_PADTYPE_SWITCH_HORI_PAD:
-		break;
-
-	case DX_PADTYPE_OTHER:
+		DispStick(ctrl_input.GetLeftX(), ctrl_input.GetLeftY(), 0, 2);
 		break;
 
 	default:
@@ -49,64 +77,54 @@ void ControllerUI::Disp()
 	}
 }
 
-// ボタンの色を返す
-unsigned int ControllerUI::ButtonColor(bool button)
+// スティックの描画
+void ControllerUI::DispStick(short in_x, short in_y, unsigned short offset_x, unsigned short offset_y)
 {
-	if (button)
-	{
-		return m_colorOn;
-	}
-	return m_colorOff;
-}
+	int img_w = 0, img_h = 0;
+	GetGraphSize(m_buttonImgHandles[0], &img_w, &img_h);
 
-// Lスティックの描画
-void ControllerUI::DispStickL(unsigned int x, unsigned int y)
-{
-	int jx = p_controllerInput->GetLeftX();
-	int jy = p_controllerInput->GetLeftY();
-	float j_mag = (float)m_areaRadius / (float)ANALOG_INPUT_MAX;
-	DrawCircle(x, y, m_areaRadius, m_colorOff, FALSE);
-	DrawCircle(x + jx * j_mag, y - jy * j_mag, m_buttonRadius, m_colorOn, TRUE);
-}
+	float j_mag = (float)m_stickAreaRadius / (float)ANALOG_INPUT_MAX;
 
-// Rスティックの描画
-void ControllerUI::DispStickR(unsigned int x, unsigned int y)
-{
-	int jx = p_controllerInput->GetRightX();
-	int jy = p_controllerInput->GetRightY();
-	float j_mag = (float)m_areaRadius / (float)ANALOG_INPUT_MAX;
-	DrawCircle(x, y, m_areaRadius, m_colorOff, FALSE);
-	DrawCircle(x + jx * j_mag, y - jy * j_mag, m_buttonRadius, m_colorOn, TRUE);
+	DrawCircle(m_buttonOffsetX[offset_x], m_buttonOffsetY[offset_y], m_stickAreaRadius, GetColor(255, 255, 255), FALSE);
+	DrawGraph(m_buttonOffsetX[offset_x] + (in_x * j_mag) - (img_w / 2), m_buttonOffsetY[offset_y] - (in_y * j_mag) - (img_h / 2), m_buttonImgHandles[1], TRUE);
 }
 
 // 4ボタンの描画
-void ControllerUI::Disp4Button(unsigned int x, unsigned int y)
+void ControllerUI::Disp4Button(const ControllerInput& ctrl_input, unsigned short offset_x, unsigned short offset_y)
 {
-	int offset = m_areaRadius - m_buttonRadius;
-	DrawCircle(x, y - offset, m_buttonRadius, ButtonColor(p_controllerInput->GetNorth()), TRUE);
-	DrawCircle(x, y + offset, m_buttonRadius, ButtonColor(p_controllerInput->GetSouth()), TRUE);
-	DrawCircle(x - offset, y, m_buttonRadius, ButtonColor(p_controllerInput->GetWest()), TRUE);
-	DrawCircle(x + offset, y, m_buttonRadius, ButtonColor(p_controllerInput->GetEast()), TRUE);
+	int img_w = 0, img_h = 0;
+	GetGraphSize(m_buttonImgHandles[0], &img_w, &img_h);
+
+	int offset = img_w / 2;
+
+	DrawGraph(m_buttonOffsetX[offset_x] - offset, m_buttonOffsetY[offset_y] - offset - m_buttonAreaRadius, m_buttonImgHandles[ctrl_input.GetNorth()], TRUE);
+	DrawGraph(m_buttonOffsetX[offset_x] - offset, m_buttonOffsetY[offset_y] - offset + m_buttonAreaRadius, m_buttonImgHandles[ctrl_input.GetSouth()], TRUE);
+	DrawGraph(m_buttonOffsetX[offset_x] - offset - m_buttonAreaRadius, m_buttonOffsetY[offset_y] - offset, m_buttonImgHandles[ctrl_input.GetWest()], TRUE);
+	DrawGraph(m_buttonOffsetX[offset_x] - offset + m_buttonAreaRadius, m_buttonOffsetY[offset_y] - offset, m_buttonImgHandles[ctrl_input.GetEast()], TRUE);
 }
 
 // 十字キーの描画
-void ControllerUI::DispArrow(unsigned int x, unsigned int y)
+void ControllerUI::DispArrow(const ControllerInput& ctrl_input, unsigned short offset_x, unsigned short offset_y)
 {
-	int offset = m_areaRadius - m_buttonRadius;
-	DrawBox(x - m_buttonRadius, y - offset - m_buttonRadius, x + m_buttonRadius, y - offset + m_buttonRadius, ButtonColor(p_controllerInput->GetArrowUp()), TRUE);
-	DrawBox(x - m_buttonRadius, y + offset - m_buttonRadius, x + m_buttonRadius, y + offset + m_buttonRadius, ButtonColor(p_controllerInput->GetArrowDown()), TRUE);
-	DrawBox(x - offset - m_buttonRadius, y - m_buttonRadius, x - offset + m_buttonRadius, y + m_buttonRadius, ButtonColor(p_controllerInput->GetArrowLeft()), TRUE);
-	DrawBox(x + offset - m_buttonRadius, y - m_buttonRadius, x + offset + m_buttonRadius, y + m_buttonRadius, ButtonColor(p_controllerInput->GetArrowRight()), TRUE);
+	DrawRotaGraph(m_buttonOffsetX[offset_x], m_buttonOffsetY[offset_y] - m_buttonAreaRadius, 1.0, 0.0, m_arrowImgHandles[ctrl_input.GetArrowUp()], TRUE, FALSE);
+	DrawRotaGraph(m_buttonOffsetX[offset_x], m_buttonOffsetY[offset_y] + m_buttonAreaRadius, 1.0, DX_PI, m_arrowImgHandles[ctrl_input.GetArrowDown()], TRUE, FALSE);
+	DrawRotaGraph(m_buttonOffsetX[offset_x] - m_buttonAreaRadius, m_buttonOffsetY[offset_y], 1.0, DX_PI / -2.0, m_arrowImgHandles[ctrl_input.GetArrowLeft()], TRUE, FALSE);
+	DrawRotaGraph(m_buttonOffsetX[offset_x] + m_buttonAreaRadius, m_buttonOffsetY[offset_y], 1.0, DX_PI / 2.0, m_arrowImgHandles[ctrl_input.GetArrowRight()], TRUE, FALSE);
 }
 
-// 個別の円形ボタンを描画
-void ControllerUI::DispCircleButton(unsigned int x, unsigned int y, bool button)
+// LRトリガーの描画
+void ControllerUI::DispLR(const ControllerInput& ctrl_input)
 {
-	DrawCircle(x, y, m_buttonRadius, ButtonColor(button), TRUE);
+	int img_w = 0, img_h = 0;
+	GetGraphSize(m_triggerImgHandles[0], &img_w, &img_h);
+
+	DrawGraph(m_buttonOffsetX[0] - img_w / 2, m_buttonOffsetY[1] - img_h / 2, m_triggerImgHandles[ctrl_input.GetL()], TRUE);
+	DrawGraph(m_buttonOffsetX[3] - img_w / 2, m_buttonOffsetY[1] - img_h / 2, m_triggerImgHandles[ctrl_input.GetR()], TRUE);
 }
 
-// 個別の四角ボタンを描画
-void ControllerUI::DispBoxButton(unsigned int x1, unsigned int y1, unsigned int x2, unsigned int y2, bool button)
+// ZLRトリガーの描画
+void ControllerUI::DispZLR(const ControllerInput& ctrl_input)
 {
-	DrawBox(x1 - m_buttonRadius, y1 - m_buttonRadius, x2 + m_buttonRadius, y2 + m_buttonRadius, ButtonColor(button), TRUE);
+	DrawRotaGraph(m_buttonOffsetX[0], m_buttonOffsetY[0], 1.0, DX_PI, m_triggerImgHandles[ctrl_input.GetZL()], TRUE, FALSE);
+	DrawRotaGraph(m_buttonOffsetX[3], m_buttonOffsetY[0], 1.0, DX_PI, m_triggerImgHandles[ctrl_input.GetZR()], TRUE, FALSE);
 }

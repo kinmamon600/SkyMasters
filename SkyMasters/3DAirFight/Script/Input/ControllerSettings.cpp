@@ -1,13 +1,20 @@
 // ライブラリ・ヘッダ
+#include <string>
+
 #include "ControllerSettings.h"
 #include "InputManager.h"
+#include "ControllerUI.h"
+#include "Screen/Screen.h"
 
 // コンストラクタ
 ControllerSettings::ControllerSettings(InputManager* manager)
 	: p_inputManager(manager)
 {
+	// 想定されるコントローラ数の取得
+	unsigned short expected_num = manager->GetExpectedControllerNum();
+
 	// 使用しない領域をあらかじめ決定済に設定
-	for (unsigned short i = manager->GetExpectedControllerNum(); i < PLAYER_NUM_MAX; ++i)
+	for (unsigned short i = expected_num; i < PLAYER_NUM_MAX; ++i)
 	{
 		m_determinedStates[i] = true;
 	}
@@ -15,14 +22,43 @@ ControllerSettings::ControllerSettings(InputManager* manager)
 	// 画像ハンドルの取得
 	m_backgroundImgHandle = LoadGraph("../Sprites/FighterPick_Background.png");
 	m_operatingInstructionsImgHandle = LoadGraph("../Sprites/UI_OperatingInstructions_ControllerSettings.png");
+
+	for (unsigned short i = 0; i < expected_num; ++i)
+	{
+		m_frameImgHandles[i] = LoadGraph(("../Sprites/UI_ControllerSettings_Frame" + std::to_string(i + 1) + ".png").c_str());
+	}
+
+	m_decisionFrameImgHandle = LoadGraph("../Sprites/UI_ControllerSettings_FrameDecision.png");
+
+	// 枠の表示位置の設定とコントローラのUI表示クラスの生成
+	int frame_w = 0, frame_h = 0;
+	GetGraphSize(m_decisionFrameImgHandle, &frame_w, &frame_h);
+
+	m_framePositionY = (Screen::Height / 2) - (frame_h / 2);
+
+	for (unsigned short i = 0; i < expected_num; ++i)
+	{
+		unsigned short area = Screen::Width / expected_num;
+		m_framePositionX[i] = (area * i) + (area / 2) - (frame_w / 2);
+
+		p_uis[i] = new ControllerUI(i + 1, m_framePositionX[i], m_framePositionY);
+	}
 }
 
 // デストラクタ
 ControllerSettings::~ControllerSettings()
 {
-	// 画像ハンドルの削除
+	// 画像ハンドルとUI表示の削除
 	DeleteGraph(m_backgroundImgHandle);
 	DeleteGraph(m_operatingInstructionsImgHandle);
+	DeleteGraph(m_decisionFrameImgHandle);
+
+	for (unsigned short i = 0; i < p_inputManager->GetExpectedControllerNum(); ++i)
+	{
+		DeleteGraph(m_frameImgHandles[i]);
+		delete p_uis[i];
+		p_uis[i] = nullptr;
+	}
 }
 
 // 更新
@@ -34,6 +70,19 @@ void ControllerSettings::Update()
 	// 操作方法の表示
 	DrawGraph(m_operatingInstructionsImgOffset.x, m_operatingInstructionsImgOffset.y, m_operatingInstructionsImgHandle, TRUE);
 
+	// 枠の表示
+	for (unsigned short i = 0; i < p_inputManager->GetExpectedControllerNum(); ++i)
+	{
+		if (m_determinedStates[i])
+		{
+			DrawGraph(m_framePositionX[i], m_framePositionY, m_decisionFrameImgHandle, TRUE);
+		}
+		else
+		{
+			DrawGraph(m_framePositionX[i], m_framePositionY, m_frameImgHandles[i], TRUE);
+		}
+	}
+
 	for (unsigned short i = 0; i < PLAYER_NUM_MAX; ++i)
 	{
 		m_replacementFlag[i] = false;
@@ -44,7 +93,6 @@ void ControllerSettings::Update()
 	{
 		if (i >= p_inputManager->GetControllerNum())
 		{
-			DrawFormatString(128, 16 + (32 * i), GetColor(0, 0, 255), "%dP : コントローラーを接続してください", i + 1);
 			continue;
 		}
 
@@ -74,50 +122,8 @@ void ControllerSettings::Update()
 			}
 		}
 
-		// 画面表示
-		if (m_determinedStates[i])
-		{
-			DrawFormatString(128, 16 + (32 * i), GetColor(255, 0, 0), "%dP : OK！", i + 1);
-		}
-		else
-		{
-			DrawFormatString(128, 16 + (32 * i), GetColor(0, 0, 0), "%dP : ボタンで決定", i + 1);
-		}
-
-		// コントローラ種類の表示
-		switch (p_inputManager->GetController(i))
-		{
-		case DX_PADTYPE_XBOX_360:
-		case DX_PADTYPE_XBOX_ONE:
-			DrawString(128, 32 + (32 * i), "XBOX", GetColor(0, 0, 0));
-			break;
-
-		case DX_PADTYPE_DUAL_SHOCK_3:
-		case DX_PADTYPE_DUAL_SHOCK_4:
-		case DX_PADTYPE_DUAL_SENSE:
-			DrawString(128, 32 + (32 * i), "PS", GetColor(0, 0, 0));
-			break;
-
-		case DX_PADTYPE_SWITCH_JOY_CON_L:
-			DrawString(128, 32 + (32 * i), "JL", GetColor(0, 0, 0));
-			break;
-
-		case DX_PADTYPE_SWITCH_JOY_CON_R:
-			DrawString(128, 32 + (32 * i), "JR", GetColor(0, 0, 0));
-			break;
-
-		case DX_PADTYPE_SWITCH_PRO_CTRL:
-		case DX_PADTYPE_SWITCH_HORI_PAD:
-			DrawString(128, 32 + (32 * i), "SWITCH", GetColor(0, 0, 0));
-			break;
-
-		case DX_PADTYPE_OTHER:
-			DrawString(128, 32 + (32 * i), "Other", GetColor(0, 0, 0));
-			break;
-
-		default:
-			break;
-		}
+		// コントローラUI表示
+		p_uis[i]->Disp(*(p_inputManager->GetInput(i)));
 	}
 }
 

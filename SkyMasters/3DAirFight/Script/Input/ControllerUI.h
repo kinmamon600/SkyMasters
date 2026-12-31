@@ -4,6 +4,7 @@
 // ライブラリ・ヘッダ
 #include <string>
 #include "DxLib.h"
+#include "InputManager.h"
 
 // 前方宣言
 class ControllerInput;
@@ -16,54 +17,52 @@ class ControllerUI
 {
 public:
 	// コンストラクタ
-	ControllerUI(unsigned int x, unsigned int y, ControllerInput* input) : m_ox(x), m_oy(y), p_controllerInput(input) {};
+	ControllerUI(unsigned short player_num, unsigned int x, unsigned int y);
 
 	// デストラクタ
 	~ControllerUI();
 
 	// 入力状態の描画
-	void Disp();
+	void Disp(const ControllerInput& ctrl_input);
 
 private:
 	// 表示の原点座標
 	unsigned int m_ox;
 	unsigned int m_oy;
 
-	// コントローラの入力
-	ControllerInput* p_controllerInput;
+	// ボタン入力表示の画像ハンドル(off/on)
+	int m_buttonImgHandles[2] = { -1, -1 };
 
-	// 入力時表示色
-	unsigned int m_colorOn = GetColor(255, 255, 255);
+	// トリガ入力表示の画像ハンドル(off/on)
+	int m_triggerImgHandles[2] = { -1, -1 };
 
-	// 非入力時表示色
-	unsigned int m_colorOff = GetColor(127, 127, 127);
+	// 十字キー入力表示の画像ハンドル(off/on)
+	int m_arrowImgHandles[2] = { -1, -1 };
 
-	// 表示エリア半径
-	int m_areaRadius = 100;
+	// ボタン表示範囲半径
+	unsigned short m_buttonAreaRadius = 27;
 
-	// ボタンの半径
-	int m_buttonRadius = 20;
+	// スティック表示半径
+	unsigned short m_stickAreaRadius = 40;
 
-	// ボタンの色を返す
-	unsigned int ButtonColor(bool button);
+	// ボタン表示位置オフセット
+	unsigned short m_buttonOffsetX[4] = { 90, 140, 300, 350 };
+	unsigned short m_buttonOffsetY[4] = { 115, 145, 225, 305 };
 
-	// Lスティックの描画
-	void DispStickL(unsigned int x, unsigned int y);
-
-	// Rスティックの描画
-	void DispStickR(unsigned int x, unsigned int y);
+	// スティックの描画
+	void DispStick(short in_x, short in_y, unsigned short offset_x, unsigned short offset_y);
 
 	// 4ボタンの描画
-	void Disp4Button(unsigned int x, unsigned int y);
+	void Disp4Button(const ControllerInput& ctrl_input, unsigned short offset_x, unsigned short offset_y);
 
 	// 十字キーの描画
-	void DispArrow(unsigned int x, unsigned int y);
+	void DispArrow(const ControllerInput& ctrl_input, unsigned short offset_x, unsigned short offset_y);
 
-	// 個別の円形ボタンを描画
-	void DispCircleButton(unsigned int x, unsigned int y, bool button);
+	// LRトリガーの描画
+	void DispLR(const ControllerInput& ctrl_input);
 
-	// 個別の四角ボタンを描画
-	void DispBoxButton(unsigned int x1, unsigned int y1, unsigned int x2, unsigned int y2, bool button);
+	// ZLRトリガーの描画
+	void DispZLR(const ControllerInput& ctrl_input);
 };
 
 #endif
