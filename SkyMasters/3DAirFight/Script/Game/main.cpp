@@ -30,10 +30,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		return -1;
 	}
 
+	// 重力を0に設定
+	SDP::SetGravity(0.0f);
+
 	// 描画設定
 	SetUseZBuffer3D(TRUE);		// Ｚバッファを有効にする
 	SetWriteZBuffer3D(TRUE);	// Ｚバッファへの書き込みを有効にする
-	//SetGlobalAmbientLight(GetColorF(0.5f, 0.5f, 0.5f, 1.0f));
 	
 	// ゲーム生成
 	Game game = {};

@@ -89,6 +89,9 @@ public:
 	// 当たり判定の回転取得
 	VECTOR GetColliderRotate();
 
+	// 重力加速度の取得
+	float GetGravityScale();
+
 protected:
 	// 当たり判定の表示色
 	const COLOR_U8 m_colliderColor = GetColorU8(255, 255, 255, 0);

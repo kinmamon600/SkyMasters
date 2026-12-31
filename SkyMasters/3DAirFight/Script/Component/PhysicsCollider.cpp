@@ -174,6 +174,12 @@ VECTOR PhysicsCollider::GetColliderRotate()
 	return m_colliderRotate;
 }
 
+// 重力加速度の取得
+float PhysicsCollider::GetGravityScale()
+{
+	return SDP::GetGravity();
+}
+
 // トランスフォームの設定(初期設定用)
 void PhysicsCollider::SetTransform()
 {

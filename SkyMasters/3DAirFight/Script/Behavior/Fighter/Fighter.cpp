@@ -129,7 +129,10 @@ void Fighter::Update()
 	if (m_dead) { return; }
 
 	// 現在のステートの更新処理を呼ぶ
-	p_myState->Update(m_owner, p_myCamera);
+	if (m_owner->GetComponent<PhysicsCollider>() != nullptr)
+	{
+		p_myState->Update(m_owner, p_myCamera);
+	}
 }
 
 // 当たり判定
@@ -230,6 +233,9 @@ void Fighter::Revival()
 		parts_mr->SetIsVisible(true);
 	}
 
+	// 当たり判定の再設定
+	new PhysicsColliderSphere(m_owner, VGet(0.0f, 0.0f, 0.0f), 2.0f, PhysicsCollider::Active, 1.0f);
+
 	// 初期ステートの設定
 	SetState(std::make_unique<Manual>());
 
@@ -284,6 +290,9 @@ void Fighter::Die()
 	// 自身の非表示化
 	ModelRenderer* fighter_mr = m_owner->GetComponent<ModelRenderer>();
 	fighter_mr->SetIsVisible(false);
+
+	// 当たり判定の削除
+	m_owner->RemoveComponent(m_owner->GetComponent<PhysicsCollider>());
 
 	// 死亡を通知
 	Notify(EventList::FighterDead);
