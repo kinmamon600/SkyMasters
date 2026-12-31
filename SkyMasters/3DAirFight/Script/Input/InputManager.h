@@ -124,7 +124,7 @@ private:
 	Game* p_game;
 
 	// 現在の入力モード
-	InputMode m_inputMode = InputMode::Game;
+	InputMode m_inputMode = InputMode::Menu;
 
 	// コントローラの入力配列
 	std::array<ControllerInput*, PLAYER_NUM_MAX> p_controllerInputs;

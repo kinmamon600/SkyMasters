@@ -256,8 +256,9 @@ void GameScene::Execute()
 // 終了
 SceneType GameScene::Terminate()
 {
-    // 想定コントローラ数を1に
-    p_sceneManager->GetGame()->GetInputManager()->SetExpectedControllerNum(1);
+    // 入力モードをメニューに変更
+    InputManager* inputM = p_sceneManager->GetGame()->GetInputManager();
+    inputM->SetInputMode(InputManager::InputMode::Menu);
 
     // 仮
     return SceneType::ResultScene;

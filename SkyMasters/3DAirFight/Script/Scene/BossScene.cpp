@@ -332,8 +332,9 @@ void BossScene::Execute()
 // 終了
 SceneType BossScene::Terminate()
 {
-    // 想定コントローラ数を1に
-    p_sceneManager->GetGame()->GetInputManager()->SetExpectedControllerNum(1);
+    // 入力モードをメニューに変更
+    InputManager* inputM = p_sceneManager->GetGame()->GetInputManager();
+    inputM->SetInputMode(InputManager::InputMode::Menu);
 
     return SceneType::ResultScene;
 }

@@ -88,7 +88,11 @@ SceneType MenuScene::Terminate()
 	MenuButtonManager* bmComp = m_buttonManager->GetComponent<MenuButtonManager>();
 	short playerNum = bmComp->GetPlayerNum();
 	p_gameManager->SetPlayerNum(playerNum);
-	p_sceneManager->GetGame()->GetInputManager()->SetExpectedControllerNum(playerNum);
+
+	// 入力モードをゲームに変更
+	InputManager* inputM = p_sceneManager->GetGame()->GetInputManager();
+	inputM->SetInputMode(InputManager::InputMode::Game);
+	inputM->SetExpectedControllerNum(playerNum);
 
 	if (bmComp->m_ok)
 	{

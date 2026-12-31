@@ -78,6 +78,12 @@ bool InputManager::Update()
 void InputManager::SetInputMode(InputMode mode)
 {
 	m_inputMode = mode;
+
+	// メニュー設定の時は想定コントローラ数を1に
+	if (m_inputMode == InputMode::Menu)
+	{
+		m_expectedControllerNum = 1;
+	}
 }
 
 // 接続されているコントローラ数の取得
@@ -462,7 +468,7 @@ void InputManager::UpdateModeGame()
 void InputManager::IncrementController(int current_num)
 {
 	// 増加した事を通知・保持
-	p_game->GetObserverManager()->Notify(EventList::IncController);
+	//p_game->GetObserverManager()->Notify(EventList::IncController);
 	m_wasControllerAdded = true;
 
 	// 増加前のデバイス情報を取得・保持
@@ -577,7 +583,7 @@ void InputManager::IncrementController(int current_num)
 void InputManager::DecreaseController(int current_num)
 {
 	// 減少した事を通知・保持
-	p_game->GetObserverManager()->Notify(EventList::DecController);
+	//p_game->GetObserverManager()->Notify(EventList::DecController);
 	m_wasControllerRemoved = true;
 
 	// コントローラ数に合わせて初期設定
@@ -588,7 +594,10 @@ void InputManager::DecreaseController(int current_num)
 		p_controllerInputs[i]->SetUp(i + DX_INPUT_PAD1);
 	}
 
-	StartControllerSettings();
+	if (current_num < m_expectedControllerNum)
+	{
+		StartControllerSettings();
+	}
 }
 
 // コントローラの接続設定の更新
