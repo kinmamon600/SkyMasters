@@ -4,7 +4,6 @@
 // ライブラリ・ヘッダ
 #include <DxLib.h>
 #include "Component.h"
-#include "ComponentUpdateOrder.h"
 
 /// <summary>
 /// 物理コライダーコンポーネント

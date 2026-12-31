@@ -1,14 +1,14 @@
 // ライブラリ・ヘッダ
 #include "SpinningDive.h"
+#include "World/WorldSettings.h"
+#include "Actor/Actor.h"
+#include "Component/Transform.h"
+#include "Component/Input.h"
 #include "Manual.h"
 #include "ReticleController.h"
 #include "Fighter.h"
 #include "FighterMotor.h"
 #include "FighterCamera.h"
-#include "World/WorldSettings.h"
-#include "Actor/Actor.h"
-#include "Component/Transform.h"
-#include "Component/Input.h"
 
 // 処理の開始
 void SpinningDive::Enter(Actor* p_fighter, Actor* p_camera)

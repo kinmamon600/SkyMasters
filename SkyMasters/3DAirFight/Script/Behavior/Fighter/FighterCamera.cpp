@@ -2,11 +2,11 @@
 #include <cmath>
 
 #include "FighterCamera.h"
-#include "FighterMotor.h"
 #include "Actor/Actor.h"
 #include "Component/Camera.h"
 #include "Component/Transform.h"
 #include "Component/PhysicsCollider.h"
+#include "FighterMotor.h"
 
 FighterCamera::FighterCamera(Actor* owner, Actor* fighter, FighterCameraParameters camera_params)
 	: MonoBehavior(owner), p_myFighter(fighter), m_cameraParams(camera_params)

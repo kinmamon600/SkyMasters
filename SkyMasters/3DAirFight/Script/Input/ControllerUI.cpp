@@ -1,8 +1,6 @@
 // ライブラリ・ヘッダ
-#include "Screen/Screen.h"
 #include "ControllerUI.h"
 #include "ControllerInput.h"
-#include "ControllerDeviceData.h"
 
 // コンストラクタ
 ControllerUI::ControllerUI(unsigned short player_num, unsigned int x, unsigned int y) : m_ox(x), m_oy(y)

@@ -2,13 +2,6 @@
 #include <memory>
 
 #include "Fighter.h"
-#include "FighterParameters.h"
-#include "FighterMotor.h"
-#include "FighterCamera.h"
-#include "FighterController.h"
-#include "ReticleController.h"
-#include "Manual.h"
-#include "FighterHPGauge.h"
 #include "Game/Game.h"
 #include "Game/GameManager.h"
 #include "Actor/Actor.h"
@@ -20,6 +13,13 @@
 #include "Component/Sound.h"
 #include "Component/Camera.h"
 #include "Component/SpriteRenderer.h"
+#include "FighterParameters.h"
+#include "FighterMotor.h"
+#include "FighterCamera.h"
+#include "FighterController.h"
+#include "ReticleController.h"
+#include "Manual.h"
+#include "FighterHPGauge.h"
 #include "Behavior/Bullet.h"
 
 // コンストラクタ

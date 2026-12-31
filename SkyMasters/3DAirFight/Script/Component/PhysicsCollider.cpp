@@ -1,7 +1,8 @@
 // ライブラリ・ヘッダ
 #include "PhysicsCollider.h"
 #include "SuperDxPhysics.h"
-#include "../Actor/Actor.h"
+#include "Actor/Actor.h"
+#include "ComponentUpdateOrder.h"
 #include "Transform.h"
 
 // コンストラクタ

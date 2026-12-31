@@ -6,9 +6,7 @@
 #include <vector>
 
 #include "Behavior/MonoBehavior.h"
-#include "Behavior/Fighter/FighterController.h"
-
-#include "Behavior/BulletParameters.h"
+#include "FighterController.h"
 
 // ‘O•ûéŒ¾
 class FighterData;

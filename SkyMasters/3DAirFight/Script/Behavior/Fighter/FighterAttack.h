@@ -6,7 +6,6 @@
 #include <vector>
 
 #include "Behavior/MonoBehavior.h"
-
 #include "Behavior/BulletParameters.h"
 
 /// <summary>

@@ -5,8 +5,6 @@
 #include "InputManager.h"
 #include "ControllerSettings.h"
 #include "Game/Game.h"
-#include "Game/ObserverManager/ObserverManager.h"
-#include "Game/ObserverManager/EventList.h"
 
 #include "ControllerInput.h"
 #include "ControllerDeviceData.h"
@@ -467,8 +465,7 @@ void InputManager::UpdateModeGame()
 // コントローラ数の増加
 void InputManager::IncrementController(int current_num)
 {
-	// 増加した事を通知・保持
-	//p_game->GetObserverManager()->Notify(EventList::IncController);
+	// 増加した事を保持
 	m_wasControllerAdded = true;
 
 	// 増加前のデバイス情報を取得・保持
@@ -582,8 +579,7 @@ void InputManager::IncrementController(int current_num)
 // コントローラ数の減少
 void InputManager::DecreaseController(int current_num)
 {
-	// 減少した事を通知・保持
-	//p_game->GetObserverManager()->Notify(EventList::DecController);
+	// 減少した事を保持
 	m_wasControllerRemoved = true;
 
 	// コントローラ数に合わせて初期設定

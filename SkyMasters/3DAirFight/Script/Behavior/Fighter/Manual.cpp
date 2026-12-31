@@ -1,10 +1,12 @@
 // ライブラリ・ヘッダ
 #include <cmath>
 
-#include "World/WorldSettings.h"
-
-#include "Actor/Actor.h"
 #include "Manual.h"
+#include "World/WorldSettings.h"
+#include "Actor/Actor.h"
+#include "Input/ControllerInput.h"
+#include "Component/Transform.h"
+#include "Component/Input.h"
 #include "ReticleController.h"
 #include "Turn.h"
 #include "SpinningDive.h"
@@ -12,9 +14,6 @@
 #include "FighterMotor.h"
 #include "FighterAttack.h"
 #include "FighterCamera.h"
-#include "Component/Transform.h"
-#include "Component/Input.h"
-#include "Input/ControllerInput.h"
 
 // 処理の開始
 void Manual::Enter(Actor* p_fighter, Actor* p_camera)

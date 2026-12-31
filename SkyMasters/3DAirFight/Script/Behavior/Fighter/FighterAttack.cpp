@@ -2,8 +2,6 @@
 #include <vector>
 
 #include "FighterAttack.h"
-#include "LockOnIcon.h"
-#include "World/WorldSettings.h"
 #include "Game/Game.h"
 #include "Actor/Actor.h"
 #include "Component/Transform.h"
@@ -13,6 +11,7 @@
 #include "Component/Sound.h"
 #include "Component/Camera.h"
 #include "Behavior/Bullet.h"
+#include "LockOnIcon.h"
 
 // コンストラクタ
 FighterAttack::FighterAttack(Actor* owner, Actor* cam_act, BulletParameters normal_bp, int lock_handle)

@@ -1,6 +1,5 @@
 // ライブラリ・ヘッダ
 #include "LockOnIcon.h"
-#include "Screen/Screen.h"
 #include "Actor/Actor.h"
 #include "Component/Transform.h"
 #include "Component/SpriteRenderer.h"

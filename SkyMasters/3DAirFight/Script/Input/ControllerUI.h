@@ -2,9 +2,7 @@
 #define _CONTROLLERUI_H
 
 // ライブラリ・ヘッダ
-#include <string>
 #include "DxLib.h"
-#include "InputManager.h"
 
 // 前方宣言
 class ControllerInput;

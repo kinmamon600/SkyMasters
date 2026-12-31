@@ -2,7 +2,6 @@
 #include <cmath>
 
 #include "ReticleController.h"
-
 #include "Actor/Actor.h"
 #include "Component/Transform.h"
 #include "Component/PhysicsCollider.h"

@@ -3,7 +3,6 @@
 
 // ライブラリ・ヘッダ
 #include "PhysicsCollider.h"
-#include "SuperDxPhysics.h"
 
 /// <summary>
 /// 物理コライダー[カプセル]

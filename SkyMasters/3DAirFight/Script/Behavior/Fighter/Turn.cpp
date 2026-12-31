@@ -1,15 +1,15 @@
 // ライブラリ・ヘッダ
 #include <cmath>
 
+#include "Turn.h"
 #include "World/WorldSettings.h"
 #include "Actor/Actor.h"
-#include "Turn.h"
+#include "Component/Transform.h"
 #include "Manual.h"
 #include "Fighter.h"
 #include "FighterMotor.h"
 #include "FighterCamera.h"
 #include "ReticleController.h"
-#include "Component/Transform.h"
 
 // 処理の開始
 void Turn::Enter(Actor* p_fighter, Actor* p_camera)
