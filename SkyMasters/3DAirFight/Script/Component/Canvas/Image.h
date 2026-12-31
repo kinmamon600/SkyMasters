@@ -1,7 +1,6 @@
 #pragma once
 
 #include"../Component.h"
-#include"../ComponentUpdateOrder.h"
 #include"Canvas.h"
 
 class Image : public Component

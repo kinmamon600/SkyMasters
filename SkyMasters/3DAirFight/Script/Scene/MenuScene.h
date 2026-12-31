@@ -1,10 +1,10 @@
 #pragma once
-
-#include "SceneBase.h"
-#include "../Actor/Actor.h"
-
 #include <array>
 #include <memory>
+
+#include "SceneBase.h"
+
+class Actor;
 
 class MenuScene : public SceneBase
 {

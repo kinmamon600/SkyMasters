@@ -1,7 +1,8 @@
 #pragma once
 #include"DxLib.h"
 #include <chrono>
-#include"World/WorldSettings.h"
+
+#include "World/WorldSettings.h"
 
 class Boss;
 
@@ -18,6 +19,7 @@ enum class Direction   // 回転方向
 	Left = -1,		   // 左回転
 };
 
+// ストラテジーの基底クラス
 class MoveStrategy
 {
 public:

@@ -1,14 +1,12 @@
 #pragma once
-
-#include"../../Actor/Actor.h"
-#include"../../Component/Component.h"
-#include"../../Component/ComponentUpdateOrder.h"
-#include"../../Component/Input.h"
-#include"../../Scene/SceneBase.h"
-
 #include<array>
 
-class MenuButtonManager : public Component
+#include "Behavior/MonoBehavior.h"
+#include "Scene/SceneBase.h"
+
+class Actor;
+
+class MenuButtonManager : public MonoBehavior
 {
 public:
 	MenuButtonManager(Actor* owner, SceneBase* base, std::array<Actor*, 4>button);

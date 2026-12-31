@@ -1,8 +1,12 @@
-#include"CircleMoveStrategy.h"
-#include"Component/Transform.h"
-#include"../Boss.h"
 #include<cmath>
+#include <chrono>
+#include <DxLib.h>
 
+#include "CircleMoveStrategy.h"
+#include "MoveStrategy.h"
+#include "../Boss.h"
+#include "Actor/Actor.h"
+#include "Component/Transform.h"
 
 // 初期化
 void CircleMoveStrategy::Initialize()

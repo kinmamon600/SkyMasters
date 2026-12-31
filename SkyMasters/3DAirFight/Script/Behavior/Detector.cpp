@@ -1,8 +1,8 @@
 // ライブラリ・ヘッダ
 #include "Detector.h"
-#include "../Actor/Actor.h"
-#include "../Component/Transform.h"
-#include "../Component/PhysicsColliderSphere.h"
+#include "Actor/Actor.h"
+#include "Component/Transform.h"
+#include "Component/PhysicsColliderSphere.h"
 
 // コンストラクタ
 Detector::Detector(Actor* owner, const VECTOR pos, float radius, ActorLayer target, std::function<void(Actor*)> func, Component* parent)

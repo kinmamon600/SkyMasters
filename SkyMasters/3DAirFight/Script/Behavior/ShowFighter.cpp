@@ -1,9 +1,6 @@
 // ライブラリ・ヘッダ
-#include <cmath>
-
 #include "ShowFighter.h"
-
-#include "World/WorldSettings.h"
+#include "Actor/Actor.h"
 #include "Screen/Screen.h"
 #include "Component/Transform.h"
 #include "Component/ModelRenderer.h"

@@ -1,9 +1,10 @@
 #pragma once
-#include"StateBase.h"
+#include <memory>
+
+#include "StateBase.h"
 
 class Boss;
 
-#include <memory>
 
 /// <summary>
 /// ステートを管理する

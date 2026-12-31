@@ -1,6 +1,7 @@
 #pragma once
 
-#include"MoveStrategy.h"
+#include "MoveStrategy.h"
+
 /// <summary>
 /// 楕円運動
 /// </summary>

@@ -1,11 +1,11 @@
 // ライブラリ・ヘッダ
 #include "Game.h"
 #include "GameManager.h"
-#include "../Actor/Actor.h"
-#include "../Scene/SceneManager.h"
-#include "../Input/InputManager.h"
+#include "Actor/Actor.h"
+#include "Scene/SceneManager.h"
+#include "Input/InputManager.h"
 #include "SoundManager/SoundManager.h"
-#include "../Component/ComponentManager.h"
+#include "Component/ComponentManager.h"
 #include "ObserverManager/ObserverManager.h"
 #include "ResourceManager/ResourceManager.h"
 

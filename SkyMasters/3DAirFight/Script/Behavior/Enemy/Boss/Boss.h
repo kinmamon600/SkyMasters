@@ -1,8 +1,10 @@
 #pragma once
-#include"../EnemyBase.h"
-#include"Actor/Actor.h"
-#include"State/StateManager.h"
-#include"Strategey/MoveStrategyManager.h"
+#include<vector>
+#include "../EnemyBase.h"
+#include "State/StateManager.h"
+#include "Strategey/MoveStrategyManager.h"
+
+class Actor;
 
 class Boss : public EnemyBase
 {
@@ -21,7 +23,7 @@ public:
 	// HPを減らす
 	void HitHp(short num);
 
-	short GetArmor();
+	short GetArmor()const;
 	void SetArmor();
 
 	// 被ダメ可能フラグ切り替え

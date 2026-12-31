@@ -1,9 +1,11 @@
-#include"WarpState.h"
-#include"Component/Transform.h"
-#include"../Boss.h"
+#include "WarpState.h"
+#include "../Strategey/MoveStrategyManager.h"
+#include "StateManager.h"
+#include "Actor/Actor.h"
+#include "../Boss.h"
+#include "Component/Transform.h"
 
-
-WarpState::WarpState(StateManager* state) :StateBase(state) 
+WarpState::WarpState(StateManager* state, MoveStrategyManager* strategy) :StateBase(state), p_strategyManager(strategy)
 { 
 	p_fighter = p_strategyManager->GetBoss()->p_fighter; 
 }

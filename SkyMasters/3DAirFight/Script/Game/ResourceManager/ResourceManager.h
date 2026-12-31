@@ -1,5 +1,4 @@
 #pragma once
-#include "DxLib.h"
 #include "../Game.h"
 #include "ModelManager.h"
 #include "TextureManager.h"

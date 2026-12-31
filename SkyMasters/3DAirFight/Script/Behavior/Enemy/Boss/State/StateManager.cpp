@@ -1,9 +1,9 @@
-#include"StateManager.h"
-#include"MoveState.h"
-#include"WarpState.h"
-#include"StanState.h"
-#include"StanWarpState.h"
-#include"../Boss.h"
+#include "StateManager.h"
+#include "MoveState.h"
+#include "WarpState.h"
+#include "StanState.h"
+#include "StanWarpState.h"
+#include "../Boss.h"
 
 StateManager::StateManager(Boss* boss) :p_boss(boss)
 {
@@ -38,7 +38,7 @@ void StateManager::ChangeState(StateType newState)
 		p_currentState = std::make_unique<MoveState>(this, p_boss->GetStrategyManager());
 		break;
 	case StateType::Warp:
-		p_currentState = std::make_unique<WarpState>(this);
+		p_currentState = std::make_unique<WarpState>(this, p_boss->GetStrategyManager());
 		break;
 	case StateType::Stan:
 		p_currentState = std::make_unique<StanState>(this);

@@ -1,3 +1,6 @@
+#include<string>
+#include"DxLib.h"
+
 #include "BossScene.h"
 #include "SceneManager.h"
 #include "Game/Game.h"
@@ -7,26 +10,18 @@
 #include "Behavior/FightObserver.h"
 #include "Loader/FighterDataLoader.h"
 #include "Input/InputManager.h"
-
-#include<string>
-
-// コンポーネントたち
 #include "Component/SkyboxRenderer.h"
-#include "Component/SpriteRenderer.h"
 #include "Component/ModelRenderer.h"
 #include "Component/Transform.h"
-#include "Component/Camera.h"
-#include "Component/Input.h"
 #include "Component/PhysicsColliderSphere.h"
 #include "Component/PhysicsColliderBox.h"
-#include "Component/PhysicsColliderCylinder.h"
+#include "Component/PhysicsCollider.h"
+#include "Component/Sound.h"
 #include "Behavior/Fighter/Fighter.h"
 #include "Behavior/Fighter/FighterAttack.h"
 #include "Behavior/Fighter/FighterParts.h"
 #include "Behavior/Fighter/FighterHPGauge.h"
 #include "Behavior/Fighter/PlayerIconController.h"
-#include "Component/Sound.h"
-#include "Component/Billboard.h"
 #include "Behavior/BulletParameters.h"
 #include "Behavior/Enemy/Cannon.h"
 #include "Behavior/Enemy/Boss/Boss.h"
@@ -216,7 +211,7 @@ void BossScene::Initialize()
 
         // その他の設定
         model->SetScale(VGet(1.0f, 1.0f, 1.0f));
-        new Boss(m_bossObj.get(), 1000, 0, p_players);
+        m_boss = new Boss(m_bossObj.get(), 1000, 0, p_players);
     }
 
     // 敵の生成
@@ -267,7 +262,7 @@ void BossScene::Initialize()
         {
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
-            new Armor(enemy_obj, m_enemyLoader.m_enemyStatus[3].hp, m_enemyLoader.m_enemyStatus[3].attack);
+            new Armor(enemy_obj, m_enemyLoader.m_enemyStatus[3].hp, m_enemyLoader.m_enemyStatus[3].attack, m_boss);
         }
             break;
 
@@ -275,7 +270,7 @@ void BossScene::Initialize()
         {
             new BossParts(enemy_obj, m_bossTr, pos, data.rotation, data.scale);
             new PhysicsColliderSphere(enemy_obj, VGet(0.0f, 0.0f, 0.0f), 30.0f, PhysicsCollider::Fixed, 1.0f);
-            new Armor(enemy_obj, m_enemyLoader.m_enemyStatus[4].hp, m_enemyLoader.m_enemyStatus[4].attack);
+            new Armor(enemy_obj, m_enemyLoader.m_enemyStatus[4].hp, m_enemyLoader.m_enemyStatus[4].attack, m_boss);
         }
             break;
 

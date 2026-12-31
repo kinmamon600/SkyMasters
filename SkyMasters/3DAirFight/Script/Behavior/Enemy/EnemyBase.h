@@ -2,7 +2,8 @@
 
 // ライブラリ・ヘッダ
 #include "../MonoBehavior.h"
-#include "../../Actor/Actor.h"
+
+class Actor;
 
 /// <summary>
 /// 敵の基底クラス

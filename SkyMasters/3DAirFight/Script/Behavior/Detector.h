@@ -4,7 +4,7 @@
 // ライブラリ・ヘッダ
 #include <functional>
 #include "MonoBehavior.h"
-#include "../Actor/Actor.h"
+#include "Actor/Actor.h"
 
 /// <summary>
 /// 検知者

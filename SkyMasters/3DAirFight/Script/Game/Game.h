@@ -3,7 +3,6 @@
 
 // ライブラリ・ヘッダ
 #include <vector>
-#include <algorithm>
 
 // 前方宣言
 class Actor;

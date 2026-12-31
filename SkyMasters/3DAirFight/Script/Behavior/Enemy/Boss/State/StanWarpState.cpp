@@ -1,6 +1,11 @@
-#include"StanWarpState.h"
-#include"Component/Transform.h"
-#include"../Boss.h"
+#include "DxLib.h"
+
+#include "StanWarpState.h"
+#include "StateManager.h"
+#include "Actor/Actor.h"
+#include "../Boss.h"
+#include "World/WorldSettings.h"
+#include "Component/Transform.h"
 
 void StanWarpState::Initialize()
 {

@@ -1,6 +1,6 @@
 // ライブラリ・ヘッダ
 #include "ObserverManager.h"
-#include "../../Behavior/MonoBehavior.h"
+#include "Behavior/MonoBehavior.h"
 #include "EventList.h"
 
 // ビヘイビアの追加

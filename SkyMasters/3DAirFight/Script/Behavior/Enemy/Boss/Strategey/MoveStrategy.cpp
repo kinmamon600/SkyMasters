@@ -1,5 +1,6 @@
-#include"MoveStrategy.h"
 #include<cfloat>
+
+#include "MoveStrategy.h"
 
 MoveStrategy::MoveStrategy(Boss* boss) :p_boss(boss) 
 {

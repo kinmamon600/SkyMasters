@@ -1,7 +1,8 @@
 #pragma once
+#include<chrono>
+
 #include"StateBase.h"
 
-#include<chrono>
 
 class StanState : public StateBase
 {

@@ -1,20 +1,21 @@
-#include"FighterPickScene.h"
-#include"SceneManager.h"
-#include"../Screen/Screen.h"
-#include"../Game/Game.h"
-#include"../Component/Input.h"
-#include"../Component/Camera.h"
-#include"../Component/BackgroundRenderer.h"
-#include"../Component/Transform.h"
-#include"../Component/Sound.h"
-#include"../Component/Canvas/Canvas.h"
-#include"../Component/Canvas/Image.h"
-#include"../Behavior/ButtonManager/FighterPickButtonManager.h"
-#include"Behavior/ShowFighter.h"
-#include"../Loader/FighterDataLoader.h"
-#include"../Loader/FighterPartsID.h"
-
 #include<string>
+
+#include "FighterPickScene.h"
+#include "SceneManager.h"
+#include "Screen/Screen.h"
+#include "Game/GameManager.h"
+#include "Actor/Actor.h"
+#include "Loader/FighterDataLoader.h"
+#include "Loader/FighterPartsID.h"
+#include "Component/Input.h"
+#include "Component/Camera.h"
+#include "Component/BackgroundRenderer.h"
+#include "Component/Transform.h"
+#include "Component/Sound.h"
+#include "Component/Canvas/Canvas.h"
+#include "Component/Canvas/Image.h"
+#include "Behavior/ButtonManager/FighterPickButtonManager.h"
+#include "Behavior/ShowFighter.h"
 
 // ÉçÅ[ÉhÇÃèÄîı
 bool FighterPickScene::PrepareLoadData()

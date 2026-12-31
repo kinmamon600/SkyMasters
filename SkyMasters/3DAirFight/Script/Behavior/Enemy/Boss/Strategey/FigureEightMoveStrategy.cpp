@@ -1,8 +1,9 @@
-#include"FigureEightMoveStrategy.h"
-#include"Component/Transform.h"
-#include"../Boss.h"
 #include<cmath>
 
+#include "FigureEightMoveStrategy.h"
+#include "Actor/Actor.h"
+#include "../Boss.h"
+#include "Component/Transform.h"
 
 // 初期化
 void FigureEightMoveStrategy::Initialize()
