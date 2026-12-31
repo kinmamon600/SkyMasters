@@ -13,6 +13,7 @@
 #include "Component/Sound.h"
 #include "Component/Camera.h"
 #include "Component/SpriteRenderer.h"
+#include "Component/BillboardEffect.h"
 #include "FighterParameters.h"
 #include "FighterMotor.h"
 #include "FighterCamera.h"
@@ -23,8 +24,10 @@
 #include "Behavior/Bullet.h"
 
 // コンストラクタ
-Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle1_grph, int reticle2_grph, FighterHPGauge* hp_gauge)
-	: MonoBehavior(owner), m_playerNum(pl_num), p_hpGauge(hp_gauge)
+Fighter::Fighter(Actor* owner, unsigned short pl_num, MATRIX mat,
+	int reticle1_grph, int reticle2_grph, FighterHPGauge* hp_gauge,
+	std::vector<int>& explosion_grph)
+	: MonoBehavior(owner), m_playerNum(pl_num), p_hpGauge(hp_gauge), m_explosionImgHandles(explosion_grph)
 {
 	// レイヤー設定
 	owner->SetLayer(ActorLayer::Player);
@@ -271,6 +274,12 @@ void Fighter::Die()
 	// 爆発音の再生
 	Sound* sound = m_owner->GetComponent<Sound>();
 	sound->PlaySE(SE::Explosion);
+
+	// 爆発エフェクトの生成
+	Actor* explosion = new Actor(m_owner->GetGame());
+	Transform* my_tr = m_owner->GetComponent<Transform>();
+	BillboardEffect* ef = new BillboardEffect(explosion, my_tr->GetPosition(), m_explosionImgHandles);
+	ef->SetSize(70.0f);
 
 	// カメラを揺らす
 	FighterCamera* fighter_cam = p_myCamera->GetComponent<FighterCamera>();

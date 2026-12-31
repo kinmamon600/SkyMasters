@@ -56,4 +56,6 @@ private:
     int m_hpGaugeImgHandle = -1;                        // HPゲージの画像ハンドル
     int m_hpFrameImgHandle = -1;                        // HPゲージのフレームの画像ハンドル
     int m_playerIconImgHandles[4] = { -1, -1, -1, -1 }; // プレイヤーアイコンの画像ハンドル
+
+    std::vector<int> m_explosionImgHandles = {};        // 爆発エフェクトの画像ハンドル
 };

@@ -1,12 +1,21 @@
 // ライブラリ・ヘッダ
 #include "DxLib.h"
+
 #include "BillboardEffect.h"
 #include "Actor/Actor.h"
+#include "Transform.h"
 
 // コンストラクタ
-BillboardEffect::BillboardEffect(Actor* owner, std::vector<int> handles)
+BillboardEffect::BillboardEffect(Actor* owner, VECTOR pos, std::vector<int>& handles)
 	: Billboard(owner), m_graphHandles(handles)
 {
+	// トランスフォームのアタッチ
+	if (owner->GetComponent<Transform>() == nullptr)
+	{
+		Transform* tr = new Transform(owner);
+		tr->SetPosition(pos);
+	}
+
 	// 基準時間の設定
 	m_standardTime = GetNowCount();
 	SetGrphHandle(handles.at(0));
@@ -15,7 +24,7 @@ BillboardEffect::BillboardEffect(Actor* owner, std::vector<int> handles)
 // 更新
 void BillboardEffect::Update()
 {
-	unsigned int now_cnt = GetNowCount();
+	int now_cnt = GetNowCount();
 	if (now_cnt >= m_standardTime + m_stepTime)
 	{
 		m_standardTime = now_cnt;

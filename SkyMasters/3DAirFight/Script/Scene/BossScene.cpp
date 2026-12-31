@@ -51,6 +51,10 @@ bool BossScene::Load()
         m_playerIconImgHandles[i] = LoadGraph(("../Sprites/UI_P" + std::to_string(i + 1) + "Icon.png").c_str());
     }
 
+    // 爆発エフェクト画像の読み込み
+    m_explosionImgHandles.resize(54);
+    LoadDivGraph("../Sprites/Effect_Explosion01.png", 54, 9, 8, 503, 508, &(m_explosionImgHandles.at(0)));
+
     m_resource = p_resourceManager->GetBossSceneResource();
 
     return true;
@@ -81,7 +85,7 @@ void BossScene::Initialize()
         mat.m[3][0] = (float)(20 * i);
         mat.m[3][1] = WorldSettings::FloorHeight + 150.0f;
         mat.m[3][2] = 0;
-        Fighter* fighter = new Fighter(p_players[i], i + 1, mat, m_reticle1ImgHandle, m_reticle2ImgHandle, hp_gauge);
+        Fighter* fighter = new Fighter(p_players[i], i + 1, mat, m_reticle1ImgHandle, m_reticle2ImgHandle, hp_gauge, m_explosionImgHandles);
         FighterAttack* fighter_atk = new FighterAttack(p_players[i], fighter->GetCameraActor(), player_bullet_params, m_lockOnIconImgHandle);
 
         ModelRenderer* body_mr = new ModelRenderer(p_players[i]);
@@ -332,6 +336,18 @@ void BossScene::Execute()
 // 終了
 SceneType BossScene::Terminate()
 {
+    // 画像ハンドルの削除
+    DeleteGraph(m_reticle1ImgHandle);
+    DeleteGraph(m_reticle2ImgHandle);
+    DeleteGraph(m_lockOnIconImgHandle);
+    DeleteGraph(m_hpGaugeImgHandle);
+    DeleteGraph(m_hpFrameImgHandle);
+
+    for (unsigned short i = 0; i < PLAYER_NUM_MAX; ++i)
+    {
+        DeleteGraph(m_playerIconImgHandles[i]);
+    }
+
     // 入力モードをメニューに変更
     InputManager* inputM = p_sceneManager->GetGame()->GetInputManager();
     inputM->SetInputMode(InputManager::InputMode::Menu);

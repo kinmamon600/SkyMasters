@@ -15,7 +15,7 @@ class BillboardEffect : public Billboard
 {
 public:
 	// コンストラクタ
-	BillboardEffect(Actor* owner, std::vector<int> handles);
+	BillboardEffect(Actor* owner, VECTOR pos, std::vector<int>& handles);
 
 	// デストラクタ
 	~BillboardEffect(){}
@@ -28,7 +28,7 @@ public:
 
 private:
 	// 画像ハンドル配列
-	std::vector<int> m_graphHandles;
+	std::vector<int>& m_graphHandles;
 
 	// アニメーションステップ
 	unsigned int m_animationStep = 0;

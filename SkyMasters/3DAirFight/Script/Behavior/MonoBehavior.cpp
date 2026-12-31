@@ -83,5 +83,9 @@ Actor* MonoBehavior::RayCast(const VECTOR& start, const VECTOR& direction)
 
 	if (id == -1) { return nullptr; }
 
-	return m_owner->GetGame()->GetComponentManager()->GetPhysicsColliderByID(id)->GetOwner();
+	PhysicsCollider* pc = m_owner->GetGame()->GetComponentManager()->GetPhysicsColliderByID(id);
+
+	if (pc == nullptr) { return nullptr; }
+
+	return pc->GetOwner();
 }

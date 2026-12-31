@@ -19,7 +19,9 @@ class Fighter : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat, int reticle1_grph, int reticle2_grph, FighterHPGauge* hp_gauge);
+	Fighter(Actor* owner, unsigned short pl_num, MATRIX mat,
+			int reticle1_grph, int reticle2_grph, FighterHPGauge* hp_gauge,
+			std::vector<int>& explosion_grph);
 
 	// デストラクタ
 	~Fighter() override {};
@@ -81,6 +83,9 @@ private:
 
 	// HPゲージ
 	FighterHPGauge* p_hpGauge;
+
+	// 爆発エフェクトの画像ハンドル
+	std::vector<int>& m_explosionImgHandles;
 
 	// 死亡処理
 	void Die();
