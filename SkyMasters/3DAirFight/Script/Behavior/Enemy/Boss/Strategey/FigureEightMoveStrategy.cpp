@@ -37,6 +37,8 @@ void FigureEightMoveStrategy::Execute()
 
 	// ボスのTransformを更新
 	Transform* tr = p_boss->GetOwner()->GetComponent<Transform>();
+	VECTOR pos = tr->GetPosition();
+	m_centerY = pos.y;
 	tr->SetPosition(VGet(x, m_centerY, z));			   // 座標
 	tr->SetRotation(VGet(0.0f, rotationY, 0.0f));      // 回転
 }

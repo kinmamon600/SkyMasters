@@ -63,7 +63,7 @@ protected:
 
 	// 各運動の原点
 	float m_centerX = 0.0f;
-	float m_centerY = WorldSettings::FloorHeight+150.0f;
+	float m_centerY = 0.0f;
 	float m_centerZ = 0.0f;
 
 	// 現在の時刻

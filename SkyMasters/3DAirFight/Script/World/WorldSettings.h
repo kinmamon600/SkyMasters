@@ -11,7 +11,7 @@ public:
 	static constexpr float WorldRadius = 5000.0f;
 
 	// ¢ŠE(“›)‚Ì‚‚³
-	static constexpr float WorldLength = 500.0f;
+	static constexpr float WorldLength = 1000.0f;
 
 	// °‚Ì‚‚³
 	static constexpr float FloorHeight = -300.0f;

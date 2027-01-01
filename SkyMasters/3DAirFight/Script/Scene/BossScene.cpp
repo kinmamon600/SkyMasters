@@ -203,7 +203,7 @@ void BossScene::Initialize()
         m_bossTr = new Transform(m_bossObj.get());
         VECTOR pos = data.position;
         pos.y += WorldSettings::FloorHeight;
-        pos.y += 5000;
+        pos.y += 500;
         m_bossTr->SetPosition(pos);
         m_bossTr->SetRotation(data.rotation);
 
