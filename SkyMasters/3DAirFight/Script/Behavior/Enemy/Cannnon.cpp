@@ -2,15 +2,15 @@
 #include <functional>
 #include "DxLib.h"
 
-#include"Cannon.h"
-#include "../../Actor/Actor.h"
-#include "../Detector.h"
-#include "../../Component/Transform.h"
-#include "../Bullet.h"
-#include "../HomingBullet.h"
-#include "../../Component/ModelRenderer.h"
-#include "../../Component/PhysicsCollider.h"
-#include "../../Component/Sound.h"
+#include "Cannon.h"
+#include "Actor/Actor.h"
+#include "Behavior/Detector.h"
+#include "Component/Transform.h"
+#include "Behavior/Bullet.h"
+#include "Behavior/HomingBullet.h"
+#include "Component/ModelRenderer.h"
+#include "Component/PhysicsCollider.h"
+#include "Component/Sound.h"
 
 // コンストラクタ
 Cannon::Cannon(Actor* owner, int hp, BulletParameters bullet_params)
@@ -18,8 +18,7 @@ Cannon::Cannon(Actor* owner, int hp, BulletParameters bullet_params)
 {
 	// 検知判定の生成
 	p_detector = new Actor(owner->GetGame());
-	Transform* tr = owner->GetComponent<Transform>();
-	new Detector(p_detector, tr->GetPosition(), m_detectionRadius, ActorLayer::Player,
+	new Detector(p_detector, m_detectionRadius, ActorLayer::Player,
 		[this](Actor* p_player) { this->DetectPlayer(p_player); }, this);
 
 	// 時間設定
@@ -40,8 +39,6 @@ Cannon::~Cannon()
 // プレイヤーを検知したときに呼ばれる
 void Cannon::DetectPlayer(Actor* p_player)
 {
-	//printfDx("どこにおるんぢゃワレェ\n");
-
 	// クールタイムが終わったら攻撃
 	float current_time = (float)GetNowCount() / 1000.0f;
 	if (current_time - m_countStartTime > m_ct)

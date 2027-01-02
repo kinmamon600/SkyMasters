@@ -5,12 +5,11 @@
 #include "Component/PhysicsColliderSphere.h"
 
 // コンストラクタ
-Detector::Detector(Actor* owner, const VECTOR pos, float radius, ActorLayer target, std::function<void(Actor*)> func, Component* parent)
+Detector::Detector(Actor* owner, float radius, ActorLayer target, std::function<void(Actor*)> func, Component* parent)
 	: MonoBehavior(owner)
 {
 	// トランスフォームのアタッチ
 	Transform* tr = new Transform(owner);
-	tr->SetPosition(pos);
 
 	// コライダーのアタッチ
 	new PhysicsColliderSphere(owner, VGet(0.0f, 0.0f, 0.0f), radius, PhysicsCollider::Trigger, 1.0f);
@@ -25,6 +24,15 @@ Detector::Detector(Actor* owner, const VECTOR pos, float radius, ActorLayer targ
 	m_parent = parent;
 }
 
+// 更新
+void Detector::Update()
+{
+	// 自身の座標を親の座標に合わせる
+	Transform* parent_tr = m_parent->GetOwner()->GetComponent<Transform>();
+	m_owner->GetComponent<Transform>()->SetPosition(parent_tr->GetPosition());
+}
+
+// 親アクターの死を伝える
 void Detector::KillParent()
 {
 	m_parent = nullptr;

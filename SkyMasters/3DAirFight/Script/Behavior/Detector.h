@@ -13,11 +13,15 @@ class Detector : public MonoBehavior
 {
 public:
 	// コンストラクタ
-	Detector(Actor* owner, const VECTOR pos, float radius, ActorLayer target, std::function<void(Actor*)> func, Component* parent);
+	Detector(Actor* owner, float radius, ActorLayer target, std::function<void(Actor*)> func, Component* parent);
 
 	// デストラクタ
 	~Detector() {};
+
+	// 更新
+	void Update() override;
 	
+	// 親アクターの死を伝える
 	void KillParent();
 
 private:
