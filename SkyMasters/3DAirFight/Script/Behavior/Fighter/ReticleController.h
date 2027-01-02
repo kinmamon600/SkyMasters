@@ -24,6 +24,9 @@ public:
 	// レティクルの非表示
 	void HiddenReticle();
 
+	// レティクルの画面上表示位置の取得
+	VECTOR GetReticleDispPosition(unsigned short num);
+
 private:
 	// レティクルのアクター
 	Actor* p_myReticles[2];

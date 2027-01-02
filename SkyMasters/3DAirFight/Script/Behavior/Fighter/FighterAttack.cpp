@@ -12,6 +12,7 @@
 #include "Component/Camera.h"
 #include "Behavior/Bullet.h"
 #include "LockOnIcon.h"
+#include "ReticleController.h"
 
 // コンストラクタ
 FighterAttack::FighterAttack(Actor* owner, Actor* cam_act, BulletParameters normal_bp, int lock_handle)
@@ -43,10 +44,9 @@ void FighterAttack::UpdateAttack()
 	// ロックオン対象の変更
 	if (input->GetButtonDown(Input::Button::NORTH))
 	{
-		// ローテートで一つずつずらす
 		if (!m_lockedOnEnemies.empty())
 		{
-			std::rotate(m_lockedOnEnemies.begin(), m_lockedOnEnemies.begin() + 1, m_lockedOnEnemies.end());
+			ChangeLockOnTarget();
 		}
 	}
 
@@ -237,4 +237,36 @@ void FighterAttack::UpdateLockOnIcon()
 	VECTOR disp_pos = my_cam->ConvPos2Disp(enemy_tr->GetPosition());
 
 	loi->SetTarget(disp_pos);
+}
+
+// ロックオン対象の変更
+void FighterAttack::ChangeLockOnTarget()
+{
+	// カメラを取得
+	Camera* my_cam = p_cameraActor->GetComponent<Camera>();
+
+	// レティクルのコントローラを取得
+	ReticleController* reticle_ctrl = m_owner->GetComponent<ReticleController>();
+
+	// レティクルの表示位置を取得
+	VECTOR reticle_pos = reticle_ctrl->GetReticleDispPosition(1);
+
+	// レティクルと一番距離の近い敵を探す
+	auto it = std::min_element(
+		m_lockedOnEnemies.begin() + 1,
+		m_lockedOnEnemies.end(),
+		[&reticle_pos, my_cam](LockedOnEnemy& a, LockedOnEnemy& b)
+		{
+			VECTOR a_pos = my_cam->ConvPos2Disp(a.actor->GetComponent<Transform>()->GetPosition());
+			VECTOR b_pos = my_cam->ConvPos2Disp(b.actor->GetComponent<Transform>()->GetPosition());
+
+			return VSize(VSub(a_pos, reticle_pos)) < VSize(VSub(b_pos, reticle_pos));
+		}
+	);
+
+	// ロックオン対象に設定
+	if (it != m_lockedOnEnemies.end())
+	{
+		std::swap(*m_lockedOnEnemies.begin(), *it);
+	}
 }

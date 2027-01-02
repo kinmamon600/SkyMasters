@@ -66,6 +66,9 @@ private:
 
 	// ロックオンアイコンの更新
 	void UpdateLockOnIcon();
+
+	// ロックオン対象の変更
+	void ChangeLockOnTarget();
 };
 
 #endif

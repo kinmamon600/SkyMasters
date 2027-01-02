@@ -79,3 +79,10 @@ void ReticleController::HiddenReticle()
 		renderer->SetIsVisible(false);
 	}
 }
+
+// レティクルの画面上表示位置の取得
+VECTOR ReticleController::GetReticleDispPosition(unsigned short num)
+{
+	Transform* tr = p_myReticles[num]->GetComponent<Transform>();
+	return tr->GetPosition();
+}
